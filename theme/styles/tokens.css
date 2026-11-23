@@ -1,0 +1,125 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   IA4Dev - design tokens
+   Papier blanc, graphite et sanguine. Ce qui est établi est tiré à la règle,
+   ce qui change est dessiné au crayon (voir lib/pencil.ts et styles/pencil.ts).
+   Le schéma sombre (html.dark, plus bas) retourne la feuille : une ardoise
+   graphite sur laquelle on dessine au crayon clair. Les captures restent sur
+   une plaque de papier clair, comme les logos et les avatars.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  /* Encre ---------------------------------------------------------------- */
+  --ink:          #1c1d21;
+  --ink-soft:     #3b3d43;
+  --muted:        #6a6c72;
+  --quiet:        #9a9b9f;
+
+  /* Papier --------------------------------------------------------------- */
+  --paper:        #fbfaf7;
+  --surface:      #f3f2ed;
+  --surface-2:    #ebe9e2;
+  --white:        #ffffff;
+
+  /* Règle : filets nets, ce qui est déjà là ------------------------------- */
+  --line:         #e3e1da;
+  --line-2:       #cdcac1;
+
+  /* Crayons -------------------------------------------------------------- */
+  --graphite:     #3d3f45;
+  --graphite-2:   #8d8e92;
+
+  /* Accent - sanguine ---------------------------------------------------- */
+  --accent:       #b4472a;
+  --accent-deep:  #8f3419;
+  --accent-soft:  #f7ebe5;
+  --accent-line:  #e5c2b4;
+
+  /* Second crayon - bleu (les composants l'appellent encore `teal`) ------ */
+  --blue:         #2f5f97;
+  --blue-deep:    #234b79;
+  --blue-soft:    #e9eff6;
+  --blue-line:    #c3d2e5;
+
+  /* Anciens noms, encore employés par les composants et les decks : le
+     second crayon s'appelait « teal ». Ce sont des alias, ils suivent donc
+     aussi le schéma sombre. */
+  --teal:         var(--blue);
+  --teal-deep:    var(--blue-deep);
+  --teal-soft:    var(--blue-soft);
+  --teal-line:    var(--blue-line);
+
+  /* Géométrie : presque pas d'arrondi, le crayon fait les coins ----------- */
+  --r-sm: 2px;
+  --r-md: 3px;
+  --r-lg: 4px;
+  --r-xl: 4px;
+
+  /* Type ------------------------------------------------------------------
+     Un rôle par famille, pour que titre et texte ne se confondent jamais :
+     - title : tout ce qui nomme (titres de slide, de bloc, chiffres). Bricolage
+       Grotesque, dont les encoches ont un air taillé à la main.
+     - text  : tout ce qui se lit. Lexend, dessinée pour la fluidité de
+       lecture : large, ouverte, lisible de loin.
+     - mono  : étiquettes, code, pied de page. Atkinson Hyperlegible Mono,
+       dont le zéro barré ne se confond pas avec un O.
+     - quote : la voix des autres (citations). Instrument Serif. */
+  --font-title: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
+  --font-text:  'Lexend Variable', 'Lexend', ui-sans-serif, system-ui, sans-serif;
+  --font-mono:  'Atkinson Hyperlegible Mono Variable', 'Atkinson Hyperlegible Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-quote: 'Instrument Serif', 'Iowan Old Style', Palatino, Georgia, serif;
+  --font-sans:  var(--font-text);   /* ancien nom */
+
+  /* Échelle des titres : chaque cran est nettement au-dessus du suivant. */
+  --fs-display: 4rem;     /* couverture */
+  --fs-section: 3.2rem;   /* slides de partie, clôture */
+  --fs-h1:      2rem;     /* titre de slide */
+  --fs-block:   1.06rem;  /* titre de bloc */
+
+  /* Slidev overrides ----------------------------------------------------- */
+  --slidev-theme-primary: var(--accent);
+  --slidev-code-background: var(--surface);
+  --slidev-code-foreground: var(--ink);
+  --slidev-code-radius: var(--r-md);
+
+  /* Plaque claire sous ce qui ne supporte pas le sombre (logos, avatars,
+     captures). En clair, elle se confond avec le papier. */
+  --plate:        #ffffff;
+  --plate-ink:    #1c1d21;
+}
+
+/* ── Schéma sombre ─────────────────────────────────────────────────────────
+   Chaque valeur garde son rôle : le graphite devient un crayon clair, la
+   sanguine s'éclaircit pour garder son contraste, les fonds teintés passent
+   en sourdine. Les contrastes texte/fond restent au-dessus de 4,5:1. */
+html.dark {
+  color-scheme: dark;
+
+  --ink:          #ecebe5;
+  --ink-soft:     #c8c7c1;
+  --muted:        #9d9da2;
+  --quiet:        #74757a;
+
+  --paper:        #18191c;
+  --surface:      #212226;
+  --surface-2:    #2b2c31;
+  --white:        #26272c;   /* surface surélevée, pas une plaque claire */
+
+  --line:         #2f3035;
+  --line-2:       #45464c;
+
+  --graphite:     #d9d8d2;
+  --graphite-2:   #85868b;
+
+  --accent:       #e5845f;
+  --accent-deep:  #f19c7c;
+  --accent-soft:  #3a2620;
+  --accent-line:  #6e3d2d;
+
+  --blue:         #8db2df;
+  --blue-deep:    #a9c7ee;
+  --blue-soft:    #1e2938;
+  --blue-line:    #36495f;
+
+  --plate:        #f4f2ec;
+  --plate-ink:    #1c1d21;
+}

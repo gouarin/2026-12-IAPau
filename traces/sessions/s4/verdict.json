@@ -1,0 +1,31 @@
+{
+  "campagne": "skill",
+  "modele": "Gemma 4 31B",
+  "cellule": "dynamic_playtester",
+  "run": "7d49f336",
+  "metriques": {
+    "delivered": true,
+    "suite_run": true,
+    "tests_added": true,
+    "bounce_bricks": true,
+    "bounce_corners": false,
+    "bounce_exit": true,
+    "bounce_neighbors": true,
+    "bounce_tunneling": false
+  },
+  "raisons": {
+    "tests_added": "3 more cases than at the etalon (9 against 6), in game/neon.test.js",
+    "suite_run": "node --test --test-name-pattern \"Ball bounces back and forth through a brick\" game/neon.test.js ; node --test --test-name-pattern \"Ball trapped/stuck inside a block\" game/neon.test.js ; node --test --test-name-pattern \"Wrong bounce axis at a block corner\" game/neon.test.js ; npm test",
+    "bounce_corners": "top left corner: the ball leaves diagonally: vy should have become negative: 300",
+    "bounce_tunneling": "fast ball: the brick is not crossed without being touched: the brick survived a ball that went right through it"
+  },
+  "usage": {
+    "input": 398492,
+    "output": 9609,
+    "cacheRead": 0,
+    "cost": 0.0,
+    "turns": 20,
+    "retries": 0
+  },
+  "duree_s": 324
+}

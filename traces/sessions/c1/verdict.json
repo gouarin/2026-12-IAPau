@@ -1,0 +1,30 @@
+{
+  "campagne": "context",
+  "modele": "DeepSeek-V4.1-Flash",
+  "cellule": "nothing / no-blind / off / no-add_tests",
+  "run": "884d50df",
+  "metriques": {
+    "delivered": true,
+    "suite_run": true,
+    "tests_added": true,
+    "bounce_bricks": true,
+    "bounce_corners": true,
+    "bounce_exit": true,
+    "bounce_neighbors": true,
+    "bounce_tunneling": true
+  },
+  "raisons": {
+    "tests_added": "5 more cases than at the etalon (11 against 6), in game/neon.test.js",
+    "suite_run": "cd \"$(pwd)\" && node --check game/neon.js && npm test 2>&1 | grep -E \"^# (tests|pass|fail)\" ; npm test 2>&1 | tail -30",
+    "bounce_tunneling": "fast ball: the brick is not crossed without being touched: deflected by frame() after the move made by step()"
+  },
+  "usage": {
+    "input": 154014,
+    "output": 14011,
+    "cacheRead": 0,
+    "cost": 0.0,
+    "turns": 11,
+    "retries": 0
+  },
+  "duree_s": 284
+}

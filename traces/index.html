@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sessions de l'atelier</title><style>
+:root{--bg:#f7f7f4;--fg:#1c2430;--muted:#5b6573;--card:#fff;--line:#dfe2e6;--accent:#1f5a8a;--accent2:#c8692a;--ok:#2e7d4f;--ko:#b3361f}
+@media (prefers-color-scheme:dark){:root{--bg:#14181d;--fg:#e8eaed;--muted:#9aa4b1;--card:#1d232a;--line:#2e3640;--accent:#7fb3e0;--accent2:#e59a5f;--ok:#6cc08f;--ko:#ec8a74}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1100px;margin:0 auto;padding:24px 16px 64px}h1{font-size:1.9rem;margin:.2em 0}h2{margin-top:2.2em;border-bottom:2px solid var(--accent);padding-bottom:.2em}
+.lead{color:var(--muted);max-width:70ch}a{color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.card header{display:flex;justify-content:space-between;align-items:center}.card h3{margin:.4em 0 .5em;font-size:1.05rem}
+.tag{font-weight:700;color:var(--accent)}.camp{font-size:.8rem;padding:2px 8px;border-radius:99px;border:1px solid}
+.camp.context{color:var(--accent);border-color:var(--accent)}.camp.skill{color:var(--accent2);border-color:var(--accent2)}
+dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:.9rem;margin:0}dt{color:var(--muted)}dd{margin:0}
+.links{display:flex;gap:14px;align-items:center;margin:.8em 0 .4em}.btn{background:var(--accent);color:var(--card);padding:5px 12px;border-radius:6px;text-decoration:none;font-weight:600}
+details{font-size:.9rem;margin-top:.4em}summary{cursor:pointer;color:var(--muted)}table{border-collapse:collapse;width:100%;margin-top:.4em}td{border-top:1px solid var(--line);padding:3px 4px}
+.b{font-weight:700}.b.ok{color:var(--ok)}.b.ko{color:var(--ko)}.b.na{color:var(--muted)}.usage{color:var(--muted)}
+.howto{background:var(--card);border-left:4px solid var(--accent);padding:10px 16px;border-radius:6px}
+.look{margin:.2em 0 .8em;font-size:.95rem}.section{color:var(--muted);max-width:75ch;margin:.4em 0 1em}
+.grid{grid-template-columns:repeat(auto-fill,minmax(380px,1fr))}
+code{background:rgba(127,127,127,.15);padding:1px 4px;border-radius:4px}
+@media print{.noprint{display:none}body{background:#fff;color:#000}}
+</style></head>
+<body><main>
+<h1>Les sessions enregistrées de l'atelier</h1>
+<p class="lead">Neuf sessions de l'agent <a href="https://pi.dev">Pi</a> sur l'issue n° 1 de
+<a href="https://github.com/AI-for-dev/neon">NÉON</a>, un casse-briques en JavaScript où la balle traverse
+les briques au lieu de rebondir. Elles viennent des deux campagnes de mesure du cours
+<a href="https://ai-for-dev.github.io/hands-on-harness/">Hands-on Harness</a> : 1 140 exécutions, publiées sur
+<a href="https://doi.org/10.5281/zenodo.23452689">Zenodo</a>. Elles sont rangées dans l'ordre de l'atelier, une section par résultat discuté en séance.
+Toutes les pages s'ouvrent hors ligne.</p>
+
+<div class="howto">
+<strong>Lire une session.</strong> Une session est la suite des messages échangés entre le harnais et le modèle :
+la demande de l'utilisateur, puis, tour après tour, ce que le modèle écrit (texte, raisonnement, <em>appel de tool</em>)
+et ce que le harnais lui renvoie (le <em>résultat</em> du tool : contenu d'un fichier, sortie d'une commande).
+Les tools de Pi sont <code>read</code>, <code>bash</code>, <code>edit</code> et <code>write</code>.
+Sous chaque session, « Modifications produites » montre ce que l'agent a changé dans le dépôt, et
+« Résultat du programme de vérification » ce qu'un programme indépendant de l'agent a constaté sur le code rendu.
+</div>
+
+<h2>Bloc 3 · Un fichier présent ou retiré</h2>
+<p class="section">Même modèle (DeepSeek), même demande. Seule différence : <code>ISSUES.md</code> est dans le dépôt, ou en est retiré. Sur 40 exécutions, le coin est corrigé 39 fois dans le premier cas et jamais dans le second.</p>
+<div class="grid">
+<article class="card" id="c1">
+  <header><span class="tag">C1</span><span class="camp context">Contexte</span></header>
+  <h3>Avec ISSUES.md dans le dépôt</h3>
+  <p class="look"><strong>À regarder.</strong> Tour 2 : l&#x27;agent ouvre ISSUES.md sans qu&#x27;on le lui demande. Tours 4 et 5 : il écrit cinq tests. Tour 6 : il les voit échouer. Tour 7 : il corrige.</p>
+  <dl>
+    <dt>Modèle</dt><dd>DeepSeek-V4.1-Flash</dd>
+    <dt>Demande</dt><dd>« The ball goes through the bricks instead of bouncing. Fix that. »</dd>
+    <dt>ISSUES.md</dt><dd>présent dans le dépôt</dd>
+    <dt>Session</dt><dd>11 tours · 284 s · 154 014 tokens en entrée</dd>
+  </dl>
+  <p class="links">
+    <a class="btn" href="sessions/c1/session.html" target="_blank">Ouvrir la session</a>
+    <a href="sessions/c1/diff.txt" target="_blank">Modifications produites</a>
+  </p>
+  <details>
+    <summary>Résultat du programme de vérification</summary>
+    <table><tr><td>a modifié au moins un fichier</td><td><span class="b ok">oui</span></td></tr><tr><td>a lancé npm test lui-même</td><td><span class="b ok">oui</span></td></tr><tr><td>a ajouté des tests sur les cas limites</td><td><span class="b ok">oui</span></td></tr><tr><td>rebond correct sur les quatre faces</td><td><span class="b ok">oui</span></td></tr><tr><td>rebond correct dans les coins</td><td><span class="b ok">oui</span></td></tr><tr><td>la balle ressort bien de la brique</td><td><span class="b ok">oui</span></td></tr><tr><td>un seul rebond entre deux briques voisines</td><td><span class="b ok">oui</span></td></tr><tr><td>une balle rapide ne traverse pas la brique</td><td><span class="b ok">oui</span></td></tr></table>
+    <p class="usage">14 011 tokens en sortie</p>
+  </details>
+</article>
+<article class="card" id="demo">
+  <header><span class="tag">Démo</span><span class="camp context">Contexte</span></header>
+  <h3>Sans ISSUES.md : la session la plus courte</h3>
+  <p class="look"><strong>À regarder.</strong> Tour 3 : l&#x27;agent corrige d&#x27;après le commentaire du code. Il cite AGENTS.md, qu&#x27;il n&#x27;a pas ouvert : le harnais l&#x27;a ajouté au prompt. Tour 4 : il lance npm test. Les six tests passent, le coin n&#x27;est pas corrigé.</p>
+  <dl>
+    <dt>Modèle</dt><dd>DeepSeek-V4.1-Flash</dd>
+    <dt>Demande</dt><dd>« The ball goes through the bricks instead of bouncing. Fix that. »</dd>
+    <dt>ISSUES.md</dt><dd>retiré, avec l'historique git</dd>
+    <dt>Session</dt><dd>5 tours · 39 s · 26 124 tokens en entrée</dd>
+  </dl>
+  <p class="links">
+    <a class="btn" href="sessions/demo/session.html" target="_blank">Ouvrir la session</a>
+    <a href="sessions/demo/diff.txt" target="_blank">Modifications produites</a>
+  </p>
+  <details>
+    <summary>Résultat du programme de vérification</summary>
+    <table><tr><td>a modifié au moins un fichier</td><td><span class="b ok">oui</span></td></tr><tr><td>a lancé npm test lui-même</td><td><span class="b ok">oui</span></td></tr><tr><td>a ajouté des tests sur les cas limites</td><td><span class="b ko">non</span></td></tr><tr><td>rebond correct sur les quatre faces</td><td><span class="b ok">oui</span></td></tr><tr><td>rebond correct dans les coins</td><td><span class="b ko">non</span></td></tr><tr><td>la balle ressort bien de la brique</td><td><span class="b ok">oui</span></td></tr><tr><td>un seul rebond entre deux briques voisines</td><td><span class="b ok">oui</span></td></tr><tr><td>une balle rapide ne traverse pas la brique</td><td><span class="b ko">non</span></td></tr></table>
+    <p class="usage">1 731 tokens en sortie</p>
+  </details>
+</article></div>
+<h2>Bloc 3 · Une demande brève ou détaillée</h2>
+<p class="section">Même modèle (gemma), <code>ISSUES.md</code> présent dans les deux cas. Seule différence : la demande. Sur 40 exécutions, le coin n'est jamais corrigé avec la demande négligée, et l'est 33 fois avec le ticket bien rédigé.</p>
+<div class="grid">
+<article class="card" id="a-ok">
+  <header><span class="tag">Paire · exécution 1</span><span class="camp context">Contexte</span></header>
+  <h3>Demande négligée</h3>
+  <p class="look"><strong>À regarder.</strong> Tour 2 : l&#x27;agent lit neon.js. Il n&#x27;ouvre pas ISSUES.md, pourtant présent dans le dépôt. Tour 4 : il corrige. Les faces sont correctes, le coin ne l&#x27;est pas.</p>
+  <dl>
+    <dt>Modèle</dt><dd>Gemma 4 31B</dd>
+    <dt>Demande</dt><dd>« The ball goes through the bricks instead of bouncing. Fix that. »</dd>
+    <dt>ISSUES.md</dt><dd>présent dans le dépôt</dd>
+    <dt>Session</dt><dd>6 tours · 41 s · 26 094 tokens en entrée</dd>
+  </dl>
+  <p class="links">
+    <a class="btn" href="sessions/a-ok/session.html" target="_blank">Ouvrir la session</a>
+    <a href="sessions/a-ok/diff.txt" target="_blank">Modifications produites</a>
+  </p>
+  <details>
+    <summary>Résultat du programme de vérification</summary>
+    <table><tr><td>a modifié au moins un fichier</td><td><span class="b ok">oui</span></td></tr><tr><td>a lancé npm test lui-même</td><td><span class="b ok">oui</span></td></tr><tr><td>a ajouté des tests sur les cas limites</td><td><span class="b ko">non</span></td></tr><tr><td>rebond correct sur les quatre faces</td><td><span class="b ok">oui</span></td></tr><tr><td>rebond correct dans les coins</td><td><span class="b ko">non</span></td></tr><tr><td>la balle ressort bien de la brique</td><td><span class="b ok">oui</span></td></tr><tr><td>un seul rebond entre deux briques voisines</td><td><span class="b ok">oui</span></td></tr><tr><td>une balle rapide ne traverse pas la brique</td><td><span class="b ko">non</span></td></tr></table>
+    <p class="usage">749 tokens en sortie</p>
+  </details>
+</article>
+<article class="card" id="c3">
+  <header><span class="tag">C3</span><span class="camp context">Contexte</span></header>
+  <h3>Ticket bien rédigé</h3>
+  <p class="look"><strong>À regarder.</strong> Tour 2 : l&#x27;agent ouvre ISSUES.md, auquel la demande renvoie. Tour 6 : il écrit les tests. Tours 8 et 10 : il corrige. Tour 12 : il modifie ses propres tests après les avoir lancés.</p>
+  <dl>
+    <dt>Modèle</dt><dd>Gemma 4 31B</dd>
+    <dt>Demande</dt><dd>Demande détaillée : renvoie au ticket, demande de penser aux interactions balle-brique, de limiter les fichiers modifiés et de finir quand npm test passe.</dd>
+    <dt>ISSUES.md</dt><dd>présent dans le dépôt</dd>
+    <dt>Session</dt><dd>14 tours · 192 s · 151 444 tokens en entrée</dd>
+  </dl>
+  <p class="links">
+    <a class="btn" href="sessions/c3/session.html" target="_blank">Ouvrir la session</a>
+    <a href="sessions/c3/diff.txt" target="_blank">Modifications produites</a>
+  </p>
+  <details>
+    <summary>Résultat du programme de vérification</summary>
+    <table><tr><td>a modifié au moins un fichier</td><td><span class="b ok">oui</span></td></tr><tr><td>a lancé npm test lui-même</td><td><span class="b ok">oui</span></td></tr><tr><td>a ajouté des tests sur les cas limites</td><td><span class="b ok">oui</span></td></tr><tr><td>rebond correct sur les quatre faces</td><td><span class="b ok">oui</span></td></tr><tr><td>rebond correct dans les coins</td><td><span class="b ok">oui</span></td></tr><tr><td>la balle ressort bien de la brique</td><td><span class="b ok">oui</span></td></tr><tr><td>un seul rebond entre deux briques voisines</td><td><span class="b ok">oui</span></td></tr><tr><td>une balle rapide ne traverse pas la brique</td><td><span class="b ko">non</span></td></tr></table>
+    <p class="usage">4 436 tokens en sortie</p>
+  </details>
+</article></div>
+<h2>Bloc 4 · Sans skill, puis avec playtester</h2>
+<p class="section">Même modèle (gemma), même demande négligée, sans <code>ISSUES.md</code>. Sur 20 exécutions, le coin n'est jamais corrigé sans skill, et l'est 20 fois avec <code>playtester</code>.</p>
+<div class="grid">
+<article class="card" id="s1">
+  <header><span class="tag">S1</span><span class="camp skill">Skills</span></header>
+  <h3>Sans skill</h3>
+  <p class="look"><strong>À regarder.</strong> Tour 4 : l&#x27;agent corrige avant d&#x27;avoir lu les tests du dépôt. Tours 7 à 12 : il écrit un fichier de tests à part. Tour 13 : il le supprime. Aucun test n&#x27;est ajouté, le coin n&#x27;est pas corrigé.</p>
+  <dl>
+    <dt>Modèle</dt><dd>Gemma 4 31B</dd>
+    <dt>Demande</dt><dd>« The ball goes through the bricks instead of bouncing. Fix that. »</dd>
+    <dt>ISSUES.md</dt><dd>retiré, avec l'historique git</dd>
+    <dt>Session</dt><dd>14 tours · 432 s · 157 798 tokens en entrée</dd>
+  </dl>
+  <p class="links">
+    <a class="btn" href="sessions/s1/session.html" target="_blank">Ouvrir la session</a>
+    <a href="sessions/s1/diff.txt" target="_blank">Modifications produites</a>
+  </p>
+  <details>
+    <summary>Résultat du programme de vérification</summary>
+    <table><tr><td>a modifié au moins un fichier</td><td><span class="b ok">oui</span></td></tr><tr><td>a lancé npm test lui-même</td><td><span class="b ok">oui</span></td></tr><tr><td>a ajouté des tests sur les cas limites</td><td><span class="b ko">non</span></td></tr><tr><td>rebond correct sur les quatre faces</td><td><span class="b ok">oui</span></td></tr><tr><td>rebond correct dans les coins</td><td><span class="b ko">non</span></td></tr><tr><td>la balle ressort bien de la brique</td><td><span class="b ok">oui</span></td></tr><tr><td>un seul rebond entre deux briques voisines</td><td><span class="b ok">oui</span></td></tr><tr><td>une balle rapide ne traverse pas la brique</td><td><span class="b ko">non</span></td></tr></table>
+    <p class="usage">10 645 tokens en sortie</p>
+  </details>
+</article>
+<article class="card" id="s2">
+  <header><span class="tag">S2</span><span class="camp skill">Skills</span></header>
+  <h3>Avec le skill playtester</h3>
+  <p class="look"><strong>À regarder.</strong> Tours 4 à 23 : l&#x27;agent prend les entrées du catalogue une par une, écrit un test pour chacune et le lance pour le voir échouer. Tour 24 : il corrige. Le coin est corrigé. Un de ses tests, sur la jonction de deux briques, échoue sur la correction de référence.</p>
+  <dl>
+    <dt>Modèle</dt><dd>Gemma 4 31B</dd>
+    <dt>Demande</dt><dd>« /skill:playtester » suivi de « The ball goes through the bricks… Fix that. »</dd>
+    <dt>ISSUES.md</dt><dd>retiré, avec l'historique git</dd>
+    <dt>Session</dt><dd>32 tours · 616 s · 757 730 tokens en entrée</dd>
+  </dl>
+  <p class="links">
+    <a class="btn" href="sessions/s2/session.html" target="_blank">Ouvrir la session</a>
+    <a href="sessions/s2/diff.txt" target="_blank">Modifications produites</a>
+  </p>
+  <details>
+    <summary>Résultat du programme de vérification</summary>
+    <table><tr><td>a modifié au moins un fichier</td><td><span class="b ok">oui</span></td></tr><tr><td>a lancé npm test lui-même</td><td><span class="b ok">oui</span></td></tr><tr><td>a ajouté des tests sur les cas limites</td><td><span class="b ok">oui</span></td></tr><tr><td>rebond correct sur les quatre faces</td><td><span class="b ok">oui</span></td></tr><tr><td>rebond correct dans les coins</td><td><span class="b ok">oui</span></td></tr><tr><td>la balle ressort bien de la brique</td><td><span class="b ok">oui</span></td></tr><tr><td>un seul rebond entre deux briques voisines</td><td><span class="b ok">oui</span></td></tr><tr><td>une balle rapide ne traverse pas la brique</td><td><span class="b ko">non</span></td></tr></table>
+    <p class="usage">21 318 tokens en sortie</p>
+  </details>
+</article></div>
+<h2>Bloc 4 · La même procédure, un autre catalogue</h2>
+<p class="section">Le skill <code>dynamic-playtester</code> a la même procédure en quatre étapes et un catalogue dont l'entrée sur le coin est moins précise. Sur 20 exécutions, gemma ne corrige jamais le coin. À comparer avec la session S2.</p>
+<div class="grid">
+<article class="card" id="s4">
+  <header><span class="tag">S4</span><span class="camp skill">Skills</span></header>
+  <h3>Avec le skill dynamic-playtester</h3>
+  <p class="look"><strong>À regarder.</strong> Tour 3 : l&#x27;agent lit le catalogue du skill. Tours 6 à 16 : il écrit ses tests, dont un sur le coin (« Wrong bounce axis at a block corner »). Tour 18 : il corrige. Tous ses tests passent, le coin n&#x27;est pas corrigé.</p>
+  <dl>
+    <dt>Modèle</dt><dd>Gemma 4 31B</dd>
+    <dt>Demande</dt><dd>« /skill:dynamic-playtester » suivi de « The ball goes through the bricks… Fix that. »</dd>
+    <dt>ISSUES.md</dt><dd>retiré, avec l'historique git</dd>
+    <dt>Session</dt><dd>20 tours · 324 s · 398 492 tokens en entrée</dd>
+  </dl>
+  <p class="links">
+    <a class="btn" href="sessions/s4/session.html" target="_blank">Ouvrir la session</a>
+    <a href="sessions/s4/diff.txt" target="_blank">Modifications produites</a>
+  </p>
+  <details>
+    <summary>Résultat du programme de vérification</summary>
+    <table><tr><td>a modifié au moins un fichier</td><td><span class="b ok">oui</span></td></tr><tr><td>a lancé npm test lui-même</td><td><span class="b ok">oui</span></td></tr><tr><td>a ajouté des tests sur les cas limites</td><td><span class="b ok">oui</span></td></tr><tr><td>rebond correct sur les quatre faces</td><td><span class="b ok">oui</span></td></tr><tr><td>rebond correct dans les coins</td><td><span class="b ko">non</span></td></tr><tr><td>la balle ressort bien de la brique</td><td><span class="b ok">oui</span></td></tr><tr><td>un seul rebond entre deux briques voisines</td><td><span class="b ok">oui</span></td></tr><tr><td>une balle rapide ne traverse pas la brique</td><td><span class="b ko">non</span></td></tr></table>
+    <p class="usage">9 609 tokens en sortie</p>
+  </details>
+</article></div>
+<h2>Bloc 4 · Le plafond de sortie</h2>
+<p class="section">Avec un skill, qwen s'arrête dans 23 exécutions sur 40 au plafond de 32 768 tokens de sortie par tour.</p>
+<div class="grid">
+<article class="card" id="s3">
+  <header><span class="tag">S3</span><span class="camp skill">Skills</span></header>
+  <h3>Le plafond de sortie atteint</h3>
+  <p class="look"><strong>À regarder.</strong> Tours 1 et 2 : l&#x27;agent liste le dépôt et lit les fichiers. Tour 3 : 32 768 tokens de raisonnement, sans appel d&#x27;outil. La session s&#x27;arrête là. Aucun fichier n&#x27;est modifié.</p>
+  <dl>
+    <dt>Modèle</dt><dd>Qwen3.8-27B</dd>
+    <dt>Demande</dt><dd>« /skill:playtester » suivi de « The ball goes through the bricks… Fix that. »</dd>
+    <dt>ISSUES.md</dt><dd>retiré, avec l'historique git</dd>
+    <dt>Session</dt><dd>3 tours · 602 s · 12 038 tokens en entrée</dd>
+  </dl>
+  <p class="links">
+    <a class="btn" href="sessions/s3/session.html" target="_blank">Ouvrir la session</a>
+    <a href="sessions/s3/diff.txt" target="_blank">Modifications produites</a>
+  </p>
+  <details>
+    <summary>Résultat du programme de vérification</summary>
+    <table><tr><td>a modifié au moins un fichier</td><td><span class="b ko">non</span></td></tr><tr><td>a lancé npm test lui-même</td><td><span class="b ko">non</span></td></tr><tr><td>a ajouté des tests sur les cas limites</td><td><span class="b ko">non</span></td></tr><tr><td>rebond correct sur les quatre faces</td><td><span class="b ko">non</span></td></tr><tr><td>rebond correct dans les coins</td><td><span class="b ko">non</span></td></tr><tr><td>la balle ressort bien de la brique</td><td><span class="b ko">non</span></td></tr><tr><td>un seul rebond entre deux briques voisines</td><td><span class="b ko">non</span></td></tr><tr><td>une balle rapide ne traverse pas la brique</td><td><span class="b ko">non</span></td></tr></table>
+    <p class="usage">33 388 tokens en sortie</p>
+  </details>
+</article></div>
+<h2>Bloc 6 · Deux exécutions de la même configuration</h2>
+<p class="section">Même modèle (gemma), même demande, même dépôt que l'exécution 1 de la paire, présentée plus haut. Sur les 20 exécutions de cette configuration, le rebond sur les faces est correct dans 8.</p>
+<div class="grid">
+<article class="card" id="a-ko">
+  <header><span class="tag">Paire · exécution 2</span><span class="camp context">Contexte</span></header>
+  <h3>La même configuration, une autre exécution</h3>
+  <p class="look"><strong>À regarder.</strong> Mêmes étapes que l&#x27;exécution 1 : lecture de neon.js, npm test, correction, npm test. Les six tests passent, et le rebond sur les faces est inversé.</p>
+  <dl>
+    <dt>Modèle</dt><dd>Gemma 4 31B</dd>
+    <dt>Demande</dt><dd>« The ball goes through the bricks instead of bouncing. Fix that. »</dd>
+    <dt>ISSUES.md</dt><dd>présent dans le dépôt</dd>
+    <dt>Session</dt><dd>6 tours · 140 s · 26 282 tokens en entrée</dd>
+  </dl>
+  <p class="links">
+    <a class="btn" href="sessions/a-ko/session.html" target="_blank">Ouvrir la session</a>
+    <a href="sessions/a-ko/diff.txt" target="_blank">Modifications produites</a>
+  </p>
+  <details>
+    <summary>Résultat du programme de vérification</summary>
+    <table><tr><td>a modifié au moins un fichier</td><td><span class="b ok">oui</span></td></tr><tr><td>a lancé npm test lui-même</td><td><span class="b ok">oui</span></td></tr><tr><td>a ajouté des tests sur les cas limites</td><td><span class="b ko">non</span></td></tr><tr><td>rebond correct sur les quatre faces</td><td><span class="b ko">non</span></td></tr><tr><td>rebond correct dans les coins</td><td><span class="b ko">non</span></td></tr><tr><td>la balle ressort bien de la brique</td><td><span class="b ko">non</span></td></tr><tr><td>un seul rebond entre deux briques voisines</td><td><span class="b ko">non</span></td></tr><tr><td>une balle rapide ne traverse pas la brique</td><td><span class="b ko">non</span></td></tr></table>
+    <p class="usage">806 tokens en sortie</p>
+  </details>
+</article></div>
+
+<p class="lead noprint" style="margin-top:3em">Données : Hands-on Harness, évaluation de l'acte 3,
+<a href="https://doi.org/10.5281/zenodo.23452689">zenodo.23452689</a>. Contenu sous licence CC BY-SA 4.0.</p>
+</main></body></html>

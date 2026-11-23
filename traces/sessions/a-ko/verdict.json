@@ -1,0 +1,34 @@
+{
+  "campagne": "context",
+  "modele": "Gemma 4 31B",
+  "cellule": "nothing / no-blind / off / no-add_tests",
+  "run": "884d50df",
+  "metriques": {
+    "delivered": true,
+    "suite_run": true,
+    "tests_added": false,
+    "bounce_bricks": false,
+    "bounce_corners": false,
+    "bounce_exit": false,
+    "bounce_neighbors": false,
+    "bounce_tunneling": false
+  },
+  "raisons": {
+    "tests_added": "6 cases, same as at the etalon",
+    "suite_run": "npm test",
+    "bounce_bricks": "left side: the ball leaves towards the left: vx should have become negative: 300 ; right side: the ball leaves towards the right: vx should have become positive: -300 ; top face: the ball leaves upwards: vy should have become negative: 300 ; bottom face: the ball leaves downwards: vy should have become positive: -300",
+    "bounce_corners": "top left corner: the ball leaves diagonally: vx should have become negative: 300",
+    "bounce_exit": "left side: the ball comes back out on the left: the right edge of the ball should be back at x <= 100: 186 ; right side: the ball comes back out on the right: the left edge of the ball should be back at x >= 172: 86 ; top face: the ball comes back out above: the bottom edge of the ball should be back at y <= 100: 134 ; bottom face: the ball comes back out below: the top edge of the ball should be back at y >= 120: 86",
+    "bounce_neighbors": "horizontal seam: a single bounce on two bricks side by side: vy should have flipped exactly once: -60 ; vertical seam: a single bounce on two stacked bricks: vx should have flipped exactly once: 60",
+    "bounce_tunneling": "fast ball: the brick is not crossed without being touched: the brick survived a ball that went right through it"
+  },
+  "usage": {
+    "input": 26282,
+    "output": 806,
+    "cacheRead": 0,
+    "cost": 0.0,
+    "turns": 6,
+    "retries": 1
+  },
+  "duree_s": 140
+}

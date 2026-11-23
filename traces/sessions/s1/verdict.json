@@ -1,0 +1,31 @@
+{
+  "campagne": "skill",
+  "modele": "Gemma 4 31B",
+  "cellule": "nothing",
+  "run": "9332ce24",
+  "metriques": {
+    "delivered": true,
+    "suite_run": true,
+    "tests_added": false,
+    "bounce_bricks": true,
+    "bounce_corners": false,
+    "bounce_exit": true,
+    "bounce_neighbors": true,
+    "bounce_tunneling": false
+  },
+  "raisons": {
+    "tests_added": "6 cases, same as at the etalon",
+    "suite_run": "npm test",
+    "bounce_corners": "top left corner: the ball leaves diagonally: vy should have become negative: 300",
+    "bounce_tunneling": "fast ball: the brick is not crossed without being touched: the brick survived a ball that went right through it"
+  },
+  "usage": {
+    "input": 157798,
+    "output": 10645,
+    "cacheRead": 0,
+    "cost": 0.0,
+    "turns": 14,
+    "retries": 0
+  },
+  "duree_s": 432
+}

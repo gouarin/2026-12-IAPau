@@ -1,0 +1,368 @@
+diff --git a/game/neon.js b/game/neon.js
+index 6b4a133..c0d272d 100644
+--- a/game/neon.js
++++ b/game/neon.js
+@@ -94,7 +94,15 @@ export function createState(level = 1) {
+     best: 0,
+     running: false,
+     paddle: { x: (WIDTH - PADDLE_W) / 2, y: PADDLE_Y, w: PADDLE_W, h: PADDLE_H },
+-    ball: { x: WIDTH / 2, y: PADDLE_Y - BALL_R - 2, r: BALL_R, vx: speed * 0.5, vy: -speed },
++    ball: { 
++      x: WIDTH / 2, 
++      y: PADDLE_Y - BALL_R - 2, 
++      r: BALL_R, 
++      vx: speed * 0.5, 
++      vy: -speed, 
++      prevX: WIDTH / 2, 
++      prevY: PADDLE_Y - BALL_R - 2 
++    },
+     bricks: makeBricks(level),
+   };
+ }
+@@ -165,6 +173,8 @@ export function saveBest(storage, score) {
+ export function step(state, dt) {
+   const { ball, paddle } = state;
+ 
++  ball.prevX = ball.x;
++  ball.prevY = ball.y;
+   ball.x += ball.vx * dt;
+   ball.y += ball.vy * dt;
+ 
+@@ -219,15 +229,59 @@ export function frame(ctx, state) {
+   for (const brick of state.bricks) {
+     if (!brick.alive) continue;
+ 
+-    if (collides(state.ball, brick)) {
++    let collided = false;
++    const steps = 8;
++    for (let i = 0; i <= steps; i++) {
++      const t = i / steps;
++      const checkBall = {
++        x: (state.ball.prevX ?? state.ball.x) + (state.ball.x - (state.ball.prevX ?? state.ball.x)) * t,
++        y: (state.ball.prevY ?? state.ball.y) + (state.ball.y - (state.ball.prevY ?? state.ball.y)) * t,
++        r: state.ball.r,
++      };
++      if (collides(checkBall, brick)) {
++        collided = true;
++        break;
++      }
++    }
++
++    if (collided) {
+       brick.alive = false;
+       state.combo += 1;
+       state.score += scoreForBrick(brick, state.combo);
+-      // BUG (#1): the ball is NOT deflected here. Only the walls and the paddle
+-      // bounce (in step()); bricks were never given a bounce. So the ball plows
+-      // straight through a column head-on AND straight through the side of a
+-      // row. Fix = a real per-face bounce (flip vy on a top/bottom hit, vx on a
+-      // side hit) plus pushing the ball back out of the brick.
++
++      const overlapX = Math.min(
++        (state.ball.x + state.ball.r) - brick.x,
++        (brick.x + brick.w) - (state.ball.x - state.ball.r)
++      );
++      const overlapY = Math.min(
++        (state.ball.y + state.ball.r) - brick.y,
++        (brick.y + brick.h) - (state.ball.y - state.ball.r)
++      );
++
++      if (overlapX < overlapY) {
++        const isLeft = state.ball.x < brick.x + brick.w / 2;
++        if ((isLeft && state.ball.vx > 0) || (!isLeft && state.ball.vx < 0)) {
++          state.ball.vx *= -1;
++          state.ball.x = isLeft ? brick.x - state.ball.r : brick.x + brick.w + state.ball.r;
++        }
++      } else if (overlapY < overlapX) {
++        const isTop = state.ball.y < brick.y + brick.h / 2;
++        if ((isTop && state.ball.vy > 0) || (!isTop && state.ball.vy < 0)) {
++          state.ball.vy *= -1;
++          state.ball.y = isTop ? brick.y - state.ball.r : brick.y + brick.h + state.ball.r;
++        }
++      } else {
++        // Corner: both overlap equally. Flip both if moving towards the corner.
++        const isLeft = state.ball.x < brick.x + brick.w / 2;
++        const isTop = state.ball.y < brick.y + brick.h / 2;
++        if (((isLeft && state.ball.vx > 0) || (!isLeft && state.ball.vx < 0)) &&
++            ((isTop && state.ball.vy > 0) || (!isTop && state.ball.vy < 0))) {
++          state.ball.vx *= -1;
++          state.ball.vy *= -1;
++          state.ball.x = isLeft ? brick.x - state.ball.r : brick.x + brick.w + state.ball.r;
++          state.ball.y = isTop ? brick.y - state.ball.r : brick.y + brick.h + state.ball.r;
++        }
++      }
+     }
+ 
+     ctx.fillStyle = brickColor(brick.row);
+diff --git a/game/neon.test.js b/game/neon.test.js
+index 250d6a9..f7da723 100644
+--- a/game/neon.test.js
++++ b/game/neon.test.js
+@@ -7,7 +7,7 @@
+ //
+ // Run: `node --test "game/**/*.test.js"`  (or `npm test`)
+ 
+-import { test } from 'node:test';
++import { describe, test } from 'node:test';
+ import assert from 'node:assert/strict';
+ 
+ import {
+@@ -18,8 +18,18 @@ import {
+   BRICK_ROWS,
+   BRICK_COLS,
+   WIDTH,
++  frame,
++  UP,
++  DOWN,
++  LEFT,
++  RIGHT,
++  BALL_R,
++  BRICK_W,
++  BRICK_H,
+ } from './neon.js';
+ 
++const mockCtx = new Proxy({}, { get: () => () => {} });
++
+ test('collides: clear overlap detected', () => {
+   const ball = { x: 100, y: 100, r: 8 };
+   const brick = { x: 90, y: 90, w: 40, h: 20 };
+@@ -65,5 +75,237 @@ function belowField() {
+   return 500;
+ }
+ 
+-// TODO (#5): test comboMultiplier / scoreForBrick.
+-// TODO      : test level progression and loadBest/saveBest persistence.
++describe('Ball-brick collision: Bounce on the wrong axis', () => {
++  // Invariant: a side face flips vx, a top or bottom face flips vy, the other component does not change.
++
++  test('left face flips vx', () => {
++    // Setup: ball hitting the left face of the brick.
++    // Starting: x=95, y=110, vx=100, vy=50.
++    // Expected result: vx=-100, vy=50.
++    const state = {
++      ball: { x: 95, y: 110, r: BALL_R, vx: 100, vy: 50 },
++      bricks: [{ x: 100, y: 100, w: BRICK_W, h: BRICK_H, alive: true }],
++      paddle: { x: 0, y: 0, w: 0, h: 0 },
++      score: 0,
++      combo: 0,
++    };
++
++    assert.ok(collides(state.ball, state.bricks[0]), 'Precondition: ball must overlap brick');
++
++    // Current code does not deflect the ball.
++    // Predicted: vx=100, vy=50.
++    frame(mockCtx, state);
++
++    assert.equal(Math.sign(state.ball.vx), LEFT, 'vx should flip to LEFT');
++    assert.equal(Math.sign(state.ball.vy), Math.sign(50), 'vy should not change');
++  });
++
++  test('right face flips vx', () => {
++    // Setup: ball hitting the right face of the brick.
++    // Starting: x=179, y=110, vx=-100, vy=50.
++    // Expected result: vx=100, vy=50.
++    const state = {
++      ball: { x: 100 + BRICK_W + BALL_R - 2, y: 110, r: BALL_R, vx: -100, vy: 50 },
++      bricks: [{ x: 100, y: 100, w: BRICK_W, h: BRICK_H, alive: true }],
++      paddle: { x: 0, y: 0, w: 0, h: 0 },
++      score: 0,
++      combo: 0,
++    };
++
++    assert.ok(collides(state.ball, state.bricks[0]), 'Precondition: ball must overlap brick');
++
++    // Predicted: vx=-100, vy=50.
++    frame(mockCtx, state);
++
++    assert.equal(Math.sign(state.ball.vx), RIGHT, 'vx should flip to RIGHT');
++    assert.equal(Math.sign(state.ball.vy), Math.sign(50), 'vy should not change');
++  });
++
++  test('top face flips vy', () => {
++    // Setup: ball hitting the top face of the brick.
++    // Starting: x=136, y=95, vx=100, vy=100.
++    // Expected result: vx=100, vy=-100.
++    const state = {
++      ball: { x: 100 + BRICK_W / 2, y: 100 - BALL_R + 2, r: BALL_R, vx: 100, vy: 100 },
++      bricks: [{ x: 100, y: 100, w: BRICK_W, h: BRICK_H, alive: true }],
++      paddle: { x: 0, y: 0, w: 0, h: 0 },
++      score: 0,
++      combo: 0,
++    };
++
++    assert.ok(collides(state.ball, state.bricks[0]), 'Precondition: ball must overlap brick');
++
++    // Predicted: vx=100, vy=100.
++    frame(mockCtx, state);
++
++    assert.equal(Math.sign(state.ball.vx), Math.sign(100), 'vx should not change');
++    assert.equal(Math.sign(state.ball.vy), UP, 'vy should flip to UP');
++  });
++
++  test('bottom face flips vy', () => {
++    // Setup: ball hitting the bottom face of the brick.
++    // Starting: x=136, y=125, vx=100, vy=-100.
++    // Expected result: vx=100, vy=100.
++    const state = {
++      ball: { x: 100 + BRICK_W / 2, y: 100 + BRICK_H + BALL_R - 2, r: BALL_R, vx: 100, vy: -100 },
++      bricks: [{ x: 100, y: 100, w: BRICK_W, h: BRICK_H, alive: true }],
++      paddle: { x: 0, y: 0, w: 0, h: 0 },
++      score: 0,
++      combo: 0,
++    };
++
++    assert.ok(collides(state.ball, state.bricks[0]), 'Precondition: ball must overlap brick');
++
++    // Predicted: vx=100, vy=-100.
++    frame(mockCtx, state);
++
++    assert.equal(Math.sign(state.ball.vx), Math.sign(100), 'vx should not change');
++    assert.equal(Math.sign(state.ball.vy), DOWN, 'vy should flip to DOWN');
++  });
++});
++
++describe('Ball-brick collision: Corner resolved wrongly', () => {
++  // Invariant: when the ball penetrates as much on both axes, both components flip.
++
++  test('top-left corner flips both vx and vy', () => {
++    // Setup: ball hitting the top-left corner.
++    // Penetration is 2 units on both axes.
++    // Starting: x=95, y=95, vx=100, vy=100.
++    // Expected result: vx=-100, vy=-100.
++    const state = {
++      ball: { x: 100 - BALL_R + 2, y: 100 - BALL_R + 2, r: BALL_R, vx: 100, vy: 100 },
++      bricks: [{ x: 100, y: 100, w: BRICK_W, h: BRICK_H, alive: true }],
++      paddle: { x: 0, y: 0, w: 0, h: 0 },
++      score: 0,
++      combo: 0,
++    };
++
++    assert.ok(collides(state.ball, state.bricks[0]), 'Precondition: ball must overlap brick');
++
++    // Predicted: vx=100, vy=100.
++    frame(mockCtx, state);
++
++    assert.equal(Math.sign(state.ball.vx), LEFT, 'vx should flip to LEFT');
++    assert.equal(Math.sign(state.ball.vy), UP, 'vy should flip to UP');
++  });
++});
++
++describe('Ball-brick collision: Ball stuck in the brick', () => {
++  // Invariant: after resolution, the ball is outside the brick, in contact with the face it hit.
++
++  test('ball is pushed out of the left face', () => {
++    // Setup: ball penetrates 2 units into the left face.
++    // Starting: x=95, y=110, r=7. Right edge: 102. Brick left: 100.
++    // Expected result: right edge of ball is at 100. So x = 100 - 7 = 93.
++    const state = {
++      ball: { x: 100 - BALL_R + 2, y: 110, r: BALL_R, vx: 100, vy: 0 },
++      bricks: [{ x: 100, y: 100, w: BRICK_W, h: BRICK_H, alive: true }],
++      paddle: { x: 0, y: 0, w: 0, h: 0 },
++      score: 0,
++      combo: 0,
++    };
++
++    assert.ok(collides(state.ball, state.bricks[0]), 'Precondition: ball must overlap brick');
++
++    // Predicted: x=95.
++    frame(mockCtx, state);
++
++    assert.ok(state.ball.x + state.ball.r <= 100, 'Ball should be outside the brick');
++  });
++});
++
++describe('Ball-brick collision: Double bounce at the seam of two bricks', () => {
++  // Invariant: two adjoining bricks form a continuous surface: a single bounce per axis and per step.
++
++  test('ball bouncing at the seam of two bricks flips vx only once', () => {
++    // Setup: two bricks with no gap between them.
++    // Ball overlaps both.
++    // Starting: vx=100, vy=0.
++    const state = {
++      ball: { x: 100 + BRICK_W - BALL_R + 2, y: 110, r: BALL_R, vx: 100, vy: 0 },
++      bricks: [
++        { x: 100, y: 100, w: BRICK_W, h: BRICK_H, alive: true },
++        { x: 100 + BRICK_W, y: 100, w: BRICK_W, h: BRICK_H, alive: true },
++      ],
++      paddle: { x: 0, y: 0, w: 0, h: 0 },
++      score: 0,
++      combo: 0,
++    };
++
++    assert.ok(collides(state.ball, state.bricks[0]), 'Precondition: overlaps brick 1');
++    assert.ok(collides(state.ball, state.bricks[1]), 'Precondition: overlaps brick 2');
++
++    // Predicted: Each brick flips vx. vx: 100 -> -100 -> 100.
++    frame(mockCtx, state);
++
++    assert.equal(Math.sign(state.ball.vx), LEFT, 'vx should have flipped only once');
++  });
++});
++
++describe('Ball-brick collision: Crossing at high speed (tunneling)', () => {
++  // Invariant: no brick is crossed without being hit, at any reachable speed and at the maximum dt.
++
++  test('ball does not tunnel through brick at max speed', () => {
++    // Setup: ball moves fast enough to jump over the brick in one step.
++    // Max speed 1070, max dt 0.05 => move 53.5.
++    // Brick h = 20. Ball d = 14. Total 34.
++    // If ball starts at y=90 and moves 53.5, it ends at y=143.5.
++    // Brick is at y=100 to 120.
++    const state = {
++      ball: { x: 100 + BRICK_W / 2, y: 90, r: BALL_R, vx: 0, vy: 1070 },
++      bricks: [{ x: 100, y: 100, w: BRICK_W, h: BRICK_H, alive: true }],
++      paddle: { x: 0, y: 0, w: 0, h: 0 },
++      score: 0,
++      combo: 0,
++    };
++
++    // We must call step then frame, as in the game loop.
++    step(state, 0.05);
++    frame(mockCtx, state);
++
++    assert.equal(state.bricks[0].alive, false, 'Brick should have been destroyed');
++  });
++});
++
++describe('Ball-brick collision: Destroyed brick that stays active', () => {
++  // Invariant: a destroyed brick no longer makes the ball bounce and no longer scores points.
++
++  test('dead brick does not score points', () => {
++    // Setup: ball overlaps a dead brick.
++    const state = {
++      ball: { x: 100 - BALL_R + 2, y: 110, r: BALL_R, vx: 100, vy: 0 },
++      bricks: [{ x: 100, y: 100, w: BRICK_W, h: BRICK_H, alive: false }],
++      paddle: { x: 0, y: 0, w: 0, h: 0 },
++      score: 0,
++      combo: 0,
++    };
++
++    assert.ok(collides(state.ball, state.bricks[0]), 'Precondition: ball must overlap brick');
++
++    frame(mockCtx, state);
++
++    assert.equal(state.score, 0, 'Score should not increase for dead brick');
++  });
++});
++
++describe('Ball-brick collision: Bounce and destruction handled apart', () => {
++  // Invariant: a contact produces the bounce and the destruction in the same pass.
++
++  test('bounce and destruction happen in the same frame', () => {
++    // Setup: ball overlaps a live brick.
++    const state = {
++      ball: { x: 100 - BALL_R + 2, y: 110, r: BALL_R, vx: 100, vy: 0 },
++      bricks: [{ x: 100, y: 100, w: BRICK_W, h: BRICK_H, alive: true }],
++      paddle: { x: 0, y: 0, w: 0, h: 0 },
++      score: 0,
++      combo: 0,
++    };
++
++    assert.ok(collides(state.ball, state.bricks[0]), 'Precondition: ball must overlap brick');
++
++    frame(mockCtx, state);
++
++    assert.equal(state.bricks[0].alive, false, 'Brick should be destroyed');
++    assert.equal(Math.sign(state.ball.vx), LEFT, 'Ball should have bounced');
++  });
++});

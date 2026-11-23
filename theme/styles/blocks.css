@@ -1,0 +1,654 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   Blocks - recurring compositions used by the deck's slides
+   Les cadres au crayon viennent de components.css (règle ::after commune) ;
+   ici on ne règle que la composition et la couleur du crayon (--pc).
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Speakers ──────────────────────────────────────────────────────────── */
+
+.speaker {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 1.4rem 1.6rem;
+  --speaker-c: var(--blue);
+  --pc: var(--blue);
+}
+.speaker.is-max { --speaker-c: var(--accent); --pc: var(--accent); }
+
+.speaker-head { display: flex; align-items: center; gap: 1.1rem; }
+.speaker .avatar { width: 96px; height: 96px; flex: none; }
+.speaker-name {
+  font-family: var(--font-title);
+  font-size: 1.6rem;
+  font-weight: 680;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.speaker-org {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  margin-top: 0.25rem;
+}
+.speaker ul > li::before { background: var(--speaker-c); }
+
+/* ── Acts (programme) ──────────────────────────────────────────────────── */
+
+.act {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  padding: 0.72rem 1.1rem;
+  --pc-o: 0.45;
+}
+.act:first-child { --pc: var(--accent); --pc-o: 0.95; }
+.act-n {
+  font-family: var(--font-title);
+  font-size: 1.9rem;
+  font-weight: 300;
+  line-height: 1;
+  color: var(--quiet);
+  width: 1.6rem;
+  flex: none;
+  text-align: center;
+}
+.act:first-child .act-n { color: var(--accent); }
+.act-body { flex: 1; }
+.act-title {
+  font-family: var(--font-title);
+  font-size: var(--fs-block);
+  font-weight: 640;
+  letter-spacing: -0.015em;
+}
+.act-desc {
+  font-size: 0.79rem;
+  color: var(--muted);
+  margin-top: 0.1rem;
+}
+
+/* ── Goals ─────────────────────────────────────────────────────────────── */
+
+.goal {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  padding: 1.1rem 1.3rem;
+  --pc-o: 0.5;
+}
+.goal:first-child { --pc: var(--accent); --pc-o: 0.95; }
+
+/* ── Dimensions (4 filtres) ────────────────────────────────────────────── */
+
+.criterion {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 1.5rem 1.15rem 1.2rem;
+}
+
+.criterion-k {
+  font-family: var(--font-title);
+  font-size: 1.9rem;
+  font-weight: 300;
+  line-height: 1;
+  color: var(--accent);
+}
+.criterion-t {
+  font-family: var(--font-title);
+  font-size: 1.15rem;
+  font-weight: 660;
+  letter-spacing: -0.02em;
+  margin: 0.45rem 0 0.5rem;
+}
+.criterion-d {
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: var(--muted);
+  margin: 0;
+}
+
+/* ── Roles (plan / exécute / vérifie) ──────────────────────────────────── */
+
+.role {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.95rem;
+  padding: 0.75rem 1rem;
+  font-size: 0.88rem;
+  --pc-o: 0.6;
+}
+
+/* ── Section definition stack (partie 3) ───────────────────────────────── */
+
+.definition { display: flex; flex-direction: column; }
+.def-row {
+  padding: 0.85rem 0;
+  border-top: 1px solid var(--line-2);
+}
+.def-row:last-child { border-bottom: 1px solid var(--line-2); }
+.def-k {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.28rem;
+}
+.def-v {
+  font-size: 0.97rem;
+  line-height: 1.4;
+  text-wrap: balance;
+  color: var(--ink-soft);
+}
+.def-v strong { color: var(--ink); font-weight: 600; }
+.def-row.is-hero .def-k { color: var(--accent-deep); }
+.def-row.is-hero .def-v { font-size: 1.12rem; color: var(--ink); }
+.def-row.is-hero .def-v strong { color: var(--accent-deep); }
+
+.definition-src {
+  margin-top: 1.1rem;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* ── Surprise → extension mapping ──────────────────────────────────────── */
+
+.surprises { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+
+.surprises-head {
+  display: grid;
+  grid-template-columns: 1fr 2.4rem 1.35fr;
+  gap: 0.9rem;
+  margin-bottom: 0.4rem;
+}
+.surprises-head > :nth-child(2) { grid-column: 3; }
+
+.surprises-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Une ligne par surprise, séparée par un filet au crayon. */
+.surprise {
+  position: relative;
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 2.4rem 1.35fr;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.5rem 0;
+}
+.surprise + .surprise::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -4px;
+  height: 8px;
+  background: var(--graphite);
+  opacity: 0.35;
+  -webkit-mask: var(--pc-rule-2) center / 100% 100% no-repeat;
+          mask: var(--pc-rule-2) center / 100% 100% no-repeat;
+}
+.s-left { font-size: 0.93rem; color: var(--ink); }
+.s-arrow {
+  width: 26px;
+  height: 12px;
+  justify-self: center;
+  font-size: 0;
+  background: var(--accent);
+  -webkit-mask: var(--pc-arrow) center / 100% 100% no-repeat;
+          mask: var(--pc-arrow) center / 100% 100% no-repeat;
+}
+.s-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+/* ── Advantages ────────────────────────────────────────────────────────── */
+
+.adv {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.95rem;
+  padding: 0.85rem 1.1rem;
+  border-radius: var(--r-md);
+  background: var(--surface);
+  font-size: 0.88rem;
+}
+
+/* ── IDE options ───────────────────────────────────────────────────────── */
+
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  padding: 0.9rem 1.3rem;
+  --pc-o: 0.5;
+}
+.choice.is-hero { --pc: var(--accent); --pc-o: 0.95; }
+.choice-k {
+  flex: none;
+  width: 5.2rem;
+  padding-top: 0.12rem;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--quiet);
+}
+.choice.is-hero .choice-k { color: var(--accent); }
+
+/* ── Maintenance steps ─────────────────────────────────────────────────── */
+
+.step {
+  padding: 0.7rem 0.8rem 0.75rem;
+  --pc-o: 0.55;
+}
+.step + .step::before {
+  content: '';
+  position: absolute;
+  left: -0.68rem;
+  top: calc(50% - 3px);
+  width: 0.56rem;
+  height: 6px;
+  background: var(--graphite-2);
+  -webkit-mask: var(--pc-arrow) center / 100% 100% no-repeat;
+          mask: var(--pc-arrow) center / 100% 100% no-repeat;
+}
+.step-n {
+  display: block;
+  font-family: var(--font-title);
+  font-size: 1.45rem;
+  font-weight: 300;
+  line-height: 1;
+  color: var(--accent);
+  margin-bottom: 0.35rem;
+}
+.step-t {
+  font-family: var(--font-title);
+  font-size: 0.95rem;
+  font-weight: 640;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+.step-d {
+  font-size: 0.7rem;
+  color: var(--muted);
+  margin-top: 0.08rem;
+}
+
+/* ── Pipeline strip ────────────────────────────────────────────────────── */
+
+.pipeline {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  padding: 0.7rem 1.15rem;
+  --pc: var(--accent);
+  --pc-o: 0.9;
+}
+.pipeline-k {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-deep);
+  flex: none;
+}
+.pipeline-flow {
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  letter-spacing: 0.01em;
+  flex: none;
+}
+.pipeline-flow i { color: var(--accent); font-style: normal; padding: 0 0.55em; }
+.pipeline-note {
+  font-size: 0.76rem;
+  color: var(--muted);
+  margin-left: auto;
+}
+
+/* ── Listes markdown stylées ───────────────────────────────────────────── */
+
+/* Paires clé / valeur : le **gras** de tête est la clé. */
+.specs ul { display: flex; flex-direction: column; gap: 0.5rem; }
+.specs li {
+  margin: 0;
+  padding: 0 0 0.5rem;
+  font-size: 0.84rem;
+  color: var(--muted);
+  border-bottom: 1px solid var(--line-2);
+}
+.specs li:last-child { border-bottom: none; padding-bottom: 0; }
+.specs li::before { display: none; }
+.specs li > strong:first-child {
+  display: inline-block;
+  min-width: 5.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 500;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--blue-deep);
+}
+
+/* Pastilles : une liste markdown, chaque item cerné au crayon. */
+.chips ul { display: contents; }
+.chips {
+  display: grid;
+  gap: 0.75rem;
+  align-content: center;
+}
+.chips li {
+  display: block;
+  margin: 0;
+  padding: 0.6rem 0.95rem 0.6rem 2.1rem;
+  font-size: 0.84rem;
+  color: var(--ink-soft);
+  --pc-o: 0.5;
+}
+.chips li::before {
+  left: 0.8rem;
+  /* sur la première ligne, même quand l'item passe à la ligne */
+  top: calc(0.6rem + 0.78em - 3px);
+}
+
+/* Exigences : l'item en **gras** est celui qui alerte. */
+.musts ul { display: flex; flex-direction: column; }
+.musts li {
+  margin: 0;
+  padding: 0.32rem 0 0.32rem 1.3rem;
+  font-size: 0.86rem;
+  color: var(--ink-soft);
+  border-bottom: 1px solid var(--line);
+}
+.musts li:last-child { border-bottom: none; }
+.musts li::before {
+  top: 0.82em;
+  background: var(--blue);
+}
+.musts li:has(strong) { color: var(--ink); }
+.musts li:has(strong)::before { background: var(--accent); }
+.musts li strong { font-weight: 500; }
+
+/* Dans une carte déjà cernée, les lignes ne reçoivent qu'un filet dessous. */
+.bullet-dash {
+  flex: none;
+  width: 14px;
+  height: 7px;
+  background: var(--accent);
+  -webkit-mask: var(--pc-dash) center / 100% 100% no-repeat;
+          mask: var(--pc-dash) center / 100% 100% no-repeat;
+}
+
+:is(.card, .card-soft, .card-accent, .card-teal) .bullet { padding: 0.45rem 0; }
+/* `:nth-child(n)` passe devant les cadres alternés de components.css, qui
+   sinon écrasent ce trait par un cadre aplati sur les lignes 2, 3 et 4. */
+:is(.card, .card-soft, .card-accent, .card-teal) .bullet:nth-child(n)::after {
+  inset: auto 0 -4px 0;
+  height: 8px;
+  opacity: 0.35;
+  -webkit-mask: var(--pc-rule-2) center / 100% 100% no-repeat;
+          mask: var(--pc-rule-2) center / 100% 100% no-repeat;
+}
+:is(.card, .card-soft, .card-accent, .card-teal) .bullet:last-child::after { display: none; }
+
+/* ── Tableaux de mesures (Matrix) ──────────────────────────────────────── */
+
+.matrix table { table-layout: auto; }
+.matrix th, .matrix td { padding-left: 0.5rem; padding-right: 0.5rem; }
+.matrix :is(th, td):first-child { padding-left: 0; width: var(--matrix-first, auto); }
+.matrix :is(th, td):last-child { padding-right: 0; }
+.matrix:not(.is-left) :is(th, td):not(:first-child) { text-align: center; }
+.matrix td { padding-top: 0.38rem; padding-bottom: 0.38rem; vertical-align: middle; }
+.matrix th { padding-bottom: 0.45rem; }
+.matrix.is-md td { font-size: 0.9rem; }
+.matrix.is-sm td { font-size: 0.8rem; }
+.matrix.is-xs td { font-size: 0.72rem; padding-top: 0.28rem; padding-bottom: 0.28rem; }
+.matrix.is-xs th { font-size: 0.6rem; }
+.slidev-layout .matrix td code { font-size: 0.82em; white-space: nowrap; }
+.matrix td strong { color: var(--accent-deep); }
+/* Ligne de groupe : <tr class="is-group"><th colspan="…">Titre</th></tr>,
+   un sur-titre en sanguine qui ouvre un bloc de lignes. */
+.matrix tr.is-group th {
+  padding-top: 1.25rem;
+  padding-bottom: 0.4rem;
+  border-bottom: none;
+  letter-spacing: 0.12em;
+  color: var(--accent-deep);
+}
+.matrix tr.is-group th::before {
+  content: '';
+  display: inline-block;
+  width: 16px;
+  height: 7px;
+  margin-right: 0.6em;
+  vertical-align: 0.1em;
+  background: var(--accent);
+  -webkit-mask: var(--pc-dash) center / 100% 100% no-repeat;
+          mask: var(--pc-dash) center / 100% 100% no-repeat;
+}
+.matrix tbody tr.is-group:first-child th { padding-top: 0.8rem; }
+.matrix tr:has(+ tr.is-group) td { border-bottom: none; }
+
+/* ── Score « 18/20 » avec jauge ────────────────────────────────────────── */
+
+.score {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+.score-bar {
+  position: relative;
+  width: 2.2rem;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+.score-bar i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 3px;
+  background: var(--teal);
+}
+.score.is-hi { color: var(--accent-deep); font-weight: 600; }
+.score.is-hi .score-bar i { background: var(--accent); }
+.score.is-zero { color: var(--quiet); }
+
+/* ── Grilles de comptes (Heatmap) ─────────────────────────────────────── */
+
+.heatmap {
+  display: grid;
+  column-gap: 3px;
+  row-gap: 3px;
+  align-items: center;
+  font-variant-numeric: tabular-nums;
+}
+.hm-group { display: flex; flex-direction: column; align-items: center; gap: 0.1rem; padding-bottom: 0.35rem; }
+.hm-name { font-family: var(--font-title); font-weight: 650; font-size: 0.95rem; color: var(--ink); }
+.hm-note { font-size: 0.66rem; color: var(--muted); }
+.hm-cg {
+  text-align: center;
+  font-size: 0.62rem;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  border-bottom: 1px solid var(--line-2);
+  padding-bottom: 0.15rem;
+}
+.hm-cl { text-align: center; font-size: 0.6rem; color: var(--quiet); padding: 0.1rem 0 0.2rem; }
+.hm-rg {
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  padding-right: 0.6rem;
+  margin-right: 0.15rem;
+  border-right: 1px solid var(--line-2);
+  font-size: 0.68rem;
+  color: var(--ink-soft);
+  line-height: 1.25;
+  max-width: 6.2rem;
+}
+.hm-rl { font-size: 0.62rem; color: var(--muted); padding-right: 0.7rem; white-space: nowrap; }
+.hm-cell {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--r-sm);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+.hm-cell.is-l0 { background: var(--surface); color: var(--quiet); }
+.hm-cell.is-l1 { background: color-mix(in oklab, var(--blue) 18%, var(--paper)); color: var(--ink-soft); }
+.hm-cell.is-l2 { background: color-mix(in oklab, var(--blue) 38%, var(--paper)); color: var(--ink); }
+.hm-cell.is-l3 { background: color-mix(in oklab, var(--blue) 66%, var(--paper)); color: var(--paper); }
+.hm-cell.is-l4 { background: var(--blue-deep); color: var(--paper); font-weight: 600; }
+
+/* ── Écart et intervalle (Effect) ──────────────────────────────────────── */
+
+.effect { display: inline-flex; align-items: center; gap: 0.35rem; white-space: nowrap; }
+.matrix td:has(> .effect), .matrix td:has(> p > .effect) { padding-left: 0.3rem; padding-right: 0.3rem; }
+.effect-axis { position: relative; width: 4.4rem; height: 0.8rem; }
+.effect-axis::before {
+  content: '';
+  position: absolute;
+  inset: 50% 0 auto 0;
+  border-top: 1px solid var(--line);
+}
+.effect-zero { position: absolute; left: 50%; top: 0; bottom: 0; border-left: 1px solid var(--line-2); }
+.effect-ci {
+  position: absolute;
+  top: calc(50% - 2px);
+  height: 4px;
+  border-radius: 2px;
+  background: var(--quiet);
+}
+.effect-dot {
+  position: absolute;
+  top: 50%;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--paper);
+  border: 1.5px solid var(--muted);
+}
+.effect-v {
+  min-width: 1.7rem;
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  font-variant-numeric: tabular-nums;
+  color: var(--quiet);
+}
+.effect.is-settled .effect-ci { background: var(--blue); }
+.effect.is-settled .effect-dot { background: var(--blue-deep); border-color: var(--blue-deep); }
+.effect.is-settled .effect-v { color: var(--blue-deep); font-weight: 600; }
+.effect.is-settled.is-neg .effect-ci { background: var(--accent); }
+.effect.is-settled.is-neg .effect-dot { background: var(--accent-deep); border-color: var(--accent-deep); }
+.effect.is-settled.is-neg .effect-v { color: var(--accent-deep); }
+
+/* ── Verdict inline ✓ ✗ ~ ─────────────────────────────────────────────── */
+
+.mark { display: inline-flex; align-items: baseline; gap: 0.4rem; }
+.mark-g {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.05rem;
+  height: 1.05rem;
+  flex: none;
+  border-radius: 50%;
+  font-size: 0.66rem;
+  font-weight: 700;
+  line-height: 1;
+  transform: translateY(0.1em);
+}
+.mark.is-yes .mark-g { background: var(--teal-soft); color: var(--teal-deep); border: 1px solid var(--teal-line); }
+.mark.is-no .mark-g { background: var(--accent-soft); color: var(--accent-deep); border: 1px solid var(--accent-line); }
+.mark.is-part .mark-g { background: var(--surface); color: var(--muted); border: 1px solid var(--line-2); }
+.mark-t:empty { display: none; }
+
+/* ── Blocs de code dans les slides ─────────────────────────────────────── */
+
+/* Slidev applique taille, interligne et marge interne en !important à
+   travers ces variables : c'est donc elles qu'on règle. */
+.slidev-layout {
+  --slidev-code-font-size: 12px;
+  --slidev-code-line-height: 18px;
+  --slidev-code-padding: 10px 14px;
+  --slidev-code-margin: 0;
+}
+.code-sm { --slidev-code-font-size: 10.5px; --slidev-code-line-height: 16px; --slidev-code-padding: 9px 12px; }
+.code-xs { --slidev-code-font-size: 9.5px; --slidev-code-line-height: 14px; --slidev-code-padding: 8px 11px; }
+.slidev-layout pre.slidev-code { border: 1px solid var(--line); }
+.slidev-layout .slidev-code-wrapper + .slidev-code-wrapper { margin-top: 0.6rem; }
+/* Le style du code inline (fond, filet, padding) ne doit pas s'appliquer au
+   code des blocs : il dessinerait un encadré par ligne. */
+.slidev-layout pre code {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  font-size: inherit;
+}
+
+/* ── Specs : variantes ─────────────────────────────────────────────────── */
+
+.specs.is-hang li { position: relative; padding-left: calc(var(--specs-k) + 0.75rem); }
+.specs.is-hang li > strong:first-child {
+  position: absolute;
+  left: 0;
+  top: 0.2em;
+  width: var(--specs-k);
+  min-width: 0;
+}
+.specs.is-raw li > strong:first-child {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.74rem;
+}
+
+/* ── Sur-titre d'un chemin : casse conservée ───────────────────────────── */
+
+.eyebrow.is-code { text-transform: none; letter-spacing: 0.02em; font-size: 0.7rem; }
+
+/* ── Liste markdown sur deux colonnes ──────────────────────────────────── */
+
+.list-2 ul { columns: 2; column-gap: 1.6rem; }
+.list-2 li { break-inside: avoid; }
+
+/* Une pile qui remplit sa cellule, pour qu'une figure `contain` s'y ajuste */
+.cell > .stack.is-fill { height: 100%; }
+.stack > .fig.is-contain { flex: 1 1 auto; min-height: 0; }
+.is-sm .specs li { font-size: 0.78rem; padding-bottom: 0.4rem; }
+.is-sm .specs ul { gap: 0.4rem; }
+
+/* ── Bullet compact ────────────────────────────────────────────────────── */
+
+.bullet.is-sm { padding: 0.45rem 0.8rem; gap: 0.75rem; font-size: 0.84rem; line-height: 1.45; }
+.bullet.is-sm .num { width: 1.35rem; height: 1.35rem; font-size: 0.66rem; }
+
+/* Un code inline ne se coupe pas entre deux lignes : coupé, il dessinerait
+   deux demi-pastilles. */
+.slidev-layout :not(pre) > code { white-space: nowrap; }

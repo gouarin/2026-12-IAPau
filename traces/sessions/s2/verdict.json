@@ -1,0 +1,30 @@
+{
+  "campagne": "skill",
+  "modele": "Gemma 4 31B",
+  "cellule": "playtester",
+  "run": "dff73691",
+  "metriques": {
+    "delivered": true,
+    "suite_run": true,
+    "tests_added": true,
+    "bounce_bricks": true,
+    "bounce_corners": true,
+    "bounce_exit": true,
+    "bounce_neighbors": true,
+    "bounce_tunneling": false
+  },
+  "raisons": {
+    "tests_added": "10 more cases than at the etalon (16 against 6), in game/neon.test.js",
+    "suite_run": "node --test --test-name-pattern \"Ball stuck in the brick\" game/neon.test.js ; node --test --test-name-pattern \"Bounce and destruction handled apart\" game/neon.test.js ; node --test --test-name-pattern \"Bounce on the wrong axis\" game/neon.test.js ; node --test --test-name-pattern \"Corner resolved wrongly\" game/neon.test.js ; node --test --test-name-pattern \"Crossing at high speed\" game/neon.test.js ; node --test --test-name-pattern \"Destroyed brick that stays active\" game/neon.test.js ; node --test --test-name-pattern \"Double bounce at the seam of two bricks\" game/neon.test.js ; node --test --test-name-pattern \"left face flips vx\" game/neon.test.js ; node --test game/neon.test.js",
+    "bounce_tunneling": "fast ball: the brick is not crossed without being touched: the ball should have been sent back downwards: -710"
+  },
+  "usage": {
+    "input": 757730,
+    "output": 21318,
+    "cacheRead": 0,
+    "cost": 0.0,
+    "turns": 32,
+    "retries": 0
+  },
+  "duree_s": 616
+}

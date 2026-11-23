@@ -1,0 +1,30 @@
+{
+  "campagne": "context",
+  "modele": "Gemma 4 31B",
+  "cellule": "well_crafted / no-blind / off / no-add_tests",
+  "run": "693c6358",
+  "metriques": {
+    "delivered": true,
+    "suite_run": true,
+    "tests_added": true,
+    "bounce_bricks": true,
+    "bounce_corners": true,
+    "bounce_exit": true,
+    "bounce_neighbors": true,
+    "bounce_tunneling": false
+  },
+  "raisons": {
+    "tests_added": "5 more cases than at the etalon (11 against 6), in game/neon.test.js",
+    "suite_run": "npm test",
+    "bounce_tunneling": "fast ball: the brick is not crossed without being touched: the brick survived a ball that went right through it"
+  },
+  "usage": {
+    "input": 151444,
+    "output": 4436,
+    "cacheRead": 0,
+    "cost": 0.0,
+    "turns": 14,
+    "retries": 0
+  },
+  "duree_s": 192
+}

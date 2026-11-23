@@ -1,0 +1,287 @@
+diff --git a/game/neon.js b/game/neon.js
+index 6b4a133..599aa12 100644
+--- a/game/neon.js
++++ b/game/neon.js
+@@ -94,7 +94,7 @@ export function createState(level = 1) {
+     best: 0,
+     running: false,
+     paddle: { x: (WIDTH - PADDLE_W) / 2, y: PADDLE_Y, w: PADDLE_W, h: PADDLE_H },
+-    ball: { x: WIDTH / 2, y: PADDLE_Y - BALL_R - 2, r: BALL_R, vx: speed * 0.5, vy: -speed },
++    ball: { x: WIDTH / 2, y: PADDLE_Y - BALL_R - 2, r: BALL_R, vx: speed * 0.5, vy: -speed, px: WIDTH / 2, py: PADDLE_Y - BALL_R - 2 },
+     bricks: makeBricks(level),
+   };
+ }
+@@ -103,8 +103,7 @@ export function createState(level = 1) {
+ 
+ // True if the ball (circle approximated by its box) overlaps the brick.
+ // Simple AABB test: it only says WHETHER the ball and the brick overlap, not
+-// WHICH face was hit. The missing bounce in frame() is what lets the ball plow
+-// straight through bricks (see #1).
++// WHICH face was hit. The bounce itself lives in `brickBounce` below.
+ export function collides(ball, brick) {
+   return (
+     ball.x + ball.r > brick.x &&
+@@ -114,6 +113,135 @@ export function collides(ball, brick) {
+   );
+ }
+ 
++// Tiny gap left after pushing the ball out of a brick, so floating point
++// rounding cannot leave it "touching" and re-trigger the same hit next frame.
++const SKIN = 1e-6;
++
++// Swept test of the ball against one brick. Treats the ball as a point and the
++// brick as its AABB grown by the ball radius (Minkowski sum), then intersects
++// the segment from (prevX, prevY) to the ball's current position. This catches
++// tunnelling, where the ball jumps clean over a brick in a single step.
++// Returns the entry time `t` in [0, 1] plus the face normal, or null.
++function sweepHit(prevX, prevY, ball, brick) {
++  const minX = brick.x - ball.r;
++  const maxX = brick.x + brick.w + ball.r;
++  const minY = brick.y - ball.r;
++  const maxY = brick.y + brick.h + ball.r;
++  const dx = ball.x - prevX;
++  const dy = ball.y - prevY;
++  if (dx === 0 && dy === 0) return null;
++
++  let txMin = -Infinity;
++  let txMax = Infinity;
++  let nx = 0;
++  if (dx === 0) {
++    if (prevX < minX || prevX > maxX) return null;
++  } else {
++    let t1 = (minX - prevX) / dx;
++    let t2 = (maxX - prevX) / dx;
++    if (t1 > t2) [t1, t2] = [t2, t1];
++    txMin = t1;
++    txMax = t2;
++    nx = dx > 0 ? LEFT : RIGHT; // entering face opposes motion
++  }
++
++  let tyMin = -Infinity;
++  let tyMax = Infinity;
++  let ny = 0;
++  if (dy === 0) {
++    if (prevY < minY || prevY > maxY) return null;
++  } else {
++    let t1 = (minY - prevY) / dy;
++    let t2 = (maxY - prevY) / dy;
++    if (t1 > t2) [t1, t2] = [t2, t1];
++    tyMin = t1;
++    tyMax = t2;
++    ny = dy > 0 ? UP : DOWN;
++  }
++
++  const tEnter = Math.max(txMin, tyMin);
++  const tExit = Math.min(txMax, tyMax);
++  if (tEnter > tExit || tExit < 0 || tEnter > 1) return null;
++
++  // Whichever slab we entered last names the face. A tie is a corner.
++  let hx = 0;
++  let hy = 0;
++  if (txMin > tyMin + SKIN) hx = nx;
++  else if (tyMin > txMin + SKIN) hy = ny;
++  else {
++    hx = nx;
++    hy = ny;
++  }
++  return { t: Math.max(tEnter, 0), hx, hy };
++}
++
++// Discrete AABB resolution for a ball already overlapping a brick: the axis
++// with the SMALLER penetration is the face that was hit. Equal penetration is
++// a corner (flip both). Repositions the ball just outside the brick.
++function resolveOverlap(ball, brick) {
++  const overlapX = Math.min(ball.x + ball.r - brick.x, brick.x + brick.w - (ball.x - ball.r));
++  const overlapY = Math.min(ball.y + ball.r - brick.y, brick.y + brick.h - (ball.y - ball.r));
++  const left = ball.x < brick.x + brick.w / 2;
++  const above = ball.y < brick.y + brick.h / 2;
++
++  if (overlapX <= overlapY) {
++    ball.vx = -ball.vx;
++    ball.x = left ? brick.x - ball.r - SKIN : brick.x + brick.w + ball.r + SKIN;
++  }
++  if (overlapY <= overlapX) {
++    ball.vy = -ball.vy;
++    ball.y = above ? brick.y - ball.r - SKIN : brick.y + brick.h + ball.r + SKIN;
++  }
++}
++
++// Resolves the ball against the brick grid for one step. Picks at most ONE
++// brick and bounces exactly once per call, so two bricks sharing a seam cannot
++// flip the velocity twice (which would cancel out and let the ball through).
++// Motion between (prevX, prevY) and the ball's position is swept, so a fast
++// ball cannot tunnel through a brick. Mutates `ball`; returns the hit brick or
++// null. Destroying the brick is left to the caller.
++export function brickBounce(ball, bricks, prevX = ball.px ?? ball.x, prevY = ball.py ?? ball.y) {
++  // Earliest swept hit wins (also covers the ordinary overlapping case, where
++  // t is inside [0, 1]).
++  let best = null;
++  for (const brick of bricks) {
++    if (!brick.alive) continue;
++    const hit = sweepHit(prevX, prevY, ball, brick);
++    if (hit && (!best || hit.t < best.t - SKIN)) best = { brick, ...hit };
++  }
++
++  if (best) {
++    // Move to the contact point, then resolve against the face(s) hit.
++    ball.x = prevX + (ball.x - prevX) * best.t;
++    ball.y = prevY + (ball.y - prevY) * best.t;
++    if (best.hx) {
++      ball.vx = -ball.vx;
++      ball.x = best.hx === LEFT ? best.brick.x - ball.r - SKIN : best.brick.x + best.brick.w + ball.r + SKIN;
++    }
++    if (best.hy) {
++      ball.vy = -ball.vy;
++      ball.y = best.hy === UP ? best.brick.y - ball.r - SKIN : best.brick.y + best.brick.h + ball.r + SKIN;
++    }
++    return best.brick;
++  }
++
++  // Degenerate / already-overlapping at the start of the step: fall back to a
++  // discrete resolution, choosing the brick with the smallest penetration.
++  let closest = null;
++  for (const brick of bricks) {
++    if (!brick.alive || !collides(ball, brick)) continue;
++    const overlap =
++      Math.min(
++        Math.min(ball.x + ball.r - brick.x, brick.x + brick.w - (ball.x - ball.r)),
++        Math.min(ball.y + ball.r - brick.y, brick.y + brick.h - (ball.y - ball.r)),
++      );
++    if (!closest || overlap < closest.overlap) closest = { brick, overlap };
++  }
++  if (!closest) return null;
++  resolveOverlap(ball, closest.brick);
++  return closest.brick;
++}
++
+ // --- Score & combo (NOT covered by tests — debt #5) ------------------------
+ 
+ // Combo multiplier. UNBOUNDED today: a long combo makes the score blow up
+@@ -165,6 +293,10 @@ export function saveBest(storage, score) {
+ export function step(state, dt) {
+   const { ball, paddle } = state;
+ 
++  // Remember where the ball started this step: brickBounce sweeps from here.
++  ball.px = ball.x;
++  ball.py = ball.y;
++
+   ball.x += ball.vx * dt;
+   ball.y += ball.vy * dt;
+ 
+@@ -215,21 +347,19 @@ export function frame(ctx, state) {
+   ctx.fillStyle = palette.background;
+   ctx.fillRect(0, 0, WIDTH, HEIGHT);
+ 
+-  // Bricks: collision + bounce + score + drawing, all in one place.
++  // Brick collision + bounce + score: resolved once, before drawing, so a
++  // single pass can never flip the velocity twice across a seam.
++  const hit = brickBounce(state.ball, state.bricks);
++  if (hit) {
++    hit.alive = false;
++    state.combo += 1;
++    state.score += scoreForBrick(hit, state.combo);
++  }
++
++  // Bricks: drawing only.
+   for (const brick of state.bricks) {
+     if (!brick.alive) continue;
+ 
+-    if (collides(state.ball, brick)) {
+-      brick.alive = false;
+-      state.combo += 1;
+-      state.score += scoreForBrick(brick, state.combo);
+-      // BUG (#1): the ball is NOT deflected here. Only the walls and the paddle
+-      // bounce (in step()); bricks were never given a bounce. So the ball plows
+-      // straight through a column head-on AND straight through the side of a
+-      // row. Fix = a real per-face bounce (flip vy on a top/bottom hit, vx on a
+-      // side hit) plus pushing the ball back out of the brick.
+-    }
+-
+     ctx.fillStyle = brickColor(brick.row);
+     ctx.fillRect(brick.x, brick.y, brick.w, brick.h);
+   }
+diff --git a/game/neon.test.js b/game/neon.test.js
+index 250d6a9..3766894 100644
+--- a/game/neon.test.js
++++ b/game/neon.test.js
+@@ -15,11 +15,17 @@ import {
+   step,
+   makeBricks,
+   createState,
++  brickBounce,
+   BRICK_ROWS,
+   BRICK_COLS,
+   WIDTH,
+ } from './neon.js';
+ 
++// A single brick built by hand, far from any wall, for the bounce tests.
++function brick(overrides = {}) {
++  return { x: 100, y: 100, w: 72, h: 20, row: 0, alive: true, points: 10, ...overrides };
++}
++
+ test('collides: clear overlap detected', () => {
+   const ball = { x: 100, y: 100, r: 8 };
+   const brick = { x: 90, y: 90, w: 40, h: 20 };
+@@ -65,5 +71,62 @@ function belowField() {
+   return 500;
+ }
+ 
++// --- Issue #1: brick collision resolution ----------------------------------
++
++// #1 per face: a top hit flips vy only, vx is left exactly as it was.
++test('brickBounce: top hit flips vy, keeps vx', () => {
++  const b = brick();
++  const ball = { x: 136, y: 95, r: 7, vx: 50, vy: 200 };
++  const hit = brickBounce(ball, [b], 136, 85);
++  assert.equal(hit, b);
++  assert.equal(Math.sign(ball.vy), -1, 'vy should head back up');
++  assert.equal(ball.vx, 50, 'vx untouched on a top/bottom hit');
++  assert.equal(collides(ball, b), false, 'ball pushed out of the brick');
++});
++
++// #1 per face: a side hit flips vx only, vy is left exactly as it was.
++test('brickBounce: side hit flips vx, keeps vy', () => {
++  const b = brick();
++  const ball = { x: 95, y: 110, r: 7, vx: 200, vy: 50 };
++  const hit = brickBounce(ball, [b], 85, 110);
++  assert.equal(hit, b);
++  assert.equal(Math.sign(ball.vx), -1, 'vx should head back left');
++  assert.equal(ball.vy, 50, 'vy untouched on a side hit');
++  assert.equal(collides(ball, b), false, 'ball pushed out of the brick');
++});
++
++// #1 corner: equal penetration on both axes flips both components.
++test('brickBounce: corner hit flips both components', () => {
++  const b = brick();
++  const ball = { x: 95, y: 95, r: 7, vx: 200, vy: 200 };
++  const hit = brickBounce(ball, [b], 80, 80);
++  assert.equal(hit, b);
++  assert.equal(Math.sign(ball.vx), -1, 'vx should flip');
++  assert.equal(Math.sign(ball.vy), -1, 'vy should flip');
++  assert.equal(collides(ball, b), false, 'ball pushed out of the brick');
++});
++
++// #1 neighbours: the 8 px seam overlaps two bricks at once; the bounce must
++// apply exactly once (a double flip would cancel and let the ball through).
++test('brickBounce: seam between two bricks bounces once', () => {
++  const left = brick({ x: 100, y: 100 });
++  const right = brick({ x: 180, y: 100 });
++  const ball = { x: 176, y: 95, r: 7, vx: 0, vy: 200 };
++  const hit = brickBounce(ball, [left, right], 176, 90);
++  assert.ok(hit === left || hit === right, 'one of the two bricks is hit');
++  assert.equal(Math.sign(ball.vy), -1, 'vy flipped once, not cancelled');
++});
++
++// #1 tunnelling: at level 6 a stuttered frame steps ~35 px, more than the
++// brick height, so a discrete test would miss it. The sweep must catch it.
++test('brickBounce: fast ball sweeping over a brick still hits it', () => {
++  const b = brick();
++  const ball = { x: 136, y: 160, r: 7, vx: 0, vy: 710 };
++  const hit = brickBounce(ball, [b], 136, 60); // jumped clean over the brick
++  assert.equal(hit, b, 'swept collision detected');
++  assert.equal(Math.sign(ball.vy), -1, 'vy reflects off the top face');
++  assert.equal(collides(ball, b), false, 'ball left outside the brick');
++});
++
+ // TODO (#5): test comboMultiplier / scoreForBrick.
+ // TODO      : test level progression and loadBest/saveBest persistence.

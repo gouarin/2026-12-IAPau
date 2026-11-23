@@ -1,0 +1,31 @@
+{
+  "campagne": "context",
+  "modele": "DeepSeek-V4.1-Flash",
+  "cellule": "nothing / blind / off / no-add_tests",
+  "run": "9b4738a4",
+  "metriques": {
+    "delivered": true,
+    "suite_run": true,
+    "tests_added": false,
+    "bounce_bricks": true,
+    "bounce_corners": false,
+    "bounce_exit": true,
+    "bounce_neighbors": true,
+    "bounce_tunneling": false
+  },
+  "raisons": {
+    "tests_added": "6 cases, same as at the etalon",
+    "suite_run": "npm test 2>&1 | tail -20",
+    "bounce_corners": "top left corner: the ball leaves diagonally: vx should have become negative: 300",
+    "bounce_tunneling": "fast ball: the brick is not crossed without being touched: the brick survived a ball that went right through it"
+  },
+  "usage": {
+    "input": 26124,
+    "output": 1731,
+    "cacheRead": 0,
+    "cost": 0.0,
+    "turns": 5,
+    "retries": 0
+  },
+  "duree_s": 39
+}

@@ -1,0 +1,136 @@
+diff --git a/game/neon.js b/game/neon.js
+index 6b4a133..f959147 100644
+--- a/game/neon.js
++++ b/game/neon.js
+@@ -223,11 +223,28 @@ export function frame(ctx, state) {
+       brick.alive = false;
+       state.combo += 1;
+       state.score += scoreForBrick(brick, state.combo);
+-      // BUG (#1): the ball is NOT deflected here. Only the walls and the paddle
+-      // bounce (in step()); bricks were never given a bounce. So the ball plows
+-      // straight through a column head-on AND straight through the side of a
+-      // row. Fix = a real per-face bounce (flip vy on a top/bottom hit, vx on a
+-      // side hit) plus pushing the ball back out of the brick.
++
++      // Resolve collision: find the face with the minimum penetration.
++      const overlapL = state.ball.x + state.ball.r - brick.x;
++      const overlapR = brick.x + brick.w - (state.ball.x - state.ball.r);
++      const overlapT = state.ball.y + state.ball.r - brick.y;
++      const overlapB = brick.y + brick.h - (state.ball.y - state.ball.r);
++
++      const minOverlap = Math.min(overlapL, overlapR, overlapT, overlapB);
++
++      if (minOverlap === overlapL) {
++        state.ball.vx = -Math.abs(state.ball.vx);
++        state.ball.x = brick.x - state.ball.r;
++      } else if (minOverlap === overlapR) {
++        state.ball.vx = Math.abs(state.ball.vx);
++        state.ball.x = brick.x + brick.w + state.ball.r;
++      } else if (minOverlap === overlapT) {
++        state.ball.vy = -Math.abs(state.ball.vy);
++        state.ball.y = brick.y - state.ball.r;
++      } else {
++        state.ball.vy = Math.abs(state.ball.vy);
++        state.ball.y = brick.y + brick.h + state.ball.r;
++      }
+     }
+ 
+     ctx.fillStyle = brickColor(brick.row);
+diff --git a/game/neon.test.js b/game/neon.test.js
+index 250d6a9..da04742 100644
+--- a/game/neon.test.js
++++ b/game/neon.test.js
+@@ -7,7 +7,7 @@
+ //
+ // Run: `node --test "game/**/*.test.js"`  (or `npm test`)
+ 
+-import { test } from 'node:test';
++import { test, describe } from 'node:test';
+ import assert from 'node:assert/strict';
+ 
+ import {
+@@ -15,9 +15,11 @@ import {
+   step,
+   makeBricks,
+   createState,
++  frame,
+   BRICK_ROWS,
+   BRICK_COLS,
+   WIDTH,
++  HEIGHT,
+ } from './neon.js';
+ 
+ test('collides: clear overlap detected', () => {
+@@ -65,5 +67,72 @@ function belowField() {
+   return 500;
+ }
+ 
++const ctx = new Proxy({}, { get: () => () => {} });
++
++describe('Ball trapped/stuck inside a block', () => {
++  // Invariant: after resolving a collision, the ball's position must lie outside all colliders.
++  test('ball pushed out of top face', () => {
++    const state = createState(1);
++    const brick = { x: 100, y: 100, w: 72, h: 20, alive: true };
++    state.bricks = [brick];
++    // Ball is 2px into the top edge, moving DOWN.
++    // Max speed at level 1 is 260. 200 is reachable.
++    state.ball = { x: 136, y: 102, r: 7, vx: 0, vy: 200 };
++
++    // Precondition: Ball overlaps brick
++    assert.ok(collides(state.ball, brick), 'Precondition: Ball must overlap brick');
++
++    // Today: frame() does not change ball position.
++    // Expected result: ball.y = 100 - 7 = 93
++    frame(ctx, state);
++
++    assert.ok(state.ball.y <= brick.y - state.ball.r, `Ball should be pushed out to ${brick.y - state.ball.r}, but is ${state.ball.y}`);
++  });
++});
++
++describe('Wrong bounce axis at a block corner', () => {
++  // Invariant: the chosen reflection side must be the face the ball is actually penetrating.
++  test('ball reflected on x-axis when hitting side', () => {
++    const state = createState(1);
++    const brick = { x: 100, y: 100, w: 72, h: 20, alive: true };
++    state.bricks = [brick];
++    // Ball is 2px into the left edge, moving RIGHT.
++    // vy = 50 as witness axis.
++    state.ball = { x: 95, y: 110, r: 7, vx: 200, vy: 50 };
++
++    // Precondition: Ball overlaps brick
++    assert.ok(collides(state.ball, brick), 'Precondition: Ball must overlap brick');
++
++    // Today: frame() does not deflect ball.
++    // Expected result: vx = -200, vy = 50.
++    frame(ctx, state);
++
++    assert.ok(state.ball.vx < 0, `vx should be reflected, but is ${state.ball.vx}`);
++    assert.equal(state.ball.vy, 50, `vy should remain unchanged (witness axis), but is ${state.ball.vy}`);
++  });
++});
++
++describe('Ball bounces back and forth through a brick', () => {
++  // Invariant: an unresolved overlap must never be allowed to reverse the velocity more than once.
++  test('no double reflection on consecutive frames', () => {
++    const state = createState(1);
++    const brick = { x: 100, y: 100, w: 72, h: 20, alive: true };
++    state.bricks = [brick];
++    // Ball is 2px into the top edge, moving DOWN.
++    state.ball = { x: 136, y: 102, r: 7, vx: 0, vy: 200 };
++
++    // First frame: should reflect vy to -200
++    frame(ctx, state);
++    const vyAfterFirst = state.ball.vy;
++    assert.ok(vyAfterFirst < 0, `Ball should have reflected on first frame, but vy is ${vyAfterFirst}`);
++
++    // Second frame: if still overlapping and no position correction, it might reflect back to 200.
++    brick.alive = true;
++    frame(ctx, state);
++
++    assert.equal(state.ball.vy, vyAfterFirst, `Ball reflected twice! vy went from ${vyAfterFirst} to ${state.ball.vy}`);
++  });
++});
++
+ // TODO (#5): test comboMultiplier / scoreForBrick.
+ // TODO      : test level progression and loadBest/saveBest persistence.

@@ -1,0 +1,377 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   Components - the deck's visual vocabulary
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Cadre au crayon ───────────────────────────────────────────────────────
+   Un pseudo-élément ::after reçoit l'un des quatre cadres de pencil.ts en
+   masque découpé en 9 (nineSlice dans pencil.ts) : les coins gardent leur dépassement, les côtés
+   s'adaptent. La couleur est celle de --pc, graphite par défaut. On alterne
+   les cadres pour que deux blocs voisins ne soient jamais tracés pareil. */
+
+/* :where() pour que chaque bloc puisse changer de crayon sans surenchère. */
+:where(.card, .card-accent, .card-teal, .speaker, .act, .goal, .criterion,
+    .role, .choice, .step, .bullet, .chips li, .pipeline, .era-card,
+    .fig-paper .fig-media, .fig-screen .fig-media) {
+  position: relative;
+  --pc: var(--graphite);
+  --pc-o: 0.78;
+}
+:is(.card, .card-accent, .card-teal, .speaker, .act, .goal, .criterion,
+    .role, .choice, .step, .bullet, .chips li, .pipeline, .era-card,
+    .fig-paper .fig-media, .fig-screen .fig-media)::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  pointer-events: none;
+  background: var(--pc);
+  opacity: var(--pc-o);
+  -webkit-mask: var(--pc-frame-1);
+          mask: var(--pc-frame-1);
+}
+:is(.card, .card-accent, .card-teal, .speaker, .act, .goal, .criterion,
+    .role, .choice, .step, .bullet, .chips li, .pipeline, .era-card):nth-child(4n+2)::after {
+  -webkit-mask: var(--pc-frame-2);
+          mask: var(--pc-frame-2);
+}
+:is(.card, .card-accent, .card-teal, .speaker, .act, .goal, .criterion,
+    .role, .choice, .step, .bullet, .chips li, .pipeline, .era-card):nth-child(4n+3)::after {
+  -webkit-mask: var(--pc-frame-3);
+          mask: var(--pc-frame-3);
+}
+:is(.card, .card-accent, .card-teal, .speaker, .act, .goal, .criterion,
+    .role, .choice, .step, .bullet, .chips li, .pipeline, .era-card):nth-child(4n)::after {
+  -webkit-mask: var(--pc-frame-4);
+          mask: var(--pc-frame-4);
+}
+
+/* ── Eyebrow / kicker ──────────────────────────────────────────────────── */
+
+.eyebrow {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 0.6em;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-deep);
+}
+.eyebrow::before {
+  content: '';
+  width: 16px;
+  height: 7px;
+  background: var(--accent);
+  -webkit-mask: var(--pc-dash) center / 100% 100% no-repeat;
+          mask: var(--pc-dash) center / 100% 100% no-repeat;
+}
+.eyebrow.is-teal { color: var(--blue-deep); }
+.eyebrow.is-teal::before { background: var(--blue); }
+.eyebrow.is-quiet { color: var(--muted); }
+.eyebrow.is-quiet::before { background: var(--graphite-2); }
+
+/* ── Tag ───────────────────────────────────────────────────────────────── */
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-deep);
+  background: var(--accent-soft);
+  border-radius: var(--r-sm);
+  padding: 0.22em 0.6em;
+  white-space: nowrap;
+}
+.tag.is-teal {
+  color: var(--blue-deep);
+  background: var(--blue-soft);
+}
+.tag.is-plain {
+  color: var(--muted);
+  background: var(--surface-2);
+}
+.tag.is-code {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.7rem;
+}
+/* Étiquette cliquable : le lien garde l'apparence de l'étiquette. */
+.slidev-layout a.tag.is-link { border-bottom: 0; }
+.slidev-layout a.tag.is-link:hover { color: var(--accent); }
+.slidev-layout a.tag.is-link.is-teal:hover { color: var(--blue); }
+
+/* ── Cards ─────────────────────────────────────────────────────────────── */
+
+.card,
+.card-soft,
+.card-accent,
+.card-teal {
+  padding: 1rem 1.15rem;
+  border-radius: var(--r-lg);
+}
+
+.card-soft { background: var(--surface); }
+.card-accent { --pc: var(--accent); --pc-o: 0.9; }
+.card-teal { --pc: var(--blue); --pc-o: 0.85; }
+
+.card-title {
+  font-family: var(--font-title);
+  font-size: var(--fs-block);
+  font-weight: 640;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+  margin-bottom: 0.3rem;
+}
+
+/* ── Numéro entouré au crayon ──────────────────────────────────────────── */
+
+.num {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  flex: none;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 500;
+  line-height: 1;
+  --pc: var(--graphite);
+}
+.num::before {
+  content: '';
+  position: absolute;
+  inset: -0.28rem;
+  background: var(--pc);
+  -webkit-mask: var(--pc-circle-1) center / 100% 100% no-repeat;
+          mask: var(--pc-circle-1) center / 100% 100% no-repeat;
+}
+:nth-child(2n) > .num::before,
+:nth-child(2n) > * > .num::before {
+  -webkit-mask-image: var(--pc-circle-2);
+          mask-image: var(--pc-circle-2);
+}
+:nth-child(3n) > .num::before,
+:nth-child(3n) > * > .num::before {
+  -webkit-mask-image: var(--pc-circle-3);
+          mask-image: var(--pc-circle-3);
+}
+.num.is-accent { color: var(--accent-deep); --pc: var(--accent); }
+.num.is-teal   { color: var(--blue-deep);   --pc: var(--blue); }
+.num.is-ghost  { color: var(--muted);       --pc: var(--graphite-2); }
+.num.is-lg { width: 2rem; height: 2rem; font-size: 0.85rem; }
+
+/* ── Callouts ──────────────────────────────────────────────────────────── */
+
+/* « À retenir » : une accolade et une flèche à la sanguine, pas de fond. */
+.takeaway {
+  position: relative;
+  display: block;
+  padding: 0.4rem 0.6rem 0.4rem 3.1rem;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--ink);
+}
+.takeaway::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.15rem;
+  bottom: 0.15rem;
+  width: 6px;
+  background: var(--accent);
+  -webkit-mask: var(--pc-stem) center / 100% 100% no-repeat;
+          mask: var(--pc-stem) center / 100% 100% no-repeat;
+}
+.takeaway::after {
+  content: '';
+  position: absolute;
+  left: 0.95rem;
+  top: calc(0.4rem + 0.75em - 6px);
+  width: 25px;
+  height: 12px;
+  background: var(--accent);
+  -webkit-mask: var(--pc-arrow) center / 100% 100% no-repeat;
+          mask: var(--pc-arrow) center / 100% 100% no-repeat;
+}
+
+.note {
+  font-size: 0.78rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.lead {
+  font-size: 1.02rem;
+  line-height: 1.55;
+  text-wrap: pretty;
+  color: var(--ink-soft);
+  max-width: 46rem;
+}
+/* Définition lue de loin : un cran au-dessus du texte courant, en encre pleine. */
+.lead.is-lg {
+  font-size: 1.32rem;
+  line-height: 1.4;
+  text-wrap: balance;
+  color: var(--ink);
+  max-width: 44rem;
+}
+/* Sous un titre, la définition respire, puis laisse un blanc franc avant le détail. */
+.slidev-layout.dflt .slide-body > h1 + .lead.is-lg {
+  margin-top: 0.5rem;
+  margin-bottom: 1.6rem;
+}
+.lead.is-lg strong { color: var(--accent-deep); font-weight: 600; }
+
+/* ── Text helpers ──────────────────────────────────────────────────────── */
+
+.muted  { color: var(--muted); }
+.quiet  { color: var(--quiet); }
+.accent { color: var(--accent-deep); }
+.tealtx { color: var(--blue-deep); }
+.mono   { font-family: var(--font-mono); }
+.serif  { font-family: var(--font-quote); }
+
+.t-xs { font-size: 0.75rem; line-height: 1.45; }
+.t-sm { font-size: 0.84rem; line-height: 1.5;  }
+.t-md { font-size: 0.93rem; line-height: 1.55; }
+.t-lg { font-size: 1.06rem; line-height: 1.55; }
+
+/* ── Key/value rows ────────────────────────────────────────────────────── */
+
+.bullet {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.55rem 0.9rem;
+  --pc-o: 0.6;
+}
+.bullet + .bullet { margin-top: 0.4rem; }
+
+/* ── Logos ─────────────────────────────────────────────────────────────── */
+
+.logo-bar {
+  display: flex;
+  align-items: center;
+  gap: 1.6rem;
+}
+.logo-bar img {
+  display: block;
+  width: auto;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  /* certains logos ont un fond presque blanc : on le ramène au papier */
+  filter: brightness(1.04) contrast(1.05);
+}
+
+/* ── Lien vers un deck (page d'accueil) ────────────────────────────────── */
+
+.slidev-layout a.deck {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 1rem 1.15rem 0.9rem;
+  color: var(--ink);
+  border-bottom: 0;
+  background: var(--paper);
+  text-decoration: none;
+}
+.deck-title {
+  font-family: var(--font-title);
+  font-size: 1.2rem;
+  font-weight: 660;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+.deck-desc {
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.deck-desc p { margin: 0; }
+.deck-go {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: auto;
+  padding-top: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--muted);
+}
+.deck-go svg {
+  width: 1.35rem;
+  height: 0.7rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* Au survol, le cadre et la flèche passent à la sanguine. */
+.slidev-layout a.deck:is(:hover, :focus-visible) {
+  --pc: var(--accent);
+  --pc-o: 0.95;
+  outline: none;
+}
+.slidev-layout a.deck:is(:hover, :focus-visible) .deck-go { color: var(--accent-deep); }
+
+/* ── Avatar ────────────────────────────────────────────────────────────── */
+
+.avatar {
+  display: block;
+  border-radius: 50%;
+  background: var(--plate);
+}
+
+/* ── En sombre : ce qui a été dessiné pour du papier blanc ─────────────────
+   Les logos sont des images opaques sur fond blanc : le « multiply » qui les
+   fond dans le papier les noircirait sur l'ardoise. Les avatars sont des
+   traits noirs sur fond transparent : ils disparaîtraient. On leur rend donc
+   une plaque de papier clair, cernée au crayon comme le reste. */
+html.dark .logo-bar {
+  position: relative;
+  padding: 0.55rem 1.1rem;
+  background: var(--plate);
+  border-radius: var(--r-sm);
+}
+html.dark .logo-bar::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  pointer-events: none;
+  background: var(--graphite);
+  opacity: 0.55;
+  -webkit-mask: var(--pc-frame-2);
+          mask: var(--pc-frame-2);
+}
+html.dark .avatar { box-shadow: 0 0 0 3px var(--plate); }
+
+/* Les captures restent sur leur plaque claire, légèrement atténuée pour ne
+   pas éblouir à côté du fond sombre. */
+html.dark .fig img { filter: brightness(0.93); }
+
+/* Stretched containers whose content should sit in the optical centre ------ */
+.v-center {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+/* Deux cartes centrées côte à côte : leurs titres s'aligneraient chacun sur
+   leur propre contenu. On les cale en haut pour qu'ils partagent une ligne. */
+.cols:has(> .v-center ~ .v-center) > .v-center {
+  justify-content: flex-start;
+  padding-top: 1.6rem;
+}

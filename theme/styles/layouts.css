@@ -1,0 +1,404 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   Layouts - page furniture and per-layout composition
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.slidev-layout.dflt,
+.slidev-layout.sect,
+.slidev-layout.cvr,
+.slidev-layout.qte,
+.slidev-layout.home,
+.slidev-layout.stmt {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* ── Shared page furniture ─────────────────────────────────────────────── */
+
+.slide-foot {
+  position: absolute;
+  left: 3rem;
+  right: 3rem;
+  bottom: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--quiet);
+  pointer-events: none;
+}
+.slide-foot .foot-left {
+  display: flex;
+  align-items: center;
+  gap: 1.1em;
+}
+/* Slide facultative : même étiquette que `Tag`, dans le pied de page. */
+.slide-foot .foot-tag {
+  color: var(--accent-deep);
+  background: var(--accent-soft);
+  border-radius: var(--r-sm);
+  /* la marge négative garde la hauteur du pied de page, avec ou sans étiquette */
+  padding: 0.22em 0.6em;
+  margin: -0.22em 0;
+}
+.slide-foot .foot-right {
+  display: flex;
+  align-items: center;
+  gap: 2.2em;
+}
+/* Auteurs et licence : présents sur chaque slide, sans prendre la parole. */
+.slide-foot .foot-credits {
+  display: flex;
+  align-items: center;
+  /* l'écart d'une espace, comme le « · » entre les noms */
+  gap: 0.7em;
+}
+.slide-foot .foot-license {
+  color: inherit;
+  border-bottom: 0;
+  pointer-events: auto;
+}
+.slide-foot .foot-license:hover {
+  color: var(--accent-deep);
+}
+.slide-foot .foot-page {
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+/* Avancement : le filet tiré à la règle, repassé au crayon jusqu'ici. */
+.slide-progress {
+  position: absolute;
+  left: 3rem;
+  right: 3rem;
+  bottom: 2.25rem;
+  height: 1px;
+  background: var(--line);
+}
+.slide-progress i {
+  position: absolute;
+  left: -2px;
+  top: -4px;
+  display: block;
+  height: 9px;
+  background: var(--accent);
+  -webkit-mask: var(--pc-rule-3) left center / 100% 100% no-repeat;
+          mask: var(--pc-rule-3) left center / 100% 100% no-repeat;
+}
+
+/* ── default ───────────────────────────────────────────────────────────── */
+
+.slidev-layout.dflt {
+  padding: 2.1rem 3rem 3.4rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.slidev-layout.dflt .slide-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.slidev-layout.dflt .slide-body > .eyebrow {
+  margin-bottom: 0.45rem;
+}
+
+/* Titre souligné au crayon, sur toute la largeur. */
+.slidev-layout.dflt .slide-body > h1 {
+  position: relative;
+  padding-bottom: 0.7rem;
+  margin-bottom: 1.1rem;
+}
+.slidev-layout.dflt .slide-body > h1::after {
+  content: '';
+  position: absolute;
+  left: -0.3rem;
+  right: -0.1rem;
+  bottom: -4px;
+  height: 9px;
+  background: var(--graphite);
+  opacity: 0.75;
+  -webkit-mask: var(--pc-rule-1) center / 100% 100% no-repeat;
+          mask: var(--pc-rule-1) center / 100% 100% no-repeat;
+}
+
+.slidev-layout.dflt .slide-body > h1 + .lead,
+.slidev-layout.dflt .slide-body > h1 + p {
+  margin-top: -0.45rem;
+  margin-bottom: 1rem;
+}
+
+/* ── Le motif de bascule, commun aux slides d'ouverture ────────────────── */
+
+.bascule {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+.bascule .b-ruled { stroke: var(--ink); stroke-width: 1; }
+.bascule .b-dot   { stroke: var(--graphite); }
+.bascule .b-try   { stroke: var(--graphite); }
+.bascule .b-main  { stroke: var(--accent); }
+
+/* ── cover ─────────────────────────────────────────────────────────────── */
+
+.slidev-layout.cvr { padding: 0; }
+
+.cvr-inner {
+  position: relative;
+  height: 100%;
+  padding: 2.4rem 3.4rem 2.3rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.slidev-layout.cvr h1 {
+  font-size: var(--fs-display);
+  font-weight: 720;
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+}
+.slidev-layout.cvr h1 .accent-word {
+  color: var(--accent);
+}
+.slidev-layout.cvr h2 {
+  font-family: var(--font-quote);
+  font-size: 1.8rem;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--ink-soft);
+  letter-spacing: -0.005em;
+}
+
+.slidev-layout.cvr .rule-line { visibility: hidden; }
+
+.cover-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Pictogrammes CC, devant la date : même gris que les métadonnées. */
+.license {
+  display: inline-flex;
+  gap: 0.25rem;
+  margin-right: 0.55rem;
+  vertical-align: middle;
+}
+.slidev-layout a.license {
+  color: var(--muted);
+  border-bottom: 0;
+}
+.slidev-layout a.license:hover { color: var(--ink); }
+.license svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  fill: currentColor;
+}
+
+.author {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+}
+.author .who {
+  font-family: var(--font-title);
+  font-size: 1.05rem;
+  font-weight: 640;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.author .where {
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+/* ── home : page d'accueil des supports ─────────────────────────────────── */
+
+.slidev-layout.home { padding: 0; }
+
+.home-inner {
+  position: relative;
+  height: 100%;
+  padding: 2.4rem 3.4rem 2.3rem;
+  display: flex;
+  flex-direction: column;
+}
+.slidev-layout.home h1 {
+  font-size: 2.9rem;
+  font-weight: 720;
+  line-height: 1;
+  letter-spacing: -0.025em;
+  margin-top: 1.5rem;
+}
+.home-authors {
+  display: flex;
+  gap: 2.2rem;
+  margin-top: 1rem;
+}
+/* Les trois decks, alignés sur les tiers du diagramme. */
+.home-decks {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-top: 1.9rem;
+}
+.home-foot {
+  margin-top: auto;
+}
+
+/* ── section ───────────────────────────────────────────────────────────── */
+
+.slidev-layout.sect {
+  padding: 0;
+  background: var(--surface);
+}
+
+.sect-numeral {
+  position: absolute;
+  right: 2.2rem;
+  top: 2.4rem;
+  width: 27rem;
+  height: auto;
+  pointer-events: none;
+}
+.pencil-num .pn-glyph {
+  font-family: var(--font-title);
+  font-size: 300px;
+  font-weight: 760;
+  letter-spacing: 0;
+}
+.pencil-num .pn-hatch  { stroke: var(--graphite); stroke-width: 1.1; }
+.pencil-num .pn-line   { fill: none; stroke: var(--ink); stroke-width: 1.3; }
+.pencil-num .pn-line-2 { stroke-width: 0.8; opacity: 0.5; }
+.pencil-num .pn-erased { fill: none; stroke: var(--graphite-2); stroke-width: 1; opacity: 0.35; }
+
+.sect-inner {
+  position: relative;
+  height: 100%;
+  padding: 3.3rem 3.4rem 7rem;
+  width: 55%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2rem;
+}
+
+.slidev-layout.sect h1 {
+  font-size: var(--fs-section);
+  font-weight: 720;
+  line-height: 1;
+  letter-spacing: -0.022em;
+}
+.slidev-layout.sect h2 {
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.sect-index {
+  position: absolute;
+  left: 3.4rem;
+  bottom: 1.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.slidev-layout.sect .sect-head > .eyebrow + h1 { margin-top: 1rem; }
+.slidev-layout.sect .sect-head > h1:first-child { margin-top: 0; }
+
+.agenda {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* ── quote ─────────────────────────────────────────────────────────────── */
+
+.slidev-layout.qte {
+  padding: 3rem 3.4rem 3.4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Le guillemet est dessiné comme les numéros de partie : hachuré, repassé,
+   avec sa version gommée, mais à la sanguine. Seul le haut du glyphe porte
+   de l'encre, d'où la marge négative. */
+.qte-mark {
+  display: block;
+  width: 6.2rem;
+  height: auto;
+  margin: 0 0 0.4rem -0.5rem;
+  user-select: none;
+}
+.qte-mark .pn-glyph  { font-family: var(--font-quote); font-size: 600px; font-weight: 400; }
+.qte-mark .pn-hatch  { stroke: var(--accent); }
+.qte-mark .pn-line   { stroke: var(--accent-deep); }
+.qte-mark .pn-erased { stroke: var(--accent-line); opacity: 0.6; }
+
+.qte-text {
+  font-family: var(--font-quote);
+  font-size: 1.55rem;
+  line-height: 1.38;
+  color: var(--ink);
+  max-width: 52rem;
+  text-wrap: pretty;
+}
+.qte-text.is-small { font-size: 1.24rem; line-height: 1.5; max-width: 47rem; }
+.qte-text em { color: var(--accent-deep); font-style: italic; }
+.qte-text .add { color: var(--muted); }
+
+.qte-cite {
+  margin-top: 1.6rem;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+.qte-cite .bar {
+  width: 22px;
+  height: 8px;
+  flex: none;
+  background: var(--accent);
+  -webkit-mask: var(--pc-dash) center / 100% 100% no-repeat;
+          mask: var(--pc-dash) center / 100% 100% no-repeat;
+}
+
+/* ── statement ─────────────────────────────────────────────────────────── */
+
+.slidev-layout.stmt {
+  padding: 3rem 3rem 5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: var(--surface);
+}
+.slidev-layout.stmt > :not(.bascule) { position: relative; }
+.slidev-layout.stmt h1 {
+  font-size: var(--fs-section);
+  font-weight: 720;
+  letter-spacing: -0.022em;
+}
+.slidev-layout.stmt .muted { color: var(--muted); }

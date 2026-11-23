@@ -1,0 +1,236 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   MDC - colle entre le markdown des slides et les blocs du thème
+
+   Les composants de theme/components/ n'émettent que des classes déjà
+   définies ailleurs. Ce fichier ajoute les quelques conteneurs génériques et
+   remet d'aplomb le rythme des paragraphes markdown à l'intérieur des blocs.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Conteneurs génériques ─────────────────────────────────────────────── */
+
+.cols { display: grid; }
+.cols.is-fill { flex: 1; min-height: 0; }
+.cell { min-width: 0; }
+
+.stack { display: flex; flex-direction: column; gap: var(--stack-gap, 1rem); }
+/* Une étiquette seule colle à ce qu'elle annonce : 0.65rem, quel que soit
+   l'écart de la pile (MDC l'enveloppe dans un paragraphe). */
+.stack > :is(.eyebrow, p:has(> .eyebrow:only-child)) + * { margin-top: calc(0.65rem - var(--stack-gap, 1rem)); }
+.stack > p { margin: 0; }
+.stack.is-fill { flex: 1; min-height: 0; }
+
+/* ── Titre de slide + note de droite ───────────────────────────────────── */
+
+/* Le titre est une rangée flex : la note s'aligne sur la ligne de base sans
+   nombre magique. Corollaire : pas d'autre balise inline dans le `#`, chaque
+   balise deviendrait un élément flex séparé. */
+.slidev-layout.dflt .slide-body > h1 {
+  display: flex;
+  align-items: baseline;
+}
+
+.title-hint {
+  margin-left: auto;
+  padding-left: 1.5rem;
+  flex: none;
+  font-family: var(--font-text);
+  font-size: 0.74rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--muted);
+  text-align: right;
+}
+
+.ord {
+  flex: none;
+  margin-right: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--quiet);
+}
+
+/* ── Échelle de texte dans les cartes ──────────────────────────────────── */
+
+/* La taille vaut aussi pour le texte nu : MDC déplie les paragraphes uniques,
+   le texte d'une carte n'est donc souvent pas dans un <p>. */
+:is(.card, .card-soft, .card-accent, .card-teal).is-xs { font-size: 0.75rem; line-height: 1.45; }
+:is(.card, .card-soft, .card-accent, .card-teal).is-sm { font-size: 0.84rem; line-height: 1.5; }
+:is(.card, .card-soft, .card-accent, .card-teal).is-md { font-size: 0.93rem; line-height: 1.55; }
+:is(.card, .card-soft, .card-accent, .card-teal).is-lg { font-size: 1.06rem; line-height: 1.55; }
+
+.is-xs :is(p, li) { font-size: 0.75rem; line-height: 1.45; }
+.is-xs > .eyebrow { letter-spacing: 0.06em; }
+.is-sm :is(p, li) { font-size: 0.84rem; line-height: 1.5; }
+.is-md :is(p, li) { font-size: 0.93rem; line-height: 1.55; }
+.is-lg :is(p, li) { font-size: 1.06rem; line-height: 1.55; }
+
+/* MDC déplie les paragraphes uniques : l'espacement se joue sous le sur-titre. */
+:is(.card, .card-soft, .card-accent, .card-teal, .quote-body) > .eyebrow {
+  margin-bottom: 0.65rem;
+}
+.quote-body > .eyebrow { margin-bottom: 1.1rem; }
+.eyebrow + :is(p, ul, ol, .specs, .chips, .musts, .stack, .bullet, .detail) { margin-top: 0.65rem; }
+.card-body > p:last-child { margin-bottom: 0; }
+
+/* ── Blocs qui tiennent sur une ligne : pas de marge de paragraphe ─────── */
+
+:is(.act-desc, .criterion-d, .item-body, .bullet-body, .def-v, .step-d,
+    .s-right, .detail, .note-body, .choice-body, .takeaway,
+    .lead, .qte-text) > p {
+  margin: 0;
+}
+
+.detail {
+  display: block;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+/* ── Intérieur des blocs composés ──────────────────────────────────────── */
+
+.speaker-body { margin-top: 1rem; }
+.speaker-body :is(p, li) { font-size: 0.93rem; }
+
+.item-body > p:first-child { margin: 0; }
+/* Le titre est posé sur le corps, pas sur son premier <p> : MDC n'en crée pas
+   quand l'item tient sur une ligne sans Detail. */
+.goal .item-body { font-family: var(--font-title); font-size: var(--fs-block); font-weight: 640; letter-spacing: -0.015em; }
+.adv .item-body { font-family: var(--font-title); font-size: 1rem; font-weight: 640; }
+:is(.goal, .adv) .item-body .detail { font-family: var(--font-text); font-weight: 400; letter-spacing: normal; }
+
+.goal .detail { font-size: 0.84rem; }
+.adv .detail,
+.role .detail,
+.step .detail { font-size: 0.75rem; }
+.choice .detail { font-size: 0.84rem; }
+
+.choice-body > p { margin: 0; }
+.choice-body .card-title { margin-bottom: 0.15rem; }
+
+.s-right > p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0;
+}
+
+/* ── Sommaire de section : liste markdown numérotée ────────────────────── */
+
+.agenda ul {
+  counter-reset: agenda;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+}
+
+.agenda li {
+  counter-increment: agenda;
+  position: relative;
+  margin: 0;
+  padding: 0.55rem 0 0.55rem 2.4rem;
+  border-top: 1px solid var(--line-2);
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+.agenda li:last-child { border-bottom: 1px solid var(--line-2); }
+.agenda li strong { color: var(--ink); }
+
+.agenda li::before {
+  content: counter(agenda, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 0.82rem;
+  width: 2rem;
+  height: auto;
+  background: none;
+  -webkit-mask: none;
+          mask: none;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--accent);
+}
+.agenda.is-roman li::before { content: counter(agenda, upper-roman); }
+.agenda.is-alpha li::before { content: counter(agenda, upper-alpha); }
+
+/* ── Slide de section : rythme vertical du bloc de gauche ──────────────── */
+
+.sect-head h2 { margin-top: 0.75rem; }
+
+/* ── Note de bas de bloc ───────────────────────────────────────────────── */
+
+.note-line {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+.note-line.muted { color: var(--muted); }
+.note-line.quiet { color: var(--quiet); }
+.note-line.is-tight { margin-top: -0.5rem; }
+.note-line .tag { position: relative; top: 0.1em; flex: none; }
+
+/* ── Plaque de logos sur fond sombre ───────────────────────────────────── */
+
+.logo-bar.on-dark { justify-content: center; }
+
+/* ── Ajouts entre crochets dans une citation ───────────────────────────── */
+
+.add { color: var(--muted); }
+.add::before { content: '['; }
+.add::after { content: ']'; }
+
+/* ── Tête de carte : pastille + titre ──────────────────────────────────── */
+
+.card-head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.9rem;
+}
+.card-head .card-title { margin: 0; }
+
+/* ── Filet ─────────────────────────────────────────────────────────────── */
+
+.rule-line {
+  display: block;
+  height: 8px;
+  margin: 0.6rem 0;
+  background: var(--graphite);
+  opacity: 0.7;
+  -webkit-mask: var(--pc-rule-2) left center / 100% 100% no-repeat;
+          mask: var(--pc-rule-2) left center / 100% 100% no-repeat;
+}
+
+/* ── Pastilles : le code inline ne doit pas casser la ligne ────────────── */
+
+.chips li code { padding: 0.05em 0.25em; }
+
+/* ── Exergue en serif ──────────────────────────────────────────────────── */
+
+.pull {
+  font-family: var(--font-quote);
+  font-style: italic;
+  line-height: 1.4;
+  color: var(--ink);
+}
+.pull.is-md { font-size: 1.05rem; }
+.pull.is-lg { font-size: 1.12rem; line-height: 1.35; }
+.pull > p { margin: 0; }
+.eyebrow + .pull { margin-top: 0.75rem; }
+
+/* ── Couverture ────────────────────────────────────────────────────────── */
+
+.cover-title {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.cover-title h2 { margin-top: 1.25rem; }

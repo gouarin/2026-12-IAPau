@@ -1,0 +1,25 @@
+{
+  "name": "iapau-atelier-harnais",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "slidev slides.md --open",
+    "build": "slidev build slides.md --out dist",
+    "export": "slidev export slides.md --output atelier-harnais.pdf",
+    "traces": "python3 -I scripts/build_traces.py"
+  },
+  "dependencies": {
+    "@fontsource-variable/atkinson-hyperlegible-mono": "^5.3.0",
+    "@fontsource-variable/bricolage-grotesque": "^5.3.0",
+    "@fontsource-variable/lexend": "^5.3.0",
+    "@fontsource/instrument-serif": "^5.2.9",
+    "@slidev/cli": "^51.7.1",
+    "vue": "^3.5.0"
+  },
+  "devDependencies": {
+    "playwright-chromium": "^1.63.0"
+  },
+  "overrides": {
+    "image-size": "^2.0.3"
+  }
+}

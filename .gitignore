@@ -1,0 +1,10 @@
+node_modules/
+dist/
+*.pdf
+export-png/
+.impeccable/hook.cache.json
+.impeccable/config.local.json
+.DS_Store
+v1/
+public/images/frontier-harness-benchmark.jpg
+public/images/logo-*.png
