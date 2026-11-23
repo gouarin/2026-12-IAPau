@@ -62,7 +62,7 @@ Non décidé : diffusion en visio, publication en ligne du deck, export PDF, adr
 - Sessions enregistrées dans `traces/`.
 - Seize slides viennent des decks de la formation (`../slides/`), avec leurs sources d'origine.
 
-À ne pas inventer : mesure sur un modèle frontière, mesure sur les hooks ou sur la délégation, chiffre sans source. Champs encore vides dans le deck : événement, lieu, date, adresse de la page des sessions.
+À ne pas inventer : mesure sur un modèle frontière, mesure sur les hooks ou sur la délégation, chiffre sans source. Champ encore vide dans le deck : adresse de la page des sessions.
 
 ## Product Principles
 

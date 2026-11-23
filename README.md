@@ -26,8 +26,7 @@ Les notes orateur sont les commentaires `<!-- -->` en fin de slide. Chacune comm
 dans `PLAN.md`. Les slides réservées au parcours intermédiaire portent `deeper: true`, qui affiche « Pour
 aller plus loin » dans le pied de page.
 
-Trois champs restent à compléter dans `slides.md` : `[ÉVÉNEMENT]`, `[LIEU]` et `[DATE]` sur la couverture,
-`[ADRESSE DE LA PAGE DES SESSIONS]` sur la dernière slide.
+Un champ reste à compléter dans `slides.md` : `[ADRESSE DE LA PAGE DES SESSIONS]` sur la dernière slide.
 
 Les règles d'écriture sont celles de `../hands-on-harness/AGENTS.md`.
 

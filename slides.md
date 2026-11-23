@@ -27,7 +27,7 @@ layout: cover
 ---
 
 ::CoverMeta
-[ÉVÉNEMENT] · [LIEU]
+Festival IA Pau 8 · Université de Pau et des Pays de l’Adour
 ::
 
 ::CoverTitle{sub="Agents de code et modèles ouverts : ce que disent les mesures" style="transform: translateY(-2rem)"}
@@ -42,7 +42,7 @@ layout: cover
 ::
 ::CoverMeta
 :License
-[DATE]
+4 décembre 2026
 ::
 :::
 
@@ -51,7 +51,7 @@ Plan n° 1. Ouverture, 23 minutes : présentation (2 min), sondage (2 min), six
 
 Annoncer le format : deux heures sans pause, pas d'ordinateur nécessaire, des questions posées à la salle toutes les dix minutes environ.
 
-À compléter avant l'atelier : événement, lieu, date.
+Festival IA Pau 8, vendredi 4 décembre 2026, atelier du matin de 10 h à 12 h (collège STEE de l’UPPA). Source : https://iapau.org/events/festival-ia-pau-8/
 -->
 
 ---
