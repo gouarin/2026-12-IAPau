@@ -1,0 +1,55 @@
+name: Deploy slides to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Permissions nécessaires au déploiement Pages via Actions
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Un seul déploiement à la fois, sans annuler celui en cours
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      # --omit=dev : évite le téléchargement de playwright-chromium (export PDF uniquement)
+      - run: npm ci --omit=dev
+
+      # Servi sous https://<compte>.github.io/<repo>/ : le deck à la racine,
+      # la page des sessions sous .../<repo>/traces/.
+      - name: Build
+        run: npm run build -- --base /${{ github.event.repository.name }}/
+
+      - name: Page des sessions
+        run: cp -R traces dist/traces
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
