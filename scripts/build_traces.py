@@ -11,6 +11,7 @@ traces.zip (plan B hors ligne).
 
 import html
 import json
+import re
 import shutil
 import sys
 import zipfile
@@ -47,7 +48,7 @@ RUNS = [
      "Avec ISSUES.md dans le dépôt",
      "Tour 2 : l'agent ouvre ISSUES.md sans qu'on le lui demande. Tours 4 et 5 : il écrit cinq tests. "
      "Tour 6 : il les voit échouer. Tour 7 : il corrige."),
-    ("demo", "context", "deepseek", "nothing_blind_off_no-add_tests", "9b4738a4", "nothing", False,
+    ("c2", "context", "deepseek", "nothing_blind_off_no-add_tests", "9b4738a4", "nothing", False,
      "Sans ISSUES.md : la session la plus courte",
      "Tour 3 : l'agent corrige d'après le commentaire du code. Il cite AGENTS.md, qu'il n'a pas ouvert : "
      "le harnais l'a ajouté au prompt. Tour 4 : il lance npm test. Les six tests passent, le coin n'est pas corrigé."),
@@ -82,7 +83,33 @@ RUNS = [
      "Les six tests passent, et le rebond sur les faces est inversé."),
 ]
 
-LABEL = {"c1": "C1", "demo": "Démo", "a-ok": "Paire · exécution 1", "c3": "C3", "s1": "S1", "s2": "S2",
+# Catalogue du skill joint à une session, publié en HTML (catalogue.html à côté de session.html).
+# - S2 : le catalogue de playtester, section « Catalogue of known bugs » du SKILL.md, que pi colle dans
+#   le premier message (vérifié mot pour mot dans la session).
+# - S4 : le catalogue que l'agent lit au tour 3 (vérifié identique au résultat du tool dans la session).
+#   Il a été généré avant la campagne par la recherche web de scripts/catalogue.sh.
+# `start`/`end` délimitent l'extrait (None : tout le fichier) ; `hi` liste les entrées sur le coin,
+# mises en évidence pour la projection.
+CATALOGUES = {
+    "s2": {
+        "src": "experience/materials/skills/playtester/SKILL.md",
+        "start": "## Catalogue of known bugs", "end": "## 1. Component",
+        "title": "Catalogue du skill playtester",
+        "intro": "Écrit à la main, dans le <code>SKILL.md</code> du skill. pi colle le fichier entier dans le premier "
+                 "message de la session : l'agent l'a sous les yeux dès le départ.",
+        "hi": ["Corner resolved wrongly"],
+    },
+    "s4": {
+        "src": "experience/materials/skills/dynamic-playtester/references/bugs-arcade.md",
+        "start": None, "end": None,
+        "title": "Catalogue du skill dynamic-playtester",
+        "intro": "Généré avant la campagne par une recherche web (<code>scripts/catalogue.sh</code>), puis livré avec le "
+                 "skill dans <code>references/bugs-arcade.md</code>. L'agent le lit au tour 3.",
+        "hi": ["Wrong bounce axis at a block corner"],
+    },
+}
+
+LABEL = {"c1": "C1", "c2": "C2", "a-ok": "Paire · exécution 1", "c3": "C3", "s1": "S1", "s2": "S2",
          "s4": "S4", "s3": "S3", "a-ko": "Paire · exécution 2"}
 
 # Les sessions suivent l'ordre du deck : une section par résultat discuté en séance.
@@ -90,7 +117,7 @@ SECTIONS = [
     ("Bloc 3 · Un fichier présent ou retiré",
      "Même modèle (DeepSeek), même demande. Seule différence : <code>ISSUES.md</code> est dans le dépôt, ou en est retiré. "
      "Sur 40 exécutions, le coin est corrigé 39 fois dans le premier cas et jamais dans le second.",
-     ["c1", "demo"]),
+     ["c1", "c2"]),
     ("Bloc 3 · Une demande brève ou détaillée",
      "Même modèle (gemma), <code>ISSUES.md</code> présent dans les deux cas. Seule différence : la demande. "
      "Sur 40 exécutions, le coin n'est jamais corrigé avec la demande négligée, et l'est 33 fois avec le ticket bien rédigé.",
@@ -146,6 +173,10 @@ def copy_run(spec) -> dict:
     shutil.copyfile(session_html, dest / "session.html")
     diff = run_dir / "diff.patch"
     (dest / "diff.txt").write_text(diff.read_text() if diff.exists() else "(aucun fichier modifié)\n")
+    n_entries = None
+    if slug in CATALOGUES:
+        doc, n_entries = catalogue_page(CATALOGUES[slug], LABEL[slug])
+        (dest / "catalogue.html").write_text(doc)
     m = load_measure(campaign_dir, run_id, cell)
     verdict = {
         "campagne": camp,
@@ -160,8 +191,96 @@ def copy_run(spec) -> dict:
     (dest / "verdict.json").write_text(json.dumps(verdict, indent=2, ensure_ascii=False))
     return {
         "slug": slug, "camp": camp, "model": MODEL_LABEL[model], "lever": lever, "issues": issues,
-        "title": title, "look": look, "m": m,
+        "title": title, "look": look, "m": m, "n_entries": n_entries,
     }
+
+
+def inline(text: str) -> str:
+    """Markdown en ligne des catalogues : `code`, **gras**, et URL nues rendues cliquables."""
+    out = []
+    for i, part in enumerate(re.split(r"(`[^`]+`)", text)):
+        if i % 2:
+            out.append(f"<code>{html.escape(part[1:-1])}</code>")
+            continue
+        s = html.escape(part, quote=False)
+        s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
+        s = re.sub(r"(https?://[^\s;)<]+)", r'<a href="\1" target="_blank">\1</a>', s)
+        out.append(s)
+    return "".join(out)
+
+
+def md_catalogue(md: str, hi: list[str]) -> tuple[str, int]:
+    """Convertit le Markdown des deux catalogues (titres, tableaux, listes « - Clé : valeur », paragraphes)."""
+    body, n, table, items, in_entry = [], 0, [], [], False
+
+    def close_table():
+        nonlocal table
+        if table:
+            head, rows = table[0], table[2:]  # table[1] : ligne de séparation
+            body.append("<table class='cat'><thead><tr>" + "".join(f"<th>{inline(c)}</th>" for c in head)
+                        + "</tr></thead><tbody>")
+            for r in rows:
+                cls = " class='hi'" if r[0] in hi else ""
+                body.append(f"<tr{cls}>" + "".join(f"<td>{inline(c)}</td>" for c in r) + "</tr>")
+            body.append("</tbody></table>")
+        table = []
+
+    def close_entry():
+        nonlocal items, in_entry
+        if in_entry:
+            body.append("<ul>" + "".join(f"<li>{x}</li>" for x in items) + "</ul></section>")
+        items, in_entry = [], False
+
+    for line in md.splitlines():
+        if line.startswith("|"):
+            table.append([c.strip() for c in line.strip().strip("|").split("|")])
+            if len(table) > 2:
+                n += 1
+            continue
+        close_table()
+        if line.startswith("- ") and in_entry:
+            items.append(inline(line[2:]))
+            continue
+        m = re.match(r"^(#{1,4}) (.*)", line)
+        if m:
+            close_entry()
+            level, title = len(m.group(1)), m.group(2)
+            if level == 4:
+                n += 1
+                cls = "entry hi" if title in hi else "entry"
+                body.append(f"<section class='{cls}'><h4>{inline(title)}</h4>")
+                in_entry = True
+            else:
+                tag = "h2" if level <= 2 else "h3"  # genre ou section, puis composant
+                body.append(f"<{tag}>{inline(title)}</{tag}>")
+        elif line.strip():
+            close_entry()
+            body.append(f"<p>{inline(line)}</p>")
+    close_table()
+    close_entry()
+    return "\n".join(body), n
+
+
+def catalogue_page(spec: dict, label: str) -> tuple[str, int]:
+    text = (SRC.parent / spec["src"]).read_text()
+    if spec["start"]:
+        text = text[text.index(spec["start"]):text.index(spec["end"])]
+    body, n = md_catalogue(text, spec["hi"])
+    return _catalogue_doc(spec, label, body, n), n
+
+
+def _catalogue_doc(spec: dict, label: str, body: str, n: int) -> str:
+    return f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{html.escape(spec['title'])} · {label}</title><style>{CSS}{CAT_CSS}</style></head>
+<body><main>
+<p class="noprint"><a href="../../index.html#{label.lower()}">← Retour aux sessions</a></p>
+<h1 lang="fr">{html.escape(spec['title'])}</h1>
+<p class="lead" lang="fr">Session {label}. {spec['intro']} {n} entrées. L'entrée sur le coin est surlignée.
+Texte d'origine, en anglais.</p>
+{body}
+</main></body></html>
+"""
 
 
 def badge(ok) -> str:
@@ -178,6 +297,11 @@ def card(r: dict, label: str) -> str:
         f"<tr><td>{html.escape(desc)}</td><td>{badge(m['metrics'].get(k))}</td></tr>" for k, desc in METRICS
     )
     issues = "présent dans le dépôt" if r["issues"] else "retiré, avec l'historique git"
+    extra = (
+        f'\n    <a href="sessions/{r["slug"]}/catalogue.html" target="_blank">'
+        f'Catalogue du skill ({r["n_entries"]} entrées)</a>'
+        if r["n_entries"] else ""
+    )
     return f"""
 <article class="card" id="{r['slug']}">
   <header><span class="tag">{label}</span><span class="camp {r['camp']}">{camp}</span></header>
@@ -191,7 +315,7 @@ def card(r: dict, label: str) -> str:
   </dl>
   <p class="links">
     <a class="btn" href="sessions/{r['slug']}/session.html" target="_blank">Ouvrir la session</a>
-    <a href="sessions/{r['slug']}/diff.txt" target="_blank">Modifications produites</a>
+    <a href="sessions/{r['slug']}/diff.txt" target="_blank">Modifications produites</a>{extra}
   </p>
   <details>
     <summary>Résultat du programme de vérification</summary>
@@ -225,6 +349,18 @@ details{font-size:.9rem;margin-top:.4em}summary{cursor:pointer;color:var(--muted
 .grid{grid-template-columns:repeat(auto-fill,minmax(380px,1fr))}
 code{background:rgba(127,127,127,.15);padding:1px 4px;border-radius:4px}
 @media print{.noprint{display:none}body{background:#fff;color:#000}}
+"""
+
+CAT_CSS = """
+h2{font-size:1.3rem}h2::first-letter,h3::first-letter{text-transform:uppercase}
+h3{font-size:1.1rem;margin:1.6em 0 .5em;color:var(--accent)}h4{margin:0 0 .3em;font-size:1rem}
+table.cat{font-size:.88rem;margin:.6em 0 1.2em;background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+table.cat th{text-align:left;padding:6px 8px;border-bottom:2px solid var(--line);color:var(--muted);font-weight:600}
+table.cat td{vertical-align:top;padding:6px 8px;border-top:1px solid var(--line)}
+table.cat td:first-child{font-weight:600;min-width:11em}table.cat td:last-child{font-size:.78rem;word-break:break-word;max-width:18em}
+.entry{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:.6em 0}
+.entry ul{margin:0;padding-left:1.1em;font-size:.92rem}.entry li{margin:.15em 0;word-break:break-word}
+.hi,tr.hi td{background:color-mix(in srgb,var(--accent2) 14%,var(--card))}.entry.hi{border-color:var(--accent2);border-width:2px}
 """
 
 

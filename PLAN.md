@@ -92,6 +92,8 @@ intermédiaire. La colonne « Source » donne le deck et le titre de la slide d'
 | 1 | T | Couverture : titre, sous-titre, événement, date | à écrire |
 | 1 bis | T | Présentation de l'intervenant : poste, équipe, lien avec la formation IA4Dev et le cours | `slides/jour1.md` (« Qui sommes-nous ? »), adaptée |
 | 3 | T | Sondage : les trois questions | à écrire |
+| 2 | T | La question de l'atelier, les trois modèles ouverts utilisés, le déroulé en six blocs | à écrire |
+| 4 | T | Hypothèse de départ : « un harnais rend-il utilisable un modèle qui, seul, ne l'est pas ? » | à écrire |
 | V1 | T | LLM dense et LLM à mélange d'experts : schéma des paramètres utilisés par token | cours, « Les LLM en 2026 » |
 | V2 | T | Tool : la séquence d'un appel entre l'utilisateur, le harnais, le modèle et l'outil | jour 1, « L'appel d'outils, ou comment un modèle agit » |
 | V3 | T | RAG : schéma de la recherche et de l'ajout des extraits au prompt | cours, « Historique » et glossaire |
@@ -100,11 +102,10 @@ intermédiaire. La colonne « Source » donne le deck et le titre de la slide d'
 | V6 | T | Sous-agent : schéma des deux contextes, la tâche à l'aller, la conclusion au retour | cours, module 2.4 |
 | 5 | T | Frise « De la complétion aux agents : cinq ans » | jour 1, « Perspective historique sommaire » |
 | 5 bis | T | Conclusion de la frise et du vocabulaire : deux objectifs constants en cinq ans (faire connaître au modèle le domaine et la façon de travailler ; lui confier une part croissante de l'exécution) | à écrire |
-| 2 | T | La question de l'atelier, les trois modèles ouverts utilisés, le déroulé en six blocs | à écrire |
-| 4 | T | Hypothèse de départ : « un harnais rend-il utilisable un modèle qui, seul, ne l'est pas ? » | à écrire |
 
-Durées : présentation 2 min, sondage 2 min, vocabulaire 9 min (une minute et demie par terme), frise 4 min, slide 5 bis 2 min,
-question et hypothèse 4 min. Le sondage suit la présentation : son résultat règle le temps passé sur le vocabulaire.
+Durées : présentation 2 min, sondage 2 min, question et hypothèse 4 min, vocabulaire 9 min (une minute et demie par terme),
+frise 4 min, slide 5 bis 2 min. Le sondage suit la présentation : son résultat règle le temps passé sur le vocabulaire.
+La question et le vote viennent ensuite pour donner une ligne directrice avant les définitions et l'historique.
 
 Question à la salle, slide 5 : « à quelle étape de la frise correspond votre pratique actuelle ? ».
 
@@ -119,7 +120,7 @@ les effectifs et deux ou trois conditions citées. Ces notes sont reprises au bl
 
 Slide 6 retirée le 23 novembre 2026 (tableau complétion, chat, agent) : son contenu est couvert par la slide « Tool », la frise et la slide 5 bis.
 
-Slide 10 retirée le même jour (la session Démo lue tour par tour) : la slide « Tool » montre déjà le mécanisme. La session Démo reste citée au bloc 3, sur la slide du résultat 1. Le bloc est renommé « Le harnais ».
+Slide 10 retirée le même jour (la session Démo lue tour par tour) : la slide « Tool » montre déjà le mécanisme. La session Démo reste citée au bloc 3, sur la slide du résultat 1 ; elle est renommée C2 le 2 décembre 2026. Le bloc est renommé « Le harnais ».
 
 Slide 13 retirée le même jour (formats partagés) : MCP et skills sont définis en V4 et V5, et la portabilité des fichiers est dite à l'oral sur la slide 12 bis.
 
@@ -148,7 +149,7 @@ suite. Parcours intermédiaire : la slide 10 est parcourue en 3 min, et le temps
 
 | N° | Parcours | Contenu | Source |
 | --- | --- | --- | --- |
-| 15 | T | Indice Artificial Analysis, octobre 2026 : 58 pour le meilleur modèle propriétaire, 46 pour le meilleur modèle ouvert | jour 1, « Sur la période actuelle » |
+| 15 | T | Indice Artificial Analysis v5, relevé le 2 décembre 2026 : 65 pour le meilleur modèle propriétaire, 47 pour le meilleur modèle ouvert ; nos trois modèles à 32, 20 et 4 | jour 1, « Sur la période actuelle » |
 | 16 | T | Les trois modèles de l'atelier : gemma 4 31B, Qwen3.8 27B, DeepSeek V4.1 Flash (552B, 16B actifs). Dense et MoE sont définis en V1 | jour 2, « Deux familles de modèles », adaptée |
 | 17 | T | FrontierHarness Eval v1.1 : 22 configurations de harnais, 5 modèles, 62 tâches ; taux de réussite de 50,6 % à 61,9 % ; figure redessinée | dépôt `frontier-harness-eval/eval`, relevé le 23 novembre 2026 (remplace la v1.0 du jour 1) |
 
@@ -175,7 +176,7 @@ blocs 3 et 4 comparent chaque modèle à lui-même.
 Les deux hypothèses portent sur les configurations sans sonde, les deux niveaux de raisonnement confondus,
 d'où 40 exécutions par case.
 
-Sessions projetées : Démo (sans `ISSUES.md`, coin non corrigé) et C1 (avec `ISSUES.md`, l'agent lit le
+Sessions projetées : C2 (sans `ISSUES.md`, coin non corrigé) et C1 (avec `ISSUES.md`, l'agent lit le
 fichier puis écrit cinq tests avant de corriger) pour le résultat 1 ; C3 et la première session de la paire
 gemma pour le résultat 2.
 
@@ -273,7 +274,7 @@ sur les slides 36 à 39, 8 min sur les slides 40 et 41.
 | 45 | A | Productivité mesurée sur des développeurs expérimentés (METR, 2025) : +24 % prévu, +20 % ressenti, −19 % mesuré | jour 1, « Et sur de vrais développeurs ? » |
 | 46 | T | Limites : une tâche, un dépôt, trois modèles, 20 exécutions par configuration ; hooks et délégation non mesurés ; aucun modèle frontière | à écrire |
 | 47 | T | Recommandations | à écrire |
-| 48 | T | Ressources : le cours, les données sur Zenodo, la page des sessions, le mémo | à écrire |
+| 48 | T | Ressources : le cours, les données sur Zenodo, les outils trysquare et combo, le mémo | à écrire |
 
 À la slide 43, l'animateur reprend les effectifs et les conditions notés à la slide 4 et demande qui a changé
 de position, et pour quelle raison.
@@ -299,7 +300,7 @@ tour, relevés dans les fichiers de session. L'enquête en binôme et sa grille 
 | Section de la page | Session | Modèle et configuration | Slide du deck |
 | --- | --- | --- | --- |
 | Bloc 3 · Un fichier présent ou retiré | C1 | DeepSeek, demande négligée, avec `ISSUES.md` | résultat 1 |
-| | Démo | DeepSeek, demande négligée, sans `ISSUES.md` | résultat 1 |
+| | C2 | DeepSeek, demande négligée, sans `ISSUES.md` | résultat 1 |
 | Bloc 3 · Une demande brève ou détaillée | Paire, exécution 1 | gemma, demande négligée, avec `ISSUES.md` | résultat 2 |
 | | C3 | gemma, ticket bien rédigé, avec `ISSUES.md` | résultat 2 |
 | Bloc 4 · Sans skill, puis avec playtester | S1 | gemma, sans skill | résultat 3 |
@@ -308,7 +309,7 @@ tour, relevés dans les fichiers de session. L'enquête en binôme et sa grille 
 | Bloc 4 · Le plafond de sortie | S3 | qwen, `playtester`, aucun fichier modifié | qwen et le plafond de sortie |
 | Bloc 6 · Deux exécutions de la même configuration | Paire, exécution 2 | gemma, même configuration que l'exécution 1 | deux exécutions, deux résultats |
 
-Retirées : C2 (même configuration que Démo), C4 (qwen, campagne contexte) et l'ancienne S4 (DeepSeek,
+Retirées : l'ancienne C2 (même configuration que la session Démo, depuis renommée C2), C4 (qwen, campagne contexte) et l'ancienne S4 (DeepSeek,
 `dynamic-playtester`), remplacée par une exécution de gemma. S2 sert aussi d'exemple pour les tests de l'agent :
 un de ses tests échoue sur la correction de référence.
 

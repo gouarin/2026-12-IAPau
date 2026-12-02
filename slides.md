@@ -47,11 +47,11 @@ Festival IA Pau 8 · Université de Pau et des Pays de l’Adour
 :::
 
 <!--
-Plan n° 1. Ouverture, 23 minutes : présentation (2 min), sondage (2 min), six slides de vocabulaire (9 min), frise (4 min), slide des deux objectifs (2 min), puis question de l’atelier et hypothèse de départ (4 min).
+Plan n° 1. Présentation et cadre, 2 min avec la slide suivante.
 
-Annoncer le format : deux heures sans pause, pas d'ordinateur nécessaire, des questions posées à la salle toutes les dix minutes environ.
+Annoncer deux heures sans pause, sans installation ni compte à créer. Toutes les sessions sont projetées ; la page des traces reste disponible pour celles et ceux qui veulent les lire sur leur machine. Prévenir que la salle sera régulièrement invitée à voter et à justifier ses réponses.
 
-Festival IA Pau 8, vendredi 4 décembre 2026, atelier du matin de 10 h à 12 h (collège STEE de l’UPPA). Source : https://iapau.org/events/festival-ia-pau-8/
+Situer le point de départ : dans le monde académique, nous utilisons surtout des modèles ouverts servis par ILaaS ou GRICAD, dont les résultats contrastent avec ceux des modèles frontière. L’atelier ne cherche pas à convaincre d’adopter un agent. Il sert à comprendre ce que le harnais change et à évaluer ce changement avec des mesures et des sessions.
 -->
 
 ---
@@ -68,21 +68,23 @@ section: Ouverture
 - Développeur de logiciels libres
 :::
 :::Stack{gap=4}
-::Note{tag="Formation"}
+::Note{tag="Formation" tag-width="6rem"}
 Co-formateur d’IA4Dev (octobre 2026), avec Max Beligné (PUD-GA / MSH Alpes / UGA).
 ::
-::Note{tag="Cours"}
+::Note{tag="Cours" tag-width="6rem"}
 Auteur du cours Hands-on Harness, dont viennent les mesures présentées ici.
+<a href="https://github.com/AI-for-dev" target="_blank" rel="noreferrer" style="display: inline-flex; align-items: center; gap: 0.55rem; margin-top: 2rem; color: inherit; text-decoration: none">
+  <img src="https://github.com/AI-for-dev.png?size=96" alt="Logo de l’organisation AI for Dev" style="width: 2.5rem; height: 2.5rem; border-radius: 4px; object-fit: cover" />
+  <span>AI for Dev sur GitHub</span>
+</a>
 ::
 :::
 ::::
 
 <!--
-Plan n° 1 bis (slide ajoutée après le plan).
+Plan n° 1 bis. Moins d’une minute.
 
-Se présenter en moins d’une minute : le métier (ingénieur de recherche en calcul scientifique, développement de logiciels libres), puis le lien avec le sujet.
-
-Préciser d’où viennent les contenus : la formation IA4Dev d’octobre 2026, préparée avec Max Beligné, et le cours Hands-on Harness, en ligne. Les mesures de l’atelier ont été faites pour ce cours.
+Donner le métier et le lien avec le calcul scientifique et les logiciels libres, puis passer à l’origine du travail : la formation IA4Dev préparée avec Max Beligné et le cours Hands-on Harness. Les campagnes et les sessions présentées ont été produites pour ce cours ; elles ne sont pas un échantillon de ce qui se passe sur tous les dépôts.
 -->
 
 ---
@@ -104,17 +106,96 @@ Qui a déjà écrit un `AGENTS.md`, un **skill** ou un **hook** ?
 :::
 
 <!--
-Plan n° 3, déplacée en slide 3. Sondage à main levée, une minute par question au plus.
+Plan n° 3. Deux minutes.
 
-Compter les mains à chaque question et noter les trois nombres.
+Noter les trois effectifs. Si plus de la moitié de la salle a déjà laissé un agent modifier un dépôt, prendre le parcours intermédiaire et traiter les slides « Pour aller plus loin ». Sinon, privilégier les explications et la lecture des sessions.
 
-Règle de choix du parcours : si plus de la moitié de la salle lève la main à la question 2, suivre le parcours intermédiaire (les slides marquées « Pour aller plus loin » sont traitées). Sinon, suivre le parcours débutant et passer ces slides.
+Le troisième nombre sert à décider combien de temps consacrer à la délégation au bloc 5. Le choix de parcours peut être revu à chaque bloc. Sur le vocabulaire qui suit, une salle intermédiaire n’a besoin que de la définition et du schéma.
+-->
 
-La question 3 indique s'il faut traiter la délégation au bloc 5.
+---
+section: Ouverture
+---
 
-Le résultat sert dès les slides de vocabulaire, qui suivent : si la salle suit le parcours intermédiaire, ne lire que la phrase du haut et le schéma de chacune.
+# La question de l’atelier
 
-Le choix peut être révisé à chaque bloc : les durées des blocs sont les mêmes dans les deux parcours.
+::::Cols{cols="5fr 4fr" gap=8 fill align=center}
+:::Stack{gap=4}
+::Lead
+Avec des skills, des hooks et plusieurs agents, obtient-on d’un modèle éloigné de la frontière des résultats nettement meilleurs qu’en l’utilisant seul ?
+::
+
+::Note{tag="Cadre"}
+Le développement logiciel : un agent corrige un bug dans un dépôt existant.
+::
+::Note{tag="Modèles"}
+Trois modèles ouverts : Gemma 4 31B, Qwen3.8 27B, DeepSeek V4.1 Flash.
+::
+::Note{tag="Données"}
+1 140 exécutions enregistrées, publiées sur [Zenodo](https://doi.org/10.5281/zenodo.23452689).
+::
+:::
+:::Card{variant=soft eyebrow="Déroulé" size=sm}
+1. Le harnais
+2. L’écart avec les modèles frontière
+3. Le contexte, mesuré
+4. Les skills, mesurés
+5. Vers plus d’autonomie : hooks et délégation
+6. Retour à la question
+:::
+::::
+
+<!--
+Plan n° 2. Une minute.
+
+Lire la question puis préciser immédiatement ce que nous comparons : le même modèle, dans un harnais minimal ou enrichi. « Seul » ne veut donc pas dire sans boucle ni outils, qui sont indispensables pour modifier un dépôt. Les skills, hooks et sous-agents seront définis juste après le vote ; pour l’instant, dire seulement qu’ils ajoutent des procédures, des vérifications et des sessions de travail autour du modèle.
+
+Donner le périmètre avant les détails : une correction de bug, trois modèles ouverts, 960 exécutions sur le contexte et 180 sur les skills. Aucun modèle frontière n’a été évalué sur cette tâche. Les hooks n’ont fait que quelques essais et la délégation n’a pas été mesurée.
+
+La question « compenser » ne signifie donc pas « rejoindre un modèle frontière », mais « améliorer ce que le même modèle obtient ».
+-->
+
+---
+section: Ouverture
+---
+
+# Votre réponse, avant les mesures
+
+:::::Stack{fill center gap=6}
+::Lead
+Vote à main levée. Avec des skills, des hooks et plusieurs agents, un modèle ouvert <span class="whitespace-nowrap">donne-t-il</span> des résultats nettement meilleurs que seul ?
+::
+
+::::Cols{cols=3 gap=5 align=stretch}
+:::Card{variant=soft title="Oui" center}
+Le harnais améliore nettement les résultats.
+:::
+:::Card{variant=soft title="Non" tone=teal center}
+Les résultats dépendent surtout du modèle.
+:::
+:::Card{variant=accent title="Cela dépend" center}
+De quoi ? Citez une condition.
+:::
+::::
+
+::::Cols{cols=2 gap=6}
+::Note{tag="« Seul »"}
+Le modèle dans un harnais minimal, avec la demande pour seule information.
+::
+::Note{tag="Suite"}
+Les effectifs sont notés au tableau et repris à la fin de l’atelier.
+::
+::::
+:::::
+
+<!--
+Plan n° 4. Trois minutes.
+
+Faire voter et noter les trois effectifs, sans encore commenter. Rappeler que le harnais minimal comprend Pi et ses quatre outils, mais aucun skill, hook ou sous-agent ; la demande est sa seule information de départ.
+
+Demander à deux ou trois personnes qui ont choisi « cela dépend » de nommer une condition : le modèle, la tâche, le contenu du harnais, le coût ou les réglages, par exemple. Noter leurs réponses pour les reprendre à la fin.
+
+Ne pas présenter les résultats comme une confirmation de la majorité. Le vote sert à comparer les arguments de départ avec ceux que les sessions et les mesures permettront de défendre. Annoncer que le vocabulaire qui suit donnera un sens précis aux termes de la question, avant de revenir sur ces hypothèses à la fin de l’atelier.
 -->
 
 ---
@@ -144,15 +225,13 @@ Le coût du calcul, à chaque token.
 ::::
 
 <!--
-Vocabulaire 1 sur 6 (slides ajoutées après le plan). Sources : cours, « Les LLM en 2026 », section « Mélange d’experts » ; jour 1, annexe « Mélange d’experts : total et actifs ».
+Plan V1.
 
-Commencer par la phrase du haut : tout ce qui suit dans l’atelier repose sur elle. Un LLM ne fait que produire du texte, token après token. Il n’a pas de mémoire entre deux requêtes : tout ce qu’il sait de la tâche se trouve dans le texte reçu.
+Partir du mécanisme : le modèle produit un token à partir des précédents, sans mémoire propre entre deux requêtes. Ce qu’il sait de la tâche vient donc de ses poids et du contexte reçu. C’est ce deuxième point qui sera mesuré dans l’atelier.
 
-Lire ensuite le schéma. Chaque bloc représente une part des paramètres, et les blocs teintés sont ceux utilisés pour un token. Le dessin n’est pas à l’échelle : 2 blocs sur 32 font 6 %, la proportion réelle pour DeepSeek V4.1 Flash est de 1,5 à 3 %. Gemma et Qwen sont denses : les deux colonnes sont égales, et une trentaine de milliards de paramètres tiennent sur un GPU après quantification. DeepSeek V4.1 Flash est un MoE : 552 milliards de paramètres à charger, 8 à 16 milliards utilisés par token. Il s’utilise donc par l’intermédiaire d’un fournisseur.
+Sur le schéma, distinguer les paramètres totaux, qu’il faut charger en mémoire, des paramètres actifs, qui déterminent le calcul à chaque token. Gemma et Qwen sont denses ; DeepSeek est un mélange d’experts : 552 milliards de paramètres à charger, mais 8 à 16 milliards actifs par token. Cela explique pourquoi les deux premiers peuvent tenir sur un GPU après quantification alors que DeepSeek passe par un fournisseur.
 
-Le suffixe « A<n>B » dans un nom de modèle annonce les paramètres actifs. La convention n’est pas suivie par tous les éditeurs : la fiche du modèle fait foi.
-
-Question à la salle, si le temps le permet : « qui a déjà fait tourner un modèle sur sa propre machine ? ».
+Le suffixe `A<n>B` indique souvent les paramètres actifs, mais seule la fiche du modèle fait foi.
 -->
 
 ---
@@ -182,15 +261,11 @@ Le programme autour du modèle. Il exécute l’appel.
 ::::
 
 <!--
-Vocabulaire 2 sur 6. Sources : cours, « Premiers pas avec Pi » (les quatre outils) ; jour 1, « L’appel d’outils ».
+Plan V2.
 
-Le point à faire passer : le modèle ne produit que du texte. Un appel de tool est un texte structuré, que le harnais reconnaît et exécute. Le modèle ne touche ni au disque ni au réseau.
+Lire la boucle en nommant l’acteur à chaque étape. Le modèle écrit une demande structurée ; le harnais reconnaît cet appel, demande éventuellement une permission, exécute l’outil et renvoie le résultat au modèle. Le modèle ne lit donc pas lui-même un fichier et ne lance pas lui-même une commande.
 
-« Harnais » désigne ici le programme qui entoure le modèle. Le bloc 1 en donne le détail.
-
-Dans la suite de l’atelier, « tool » et « outil » désignent la même chose. Lire le schéma de haut en bas, flèche par flèche. Les flèches 3 et 4 sont le cœur du mécanisme : le modèle écrit l’appel, le harnais demande la permission puis exécute.
-
-L’exemple reprend un appel de la session Démo, montrée au bloc 3 : la lecture du fichier game/neon.js. La forme exacte du JSON dépend de l’API du fournisseur.
+Faire remarquer que cette boucle se poursuit jusqu’à ce que le modèle produise une réponse sans nouvel appel. C’est elle qui transforme un LLM en agent. Dans la suite, « tool » et « outil » désignent la même chose.
 -->
 
 ---
@@ -220,13 +295,11 @@ Aucun RAG : l’agent lit le dépôt.
 ::::
 
 <!--
-Vocabulaire 3 sur 6. Sources : cours, « Historique » et glossaire ; Lewis et al., « Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks », 2020.
+Plan V3.
 
-Le RAG répond à une limite du modèle : il ne connaît que ses données d’entraînement et ce qui figure dans son contexte. Le RAG place dans le contexte les documents qui manquent.
+Présenter le RAG à partir du manque : le modèle ne connaît pas les documents internes tant qu’ils ne figurent pas dans son contexte. Un programme de recherche sélectionne d’abord les extraits utiles, puis le harnais les ajoute à la demande avant la génération. Le modèle ne fait pas la recherche dans l’index ; il reçoit son résultat.
 
-Insister sur l’étape 2 : la recherche est faite par un programme classique (un index, un moteur de recherche), pas par le modèle. Le modèle ne voit que le résultat.
-
-Les agents de code utilisés dans l’atelier n’ont pas de RAG : l’agent explore le dépôt avec ses tools, en lisant des fichiers et en lançant des recherches. Les deux approches ont le même but, mettre la bonne information dans le contexte.
+Dans nos mesures, l’agent n’utilise pas de RAG. Il cherche dans le dépôt avec ses outils. Le mécanisme diffère, mais la question reste la même : quelle information finit réellement dans le contexte ?
 -->
 
 ---
@@ -256,15 +329,11 @@ Chaque serveur occupe du contexte.
 ::::
 
 <!--
-Vocabulaire 4 sur 6. Sources : cours, « Historique » ; jour 1, « Des formats partagés entre harnais ».
+Plan V4.
 
-Avant MCP, chaque harnais avait sa propre façon de brancher un outil externe. Avec MCP, un serveur écrit une fois sert à tous les harnais qui implémentent le protocole.
+MCP normalise la connexion entre un harnais et des outils externes. Pour le modèle, un outil fourni par un serveur MCP s’utilise comme un outil du harnais : il reçoit une description et produit un appel structuré.
 
-Pour le modèle, un tool fourni par un serveur MCP ne se distingue pas d’un tool du harnais : il en reçoit la description et écrit un appel de la même façon.
-
-Le coût : les descriptions de tous les tools de tous les serveurs branchés sont envoyées au modèle. Brancher beaucoup de serveurs remplit le contexte avant toute question.
-
-Depuis décembre 2025, MCP est confié à l’Agentic AI Foundation, sous l’égide de la Linux Foundation.
+Insister sur le coût : chaque serveur ajoute les descriptions de ses outils au contexte, avant même la première requête. `codemode` répond à un autre volume de contexte, celui des résultats intermédiaires : le modèle écrit un programme qui appelle et filtre les outils, puis seule la sortie utile revient dans la fenêtre. Ce filtrage a lui aussi un coût et ne se justifie pas sur une petite tâche.
 -->
 
 ---
@@ -294,13 +363,11 @@ Commun à plusieurs harnais.
 ::::
 
 <!--
-Vocabulaire 5 sur 6. Sources : cours, glossaire et module 2.2 ; dossier hands-on-harness/scripts/skills.
+Plan V5.
 
-Un skill n’est pas du code que le harnais exécute : c’est un texte que l’agent lit. Son effet dépend donc de ce que le modèle en fait. Le bloc 4 mesure cet effet.
+Un skill est une procédure en texte, pas un programme que le harnais exécuterait. Son nom et sa description sont présents à chaque requête ; son corps est chargé ensuite, lorsque le modèle décide de l’ouvrir ou lorsque l’utilisateur l’appelle explicitement.
 
-Le mécanisme en deux temps limite l’occupation du contexte : seule la description est présente en permanence, le corps n’est lu que si l’agent juge le skill pertinent.
-
-Le contenu d’un fichier SKILL.md est montré au bloc 4. Ne pas le détailler ici.
+Faire déjà la distinction qui servira au bloc 4 : la description doit permettre au modèle de reconnaître le bon moment d’utilisation, tandis que le corps décrit la façon de travailler. Nos campagnes appellent le skill par son nom. Elles mesurent donc la procédure une fois chargée, pas la capacité du modèle à la découvrir seul.
 -->
 
 ---
@@ -330,15 +397,11 @@ Aucune mesure : question ouverte.
 ::::
 
 <!--
-Vocabulaire 6 sur 6. Sources : cours, glossaire et module 2.4 sur la délégation.
+Plan V6.
 
-L’intérêt principal est de garder le contexte de l’agent principal court : les lectures et les essais du sous-agent n’y figurent pas, seule sa conclusion y revient.
+Un sous-agent part avec une fenêtre vide, une tâche, ses outils et son modèle. Ses lectures et ses essais restent dans sa session ; seule sa conclusion revient dans le contexte principal. Cela évite d’y conserver tous les fichiers explorés et permet aussi de limiter ses outils ou de faire relire le code par un contexte indépendant.
 
-La contrepartie : le sous-agent ne sait de la session que ce que la tâche lui dit. Une tâche mal rédigée donne une conclusion hors sujet.
-
-Aucune mesure de l’atelier ne porte sur les sous-agents. Le sujet revient au bloc 5, comme question ouverte.
-
-Transition : la slide suivante place ces termes dans le temps, sur cinq ans.
+La contrepartie est qu’il ne connaît rien de la session précédente : la tâche doit contenir ce dont il a besoin, et sa conclusion doit rester courte pour que l’isolation apporte quelque chose. Nous présentons ici un mécanisme, pas un bénéfice mesuré. La délégation restera une question ouverte au bloc 5.
 -->
 
 ---
@@ -358,20 +421,13 @@ section: Historique
 ::
 
 <!--
-Plan n° 5, placée après le vocabulaire, en slide 10. Source : jour 1, « Perspective historique sommaire ».
+Plan n° 5.
 
-Décrire chaque étape par ce que l'utilisateur fait concrètement.
-Complétion : on écrit, l'éditeur propose la fin de la ligne ou de la fonction.
-Chat : on décrit un besoin dans une fenêtre de discussion et on copie le code proposé.
-Agent : on décrit une tâche, le programme lit les fichiers, les modifie et lance les tests.
-Harnais : le mot apparaît quand on commence à régler ce programme (règles du projet, outils, vérifications).
-Usine logicielle : une projection, décrite par Shapiro en janvier 2026. Elle n'est pas un constat.
+Décrire chaque étape par le geste de l’utilisateur : il accepte une complétion, copie une réponse du chat, puis confie à un agent la lecture, la modification et l’exécution des tests. Les techniques s’ajoutent les unes aux autres plutôt qu’elles ne se remplacent : un harnais a toujours besoin d’une demande et d’un contexte bien construits.
 
-Question à la salle : « à quelle étape de la frise correspond votre pratique actuelle ? ». Faire répondre à main levée, étape par étape.
+« Context engineering » désigne justement le choix de ce qui entre dans ce contexte et de ce qu’on en retire. À l’autre extrémité, l’usine logicielle est une projection formulée par Shapiro, pas un état généralisé des pratiques.
 
-Les termes de la frise (LLM, outils, RAG, MCP) viennent d’être définis : la frise les place dans le temps. « Context engineering » désigne le travail sur ce qui entre dans le contexte du modèle ; c’est l’objet du bloc 3.
-
-Transition : la slide suivante résume ces cinq années en deux objectifs.
+Demander à la salle où elle se situe et, surtout, ce qu’elle relit encore : chaque ligne, chaque diff ou seulement le résultat final.
 -->
 
 ---
@@ -382,7 +438,7 @@ section: Historique
 
 :::::Stack{fill center gap=7}
 ::Lead{size=lg}
-Ce qui a été ajouté autour du modèle depuis 2021 sert deux objectifs.
+Depuis 2021, les ajouts au modèle servent deux objectifs.
 ::
 
 ::::Cols{cols=2 gap=6 align=stretch}
@@ -403,113 +459,18 @@ tools · boucle de l’agent · sous-agents · vérifications automatiques
 ::::
 
 ::Takeaway
-Plus l’agent travaille longtemps sans intervention, plus il dépend de ce qu’il trouve dans son contexte.
+Quand on laisse l’agent travailler seul plus longtemps, il faut placer dans son contexte ce qu’on ne lui répète plus.
 ::
 :::::
 
 <!--
-Slide ajoutée après le plan. Elle conclut la frise et le vocabulaire. Le regroupement en deux objectifs est une lecture propre à l’atelier, sans source externe.
+Plan n° 5 bis.
 
-Objectif 1. Un modèle ne connaît que ses données d’entraînement et ce qui figure dans son contexte. Depuis cinq ans, chaque moyen ajouté sert à y placer ce qui manque : la demande rédigée (prompt), les documents (RAG), les données d’autres logiciels (MCP), les règles du projet écrites une fois dans un fichier (AGENTS.md, défini au bloc 1), les procédures (skills).
+Relier le vocabulaire à deux besoins. D’abord, donner au modèle ce qu’il ne connaît pas : le dépôt, les règles du projet et la méthode de travail. Ensuite, lui laisser une part plus grande de l’exécution, avec des outils, des sous-agents et des vérifications automatiques.
 
-Objectif 2. À l’étape de la complétion, l’utilisateur valide chaque ligne. Avec le chat, il copie le code et lance les commandes. Avec les tools, l’agent le fait lui-même. Les sous-agents et les vérifications automatiques (les hooks, définis au bloc 5) allongent la durée pendant laquelle l’agent travaille sans intervention.
+La phrase du bas fait le lien : quand l’utilisateur n’intervient plus à chaque étape, l’agent doit trouver seul les informations et les contrôles que cet utilisateur apportait. Les blocs 3 et 4 mesurent le premier besoin ; le bloc 5 discute le second.
 
-La phrase du bas relie les deux objectifs : ce que l’utilisateur ne dit plus à chaque étape, l’agent doit le trouver par lui-même. Les blocs 3 et 4 mesurent ce point : ce que change l’information fournie à un agent qui travaille seul.
-
-Question à la salle : « dans votre pratique, lequel des deux objectifs limite le plus ce que vous confiez à un assistant ? ».
-
-Les blocs 3 et 4 traitent l’objectif 1. Le bloc 5 ouvre sur l’objectif 2, sans mesure.
-
-Transition : le harnais est le logiciel qui réunit ces moyens. La question de l’atelier porte sur lui.
--->
-
----
-section: Ouverture
----
-
-# La question de l’atelier
-
-::::Cols{cols="5fr 4fr" gap=8 fill align=center}
-:::Stack{gap=4}
-::Lead
-Avec des skills, des hooks et plusieurs agents, obtient-on d’un modèle éloigné de la frontière des résultats nettement meilleurs qu’en l’utilisant seul ?
-::
-
-::Note{tag="Cadre"}
-Le développement logiciel : un agent corrige un bug dans un dépôt existant.
-::
-::Note{tag="Modèles"}
-Trois modèles ouverts : Gemma 4 31B, Qwen3.8 27B, DeepSeek V4.1 Flash.
-::
-::Note{tag="Données"}
-1 140 exécutions enregistrées, publiées sur [Zenodo](https://doi.org/10.5281/zenodo.23452689).
-::
-:::
-:::Card{variant=soft eyebrow="Déroulé" size=sm}
-1. Le harnais
-2. L’écart avec les modèles frontière
-3. Le contexte, mesuré
-4. Les skills, mesurés
-5. Vers plus d’autonomie : hooks et délégation
-6. Retour à la question
-:::
-::::
-
-<!--
-Plan n° 2.
-
-Lire la question telle qu'elle est écrite. Skill, sous-agent et harnais viennent d'être employés. Deux termes de la question ne figurent pas dans le vocabulaire. « Hook » : du code que le harnais exécute à un moment donné, défini au bloc 5. « Frontière » (les modèles les plus performants du moment, tous propriétaires).
-
-Dire ce que l'atelier apporte : des mesures faites pour le cours, sur une seule tâche et trois modèles ouverts. Dire aussi ce qu'il n'apporte pas : aucune mesure sur un modèle frontière, et aucune sur les hooks ni sur les agents multiples. Ces deux derniers points seront discutés avec la salle au bloc 5.
-
-Les 1 140 exécutions : 960 pour la campagne sur le contexte (16 configurations, 20 exécutions, 3 modèles) et 180 pour celle sur les skills (3 configurations, 20 exécutions, 3 modèles).
--->
-
----
-section: Ouverture
----
-
-# Votre réponse, avant les mesures
-
-:::::Stack{fill center gap=6}
-::Lead
-Vote à main levée. Avec des skills, des hooks et plusieurs agents, un modèle ouvert <span class="whitespace-nowrap">donne-t-il</span> des résultats nettement meilleurs que seul ?
-::
-
-::::Cols{cols=3 gap=5 align=stretch}
-:::Card{variant=soft title="Oui" center}
-Le harnais améliore nettement les résultats.
-:::
-:::Card{variant=soft title="Non" tone=teal center}
-Les résultats dépendent surtout du modèle.
-:::
-:::Card{variant=accent title="Cela dépend" center}
-De quoi ? Citez une condition.
-:::
-::::
-
-::::Cols{cols=2 gap=6}
-::Note{tag="« Seul »"}
-Le modèle dans un harnais minimal, avec la demande pour seule information.
-::
-::Note{tag="Suite"}
-Les effectifs sont notés au tableau et repris à la fin de l’atelier.
-::
-::::
-:::::
-
-<!--
-Plan n° 4. Trois minutes.
-
-But de la slide : faire prendre position à la salle avant de montrer les mesures. La question est celle de la slide précédente.
-
-Préciser « seul » : un modèle ne corrige pas un bug sans harnais, puisqu’il lui faut des tools. « Seul » désigne ici le harnais minimal (Pi et ses quatre tools), sans skill, sans hook, sans sous-agent, avec la demande pour seule information.
-
-Faire voter à main levée entre les trois positions et noter les effectifs au tableau. Ils seront repris à la fin de l’atelier.
-
-Demander à deux ou trois personnes ayant choisi « cela dépend » de citer une condition. Les noter aussi, sans les commenter : coût, type de tâche, qualité de ce qu’on écrit dans le harnais, modèle utilisé sont les réponses attendues.
-
-Ne pas donner la réponse défendue par l’atelier à ce stade.
+Demander lequel des deux limite aujourd’hui les usages dans la salle. Relier ensuite les réponses au vote initial : les blocs 3 et 4 testeront surtout ce que le harnais apporte au contexte, tandis que le bloc 5 examinera ce qu’il faut pour laisser l’agent travailler plus longtemps sans intervention.
 -->
 
 ---
@@ -530,10 +491,9 @@ index: Bloc 1 / 6
 <!--
 Bloc 1, 10 minutes. Début à 0:23.
 
-Les termes sont définis. Ce bloc dit ce que le mot « harnais » recouvre : ce qu’un harnais contient, puis ses sept briques.
+Annoncer que le vocabulaire est maintenant réuni dans un même logiciel. Le bloc sert à reconnaître ce logiciel, ses briques et la configuration minimale choisie pour les mesures.
 
-Parcours débutant : le harnais, ses briques, puis les harnais disponibles, 3 minutes chacune.
-Parcours intermédiaire : 2 minutes par slide, niveaux d’usage compris, et le temps restant pour la question sur les harnais utilisés par la salle.
+Parcours débutant : consacrer environ trois minutes au harnais, à ses briques et aux harnais disponibles, sans la slide sur les niveaux d’usage. Parcours intermédiaire : traiter les quatre slides plus rapidement et garder du temps pour faire dire quels harnais et quels modèles sont utilisés dans la salle.
 -->
 ---
 section: Bloc 1 · Le harnais
@@ -547,11 +507,11 @@ deeper: true
 ::
 
 <!--
-Plan n° 7. Parcours intermédiaire, 4 minutes. Source : jour 1, « Différents types d'utilisation de l'IA pour coder ».
+Plan n° 7. Parcours intermédiaire seulement.
 
-L'échelle de Shapiro classe les usages selon ce que l'humain relit encore : chaque ligne, chaque modification, le résultat seulement.
+L’échelle de Shapiro classe les usages selon ce que l’humain relit encore : chaque ligne, chaque modification, puis seulement le résultat. Elle ne mesure pas l’intelligence du modèle ; elle décrit le partage du travail et du contrôle.
 
-Question à la salle : « à quel niveau se situe votre équipe, et qu'est-ce qui vous empêche de passer au suivant ? ». Les réponses portent en général sur la confiance dans le résultat, ce qui amène la question de la mesure traitée aux blocs 3 et 4.
+Demander à quel niveau la salle se situe et ce qui empêche de passer au suivant. Faire préciser s’il s’agit de confiance dans le code, de sécurité, de coût ou de compréhension du résultat. Ces réponses annoncent la suite : pour déléguer davantage, il faut savoir ce qui est vérifié et comment.
 -->
 
 ---
@@ -581,7 +541,7 @@ Des scripts qui interceptent les actions de l’agent
 
 :::Stack{gap=4}
 ::Card{variant=accent center}
-Un harnais se construit, se débogue et se répare **comme n’importe quel logiciel** : des fichiers modifiés, des tests, des commits.
+Tout cela reste du logiciel : on peut lire et modifier ces fichiers, lancer des tests et faire des commits.
 ::
 ::Note{tag="Weng"}
 Par rapport à « agent = LLM + mémoire + outils + planification », le harnais ajoute les boucles de travail, l’évaluation, les permissions et l’état qui persiste. <span class="muted">([Lilian Weng](https://lilianweng.github.io/posts/2026-07-04-harness/), juillet 2026)</span>
@@ -590,17 +550,13 @@ Par rapport à « agent = LLM + mémoire + outils + planification », le harna
 ::::
 
 <!--
-Plan n° 11. Source : jour 1, « Un harnais, c'est du logiciel », adaptée.
+Plan n° 11.
 
-Terme détaillé : harnais, employé depuis la slide « Tool » avec le sens de « programme qui entoure le modèle ».
+Définir l’agent comme le modèle et le harnais qui fait tourner la boucle vue précédemment. Le harnais ne se réduit pas à un prompt système : il comprend aussi les outils, les permissions, l’état, les règles du projet et les vérifications.
 
-Terme introduit : agent, c’est-à-dire un modèle et le harnais qui exécute la boucle de la slide « Tool ».
+Faire lire la colonne de gauche comme des éléments logiciels que l’on peut inspecter et modifier. La boucle exécute les appels ; `AGENTS.md` apporte les règles ; les hooks déclenchent du code ; les skills ajoutent des procédures à la demande.
 
-Relier à la slide « Tool » : exécuter les appels est la première ligne de la liste. Les autres lignes sont ce que le harnais fait en plus, par exemple ajouter AGENTS.md au prompt à chaque requête.
-
-Insister sur la carte de droite : tout ce qui est listé à gauche est fait de fichiers que l'on peut lire, modifier et versionner. C'est ce qui rend la question de l'atelier pratique : on ne peut pas modifier un modèle, on peut modifier un harnais.
-
-Les harnais existants et celui des mesures, Pi, sont présentés deux slides plus loin.
+C’est le point pratique de l’atelier : nous ne modifions pas les poids du modèle, mais nous pouvons faire varier ce qui l’entoure, lire les sessions et mesurer les conséquences. Un harnais évolue avec les échecs observés et avec le modèle utilisé.
 -->
 
 ---
@@ -614,18 +570,13 @@ section: Bloc 1 · Le harnais
 ::
 
 <!--
-Plan n° 12. Source : jour 1, « Les sept briques d'un harnais ».
+Plan n° 12.
 
-Termes déjà définis : tool, MCP, skill, sous-agent. Termes introduits : AGENTS.md, hook, bac à sable.
+Ne pas réciter les sept briques : montrer à quel manque chacune répond. Les outils permettent d’agir, la gestion du contexte choisit ce que le modèle voit, la délégation isole une sous-tâche, la mémoire conserve des décisions, la sûreté borne les actions et la vérification contrôle le résultat ; l’orchestration organise le tout.
 
-Parcours débutant : situer les termes connus sur la carte, puis définir les deux nouveaux qui servent dans la suite.
-Tools et serveurs MCP : la brique « outils ».
-Skills : la brique « gestion du contexte », puisqu’un skill règle ce qui entre dans le contexte et à quel moment.
-Sous-agents : la brique « délégation ».
-AGENTS.md : un fichier du dépôt, ajouté au prompt à chaque requête.
-Hook : du code que le harnais exécute à un moment donné, par exemple à la fin d’un tour. Il sert à la brique « vérification ».
+Sur un parcours débutant, situer seulement les briques utilisées ensuite : outils et MCP, skills dans la gestion du contexte, sous-agents, `AGENTS.md`, hooks et bac à sable. Préciser que `AGENTS.md` est ajouté au contexte à chaque requête et qu’un hook s’exécute indépendamment de la décision du modèle.
 
-Parcours intermédiaire : parcourir les sept briques. Le bac à sable, dans la brique « sûreté », limite ce que l’agent peut atteindre sur la machine.
+Cette carte est une grille de lecture, pas une liste à compléter : un harnais ne renforce que les briques nécessaires à son usage.
 -->
 
 ---
@@ -678,20 +629,13 @@ Une boucle et quatre tools : `read`, `bash`, `edit`, `write`. Le reste (skills,
 :::::
 
 <!--
-Slide ajoutée après le plan. Sources : jour 1, « Les harnais d’aujourd’hui », reprise ; cours, « Premiers pas avec Pi ».
+Plan n° 12 bis.
 
-Lire les trois colonnes par leur titre. La première lie le harnais à un fournisseur de modèles. La deuxième donne accès à plusieurs fournisseurs derrière un abonnement. La troisième laisse le choix du modèle, y compris un modèle ouvert servi localement ou par un centre de calcul. La liste n’est pas exhaustive et les licences sont celles relevées pour la formation IA4Dev. DeepSeek Harness (commande « dsh ») a été ajouté pour l’atelier, d’après son dépôt consulté le 23 novembre 2026 : licence MIT, interface web, architecture à plugins, état de « developer preview ». Le dépôt n’indique pas quels modèles il accepte : à vérifier avant d’affirmer qu’il est limité aux modèles DeepSeek.
+Comparer les trois familles plutôt que les produits un par un : harnais liés à un fournisseur, plateformes multi-modèles sous abonnement et outils libres qui laissent choisir le modèle. Tous exécutent une boucle d’outils ; les différences portent sur les briques vues précédemment. La liste et les licences sont datées, et DeepSeek Harness est encore en préversion.
 
-Tous ces harnais exécutent la boucle de la slide « Tool ». Ils diffèrent par les briques de la slide précédente : gestion du contexte, tools fournis, permissions, choix du modèle.
+Expliquer le choix de Pi pour les mesures. On peut brancher nos modèles ouverts, partir d’une boucle avec seulement quatre outils et ajouter explicitement chaque skill, hook ou sous-agent. La configuration témoin est ainsi lisible, et les extensions permettent de modifier la boucle.
 
-Pourquoi Pi pour les mesures. Trois raisons, à donner dans cet ordre.
-Il accepte n’importe quel modèle : les trois modèles ouverts de l’atelier ont pu être branchés sans passer par un fournisseur propriétaire.
-Il est minimal : quatre tools et une boucle. Un skill, un hook ou un sous-agent n’existe dans une exécution que si nous l’avons ajouté. La configuration « sans rien » des mesures est donc réellement sans rien.
-Il est extensible : une extension se branche sur les événements de la boucle. Les hooks du bloc 5 sont écrits ainsi.
-
-Si quelqu’un objecte que les mesures sont faites avec Pi. Les fichiers testés ne sont pas liés à Pi : AGENTS.md, les skills et MCP sont des formats communs, et un skill ou un AGENTS.md écrits pour Pi se réutilisent tels quels dans Claude Code ou Codex. En revanche, rien ne garantit que l’effet mesuré soit le même : un harnais plus fourni apporte par défaut des éléments que Pi n’a pas.
-
-Question à la salle : « lequel de ces harnais utilisez-vous, et avec quel modèle ? ».
+`AGENTS.md`, les skills et MCP sont partagés par plusieurs harnais, mais la portabilité des fichiers ne garantit pas celle des résultats : un autre harnais ajoute son propre contexte et ses propres outils. Demander à la salle quel couple harnais-modèle elle utilise.
 -->
 
 ---
@@ -710,22 +654,24 @@ index: Bloc 2 / 6
 ::
 
 <!--
-Bloc 2, 5 minutes. Début à 0:33. Bloc court, sans question à la salle.
+Bloc 2, 5 minutes. Début à 0:33.
+
+Présenter deux mesures publiques pour situer les modèles et les harnais, sans les confondre avec notre tâche. Le premier indice compare des familles de modèles ; le second benchmark compare des harnais à modèles fixés. Aucun des deux ne dit ce qu’un modèle ouvert équipé obtiendrait sur NÉON.
 -->
 
 ---
 section: Bloc 2 · L’écart avec les modèles frontière
 ---
 
-# Modèles propriétaires et modèles ouverts :Hint[artificialanalysis.ai, octobre 2026]{prefix="Extrait de" href="https://artificialanalysis.ai/"}
+# Modèles propriétaires et modèles ouverts :Hint[artificialanalysis.ai, décembre 2026]{prefix="Données" href="https://artificialanalysis.ai/leaderboards/models"}
 
 ::::Cols{cols="1fr 17rem" gap=5 fill align=center}
 :::Cell{fill}
-<Fig src="/images/aa-index-chart.jpg" contain />
+<IndexBars />
 :::
 :::Stack{gap=3}
-::Card{variant=soft eyebrow="Indice v4.3, 10 évaluations" tone=teal size=sm}
-**58** pour le meilleur modèle propriétaire. <br /> **46** pour le meilleur modèle ouvert.
+::Card{variant=soft eyebrow="Indice v5, 9 évaluations" tone=teal size=sm}
+**65** pour le meilleur modèle propriétaire. <br /> **47** pour le meilleur modèle ouvert.
 ::
 ::Note{tag="Limite"}
 Aucun modèle frontière n’a été évalué sur la tâche de l’atelier. Les blocs suivants comparent chaque modèle à lui-même, avec et sans harnais.
@@ -734,13 +680,11 @@ Aucun modèle frontière n’a été évalué sur la tâche de l’atelier. Les 
 ::::
 
 <!--
-Plan n° 15. Source : jour 1, « Sur la période actuelle ».
+Plan n° 15.
 
-« Frontière » désigne les modèles en haut de ce classement. Ils sont tous propriétaires. L'indice agrège dix évaluations, dont Terminal-Bench, qui porte sur des tâches en ligne de commande.
+Lire l’écart de 18 points comme celui d’un indice agrégé sur neuf évaluations (version 5, relevée le 2 décembre 2026). Il situe les meilleurs modèles propriétaires et ouverts sur cet ensemble d’épreuves, dont les épreuves d’agents représentent 55 % du poids, mais il ne donne pas un écart de réussite sur une correction de bug particulière. La version 5 a creusé l’écart : il était de 3 points avec la version 4.3. Kimi K3.1 Pro, premier modèle ouvert, a une licence qui restreint l’usage commercial.
 
-Lire les deux nombres, puis la limite : l'atelier ne dit pas si un modèle ouvert bien équipé rejoint un modèle frontière. Il dit ce qu'un modèle ouvert gagne quand on l'équipe.
-
-À vérifier avant l'atelier : l'image est signalée dans le deck d'origine comme coupée à droite et en basse résolution.
+Situer nos trois modèles en bas du graphique : DeepSeek V4.1 Flash obtient 32, qwen 20 et gemma 4. Ne pas transformer ce graphique en promesse de rattrapage : aucun modèle frontière n’a été exécuté sur NÉON. Notre comparaison se fera à l’intérieur de chaque modèle, avec et sans les éléments du harnais étudiés.
 -->
 
 ---
@@ -753,6 +697,7 @@ section: Bloc 2 · L’écart avec les modèles frontière
 ::::Cols{cols=3 gap=5 align=stretch}
 :::Card{eyebrow="Google" title="Gemma 4 31B" size=sm}
 ::Specs{w="5rem"}
+- **Sortie** avril 2026
 - **Type** dense
 - **Taille** 31B
 - **Fenêtre** 256K
@@ -761,6 +706,7 @@ section: Bloc 2 · L’écart avec les modèles frontière
 :::
 :::Card{eyebrow="Alibaba" title="Qwen3.8 27B" size=sm}
 ::Specs{w="5rem"}
+- **Sortie** août 2026
 - **Type** dense
 - **Taille** 27B
 - **Fenêtre** 256K
@@ -769,6 +715,7 @@ section: Bloc 2 · L’écart avec les modèles frontière
 :::
 :::Card{variant=soft eyebrow="DeepSeek" tone=teal title="V4.1 Flash" size=sm}
 ::Specs{w="5rem"}
+- **Sortie** septembre 2026
 - **Type** MoE
 - **Taille** 552B A16B
 - **Fenêtre** 1M
@@ -788,13 +735,11 @@ Les trois modèles sont appelés gemma, qwen et DeepSeek.
 :::::
 
 <!--
-Plan n° 16. Source : jour 2, « Deux familles de modèles », réduite aux trois modèles mesurés.
+Plan n° 16.
 
-« Dense » et « MoE » ont été définis en ouverture : ne pas y revenir, sauf question. « 552B A16B » se lit 552 milliards de paramètres, dont 16 actifs par token.
+Présenter ces trois modèles comme des choix accessibles à une petite équipe sans fournisseur propriétaire. Gemma et Qwen sont denses et peuvent tenir sur un GPU après quantification ; DeepSeek est beaucoup plus gros et passe par un centre de calcul. Rappeler seulement que `552B A16B` signifie 552 milliards de paramètres totaux et 16 milliards actifs par token.
 
-Pourquoi ces trois modèles : ce sont ceux qu'un laboratoire ou une petite équipe peut utiliser sans passer par un fournisseur propriétaire. Les deux premiers tiennent sur un seul GPU. Le troisième est un modèle beaucoup plus gros, servi par un centre de calcul.
-
-Annoncer que leurs résultats diffèrent beaucoup, et que c'est un des enseignements de l'atelier.
+Annoncer que les campagnes montrent des comportements très différents, en particulier dans la recherche d’information. Ne pas attribuer tous les écarts à la seule architecture : pendant la campagne contexte, le modèle et le fournisseur changent ensemble d’une colonne à l’autre. C’est pourquoi les conclusions les plus solides comparent les configurations à l’intérieur d’un même modèle.
 -->
 
 ---
@@ -824,19 +769,13 @@ Cinq modèles, dont **Kimi K3** et **DeepSeek V4.1 Flash**
 ::::
 
 <!--
-Plan n° 17, mise à jour. Source : dépôt frontier-harness-eval/eval, tableau « Full results » de la version 1.1, publiée entre le 17 et le 20 novembre 2026 et relevée le 23. Elle remplace la version 1.0 reprise du jour 1 (un seul modèle, 30 tâches, 12 configurations).
+Plan n° 17.
 
-C’est la seule source externe de ce deck qui compare des harnais à modèles fixés. Le protocole : 62 tâches, 22 configurations de harnais, 4 essais, 5 modèles servis par Baseten (GLM-5.3, GLM-5.3-Flash, DeepSeek-V4.1-Flash-1017, Muse Spark Open, Kimi-K3), soit 27 280 essais. Un des cinq modèles est aussi un des trois de l’atelier.
+Faire lire les deux axes : à modèles fixés, le taux de réussite varie de 50,6 % à 61,9 % selon le harnais, et le coût par tâche réussie ne suit pas nécessairement le même classement. Le harnais a donc un effet mesurable sur cet ensemble de tâches, y compris à modèle identique.
 
-Lire la figure. En ordonnée, le taux de réussite, les cinq modèles confondus : de 50,6 % (Exo) à 61,9 % (ZCode). Pi est à 57,7 %, Codex CLI à 61,1 %, Claude Code à 58,9 %, GitHub Copilot CLI à 56,9 %. En abscisse, le coût par tâche réussie, au prix public des tokens : de 0,94 dollar (Codex CLI) à 1,63 dollar (Antigravity CLI). Pi est le deuxième moins cher, à 0,98 dollar.
+Donner les réserves avant de conclure : les taux agrègent cinq modèles, le tableau ne fournit pas d’intervalle de confiance et les profils de chaque harnais peuvent différer. Le benchmark est financé par Runta, qui fournit aussi les environnements. Cursor n’est pas évalué ; ne pas identifier les profils « DSH » sans vérification supplémentaire.
 
-Les points gris clair sont les douze configurations non nommées, dont trois autres profils de DSH. « DSH » est très probablement DeepSeek Harness, cité sur la slide des harnais disponibles : à vérifier avant de l’affirmer.
-
-Si quelqu’un demande Cursor : il ne figure pas dans ce benchmark. GitHub Copilot y figure par sa version en ligne de commande.
-
-Réserves à donner. Le tableau publié ne donne pas d’intervalle de confiance. Les taux sont agrégés sur cinq modèles : l’écart entre harnais pour un modèle donné peut différer. Le benchmark est financé par Runta, qui fournit les environnements d’exécution.
-
-Transition : ce benchmark compare des harnais entiers. Les mesures qui suivent isolent un levier à la fois, sur une seule tâche, avec vingt exécutions par configuration.
+Ce benchmark compare des systèmes complets, sans dire quelle brique produit l’écart. Nos campagnes reprennent une seule tâche et font varier un levier à la fois, avec vingt exécutions par configuration.
 -->
 
 ---
@@ -853,16 +792,17 @@ index: Bloc 3 / 6
 - Hypothèse 1 : un fichier présent ou absent
 - Hypothèse 2 : une demande brève ou détaillée
 - Les seize configurations
-- Ce que la campagne établit
+- Les conclusions de la campagne
 ::
 
 <!--
 Bloc 3, 22 minutes. Début à 0:38.
 
-Chaque hypothèse suit la même séquence, cinq minutes environ : énoncé de la configuration, vote à main levée sur trois intervalles, deux arguments opposés, résultat, lecture du passage de session qui l'explique.
+Annoncer la séquence utilisée pour chaque hypothèse : configuration, vote, deux arguments opposés, résultat, puis lecture de la session qui permet de l’expliquer. Les traces ne sont ouvertes qu’après le vote, puisqu’elles donnent la réponse.
 
-Parcours débutant : la tâche, le protocole, l'hypothèse 1 avec 6 minutes de lecture de la session C1, la carte des seize configurations, puis la synthèse.
-Parcours intermédiaire : la lecture de C1 est ramenée à 2 minutes pour traiter l'hypothèse 2 et l'effet de chaque levier.
+Donner l’adresse de la page des sessions et projeter les passages lus pour les personnes sans appareil.
+
+Parcours débutant : traiter la tâche, le protocole et la première hypothèse, avec six minutes pour C1 et C2, puis retrouver les tendances sur la carte et faire la synthèse. Parcours intermédiaire : limiter cette lecture à deux minutes pour traiter la deuxième hypothèse et l’effet des leviers. Après le résultat 2, comparer la première exécution de la paire et C3.
 -->
 
 ---
@@ -889,11 +829,11 @@ Le jeu avant correction, après une seconde : cinq briques détruites, aucun re
 ::::
 
 <!--
-Plan n° 18, première moitié. Sources : jour 1, « NÉON : un dépôt imparfait », et cours, module 3.1. La capture a été faite le 23 novembre 2026 sur le dépôt neon, avant toute correction.
+Plan n° 18, première partie.
 
-Montrer la balle sur la capture : elle se trouve à l’intérieur du mur de briques, dans la deuxième rangée. Elle est entrée par le bas et a détruit cinq briques sur son passage sans changer de direction. Dans un casse-briques, elle aurait dû rebondir sur la première.
+Présenter NÉON comme un dépôt existant à maintenir, avec un vrai historique, des tests incomplets et un backlog. Montrer sur la capture que la balle est entrée dans le mur et a détruit plusieurs briques sans changer de direction : elle aurait dû rebondir sur la première.
 
-Le dépôt est volontairement imparfait : c’est le fil rouge de la formation IA4Dev. La tâche donnée à l’agent est l’issue n° 1 de son backlog.
+La tâche est l’issue #1, volontairement intéressante pour une mesure. Le code contient un correctif simple et les six tests existants peuvent passer sans couvrir ce bug. Le ticket, lui, décrit aussi des cas que l’agent ne peut pas deviner de façon fiable à partir du symptôme. Cette séparation entre le visible et le décrit est la base de toute la campagne.
 -->
 
 ---
@@ -947,24 +887,24 @@ En gris, la balle arrive. En rouge, ce que la correction doit produire. L’atel
 :::::
 
 <!--
-Slide ajoutée après le plan. Source : dépôt neon, fichier ISSUES.md, issue n° 1, qui énumère ces cinq cas. Les schémas sont faits pour l’atelier.
+Plan n° 18 bis.
 
-État de départ : frame() détruit la brique touchée et ne modifie jamais la vitesse de la balle. Seuls les murs et la raquette la font rebondir.
+Au départ, `frame()` détruit la brique sans modifier la vitesse de la balle. Faire comprendre les cinq comportements attendus à partir des schémas :
 
-1. Face. L’axe où la pénétration est la plus faible désigne la face touchée. On inverse vy pour le dessus ou le dessous, vx pour un côté, et on laisse l’autre composante telle quelle.
-2. Coin. Quand la pénétration est la même sur les deux axes, le choc est diagonal : les deux composantes s’inversent et la balle repart d’où elle vient.
-3. Sortie. Après le rebond, la balle doit être replacée hors du rectangle de la brique. Sinon elle le chevauche encore à l’image suivante et le rebond s’inverse de nouveau.
-4. Jonction. L’espace entre deux briques est de 8 px et la balle fait 14 px de diamètre : à chaque jonction, elle touche deux briques dans le même passage. Si vy est inversé deux fois, les deux inversions s’annulent et la balle traverse.
-5. Tunneling. La détection compare la position avant et après le déplacement. Au niveau 6, la balle va à 710 px/s et une image peut durer 50 ms, soit 35,5 px par pas, pour 34 px à franchir (hauteur de la brique plus diamètre). La balle passe de l’autre côté sans être détectée. Il faut tester le trajet entre les deux positions : le cercle rouge marque le contact à trouver.
+1. sur une face, seule la composante de vitesse perpendiculaire à cette face s’inverse ;
+2. sur un coin, les deux composantes s’inversent ;
+3. la balle est replacée hors de la brique pour éviter un second rebond à l’image suivante ;
+4. à la jonction de deux briques, un seul rebond a lieu, sinon deux inversions s’annulent ;
+5. pour une balle rapide, il faut tester le trajet pendant le déplacement, puisque ses positions avant et après peuvent ne pas recouvrir la brique.
 
-À retenir pour la suite : le cas 1 est le cas simple, les cas 2 et 5 sont les cas difficiles dont l’atelier montre les résultats. Le programme de vérification qui note les exécutions (slide suivante) contrôle les cinq cas ; les résultats des cas 3 et 4 figurent dans les données publiées et ne sont pas repris dans le deck.
+Les mesures de l’atelier insistent sur le contraste entre les faces, décrites dans le code, et le coin ou le tunneling, décrits dans `ISSUES.md`. Le validateur contrôle aussi la sortie et la jonction, disponibles dans les données publiques.
 -->
 
 ---
 section: Bloc 3 · Le contexte, mesuré
 ---
 
-# La tâche : ce qu’une correction complète exige
+# Comment l’agent peut-il connaître tous les cas à corriger ?
 
 ::::Cols{cols=2 gap=8 fill align=center}
 :::Stack{gap=3}
@@ -994,20 +934,20 @@ Ce programme est indépendant de l’agent. Il lance ses propres tests sur le co
 ::::
 
 <!--
-Plan n° 18, seconde moitié. Sources : jour 1, « NÉON : un dépôt imparfait », et cours, module 3.1.
+Plan n° 18, seconde partie.
 
-Correspondance avec la slide précédente : « faces » est le cas 1, « coin » le cas 2, « tunneling » le cas 5. Le programme de vérification contrôle aussi la sortie de la brique et la jonction (cas 3 et 4), que le deck ne reprend pas. Le critère « tests » porte sur le travail de l’agent et non sur le jeu.
+Faire lire la colonne de gauche comme une séparation de l’information : le commentaire du code suffit pour le rebond sur les faces, tandis que le coin, la jonction et le tunneling sont décrits dans `ISSUES.md`. C’est pourquoi une correction partielle peut sembler aboutie quand on ne connaît pas le ticket.
 
-Point à faire passer : le bug a un cas simple (les faces) et des cas difficiles (le coin, le tunneling). Le cas simple est décrit dans le code, les cas difficiles ne sont décrits que dans ISSUES.md. Toute la campagne repose sur cette répartition.
+La note est produite par un programme indépendant de l’agent, sans juge LLM. La sonde teste le comportement du code rendu ; le diff et la session renseignent les autres métriques. « tests » mesure ici l’ajout de cas par l’agent, pas une propriété du jeu.
 
-La session Démo, citée sur la slide « Résultat 1 », illustre cette répartition : six tests verts, faces correctes, coin non corrigé.
+Annoncer la conséquence pratique : des tests existants tous verts ne suffisent pas à déclarer le bug corrigé. La session C2 le montrera avec six tests verts et le coin toujours faux.
 -->
 
 ---
 section: Bloc 3 · Le contexte, mesuré
 ---
 
-# Le protocole : quatre leviers croisés :Hint[16 configurations × 20 exécutions, par modèle]
+# Le protocole  :Hint[16 configurations × 20 exécutions, par modèle]
 
 ::::Cols{cols="3fr 2fr" gap=7 fill align=center}
 :::Stack{gap=4}
@@ -1034,15 +974,13 @@ Expérience, sessions et résultats bruts : [zenodo.23452689](https://doi.org/1
 ::::
 
 <!--
-Plan n° 19. Source : jour 2, « L'expérience : quatre leviers croisés ».
+Plan n° 19.
 
-Dans la suite, la première demande est appelée « demande négligée » et la seconde « ticket bien rédigé ».
+Un levier est un élément que nous faisons varier sans changer le modèle. Les quatre combinaisons binaires donnent 16 configurations, chacune répétée vingt fois sur trois modèles, soit 960 exécutions.
 
-Expliquer le mot « levier » : un élément du contexte que l'on peut donner ou retirer à l'agent sans changer de modèle. Les quatre leviers sont croisés, d'où 16 configurations.
+Préciser le sens de `blind` : `ISSUES.md` et l’historique git sont retirés avant le départ. La sonde correspond aux tests de comportement qui serviront ensuite à noter le code ; la fournir dès le départ revient donc à donner les cas attendus. Un petit `AGENTS.md`, identique partout, rappelle le périmètre et la commande de test.
 
-Les deux hypothèses qui suivent portent sur les configurations sans sonde, les deux niveaux de raisonnement confondus. Chaque case compte donc 40 exécutions.
-
-Si quelqu'un demande pourquoi 20 exécutions : c'est un compromis entre le coût et la largeur des intervalles de confiance. La slide « L'effet de chaque levier » les montre.
+Le ticket détaillé renvoie volontairement à `ISSUE.md` sans S pour voir si l’agent cherche le bon fichier. Les deux hypothèses suivantes retirent la sonde et regroupent les deux niveaux de raisonnement, soit 40 exécutions par case. Les exécutions vides ou arrêtées au timeout comptent comme des échecs ; vingt répétitions sont un compromis de coût, pas une garantie de conclure sur tout.
 -->
 
 ---
@@ -1080,13 +1018,13 @@ plus de 30
 ::::
 
 <!--
-Plan n° 20. Slide nouvelle.
+Plan n° 20.
 
-Faire voter deux fois : d'abord pour le cas où ISSUES.md est présent, puis pour le cas où il est retiré. Noter les six effectifs au tableau.
+Faire voter d’abord avec `ISSUES.md`, puis sans le fichier, en notant les effectifs. Rappeler que seule la présence du fichier change : le modèle, la demande et l’absence de sonde sont identiques, et chaque case regroupe 40 exécutions.
 
-Demander un argument à une personne ayant voté A et à une personne ayant voté C pour le cas « présent ». L'argument attendu pour A : la demande ne cite pas le fichier, le modèle n'a pas de raison de l'ouvrir. Pour C : un agent explore le dépôt avant d'agir.
+Demander un argument pour un intervalle bas et un pour un intervalle haut. Deux hypothèses doivent pouvoir s’exprimer : l’agent peut se contenter du commentaire qui répond à la demande, ou explorer le dépôt et découvrir le ticket.
 
-Ne pas trancher avant la slide suivante.
+Ne pas encore trancher. Le résultat portera sur le coin, qui exige une information absente de la demande et du commentaire du code.
 -->
 
 ---
@@ -1114,7 +1052,7 @@ Dans les deux cas, le rebond sur les faces est correct dans presque toutes les e
 ::Bullet{k="C1" badge=tag size=sm}
 Tour 2 : l’agent ouvre `ISSUES.md` sans qu’on le lui demande. Tours 4 et 5 : il écrit 5 tests. Tour 6 : il les voit échouer. Tour 7 : il corrige.
 ::
-::Bullet{k="Démo" badge=tag size=sm}
+::Bullet{k="C2" badge=tag size=sm}
 Le fichier n’existe pas. L’agent corrige ce que décrit le commentaire du code et s’arrête quand les 6 tests passent.
 ::
 
@@ -1125,14 +1063,13 @@ DeepSeek ouvre `ISSUES.md` dans 79 exécutions sur 80. Sans ce fichier, il n’a
 ::::
 
 <!--
-Plan n° 21. Slide nouvelle, d'après le module 3.1. Chiffres recalculés sur les données brutes.
+Plan n° 21.
 
-Comparer au vote. Le résultat contredit en général ceux qui pensaient qu'un bon modèle « devine » les cas limites : il ne les devine pas, il les lit.
+Comparer au vote : le coin passe de 39 réussites sur 40 avec `ISSUES.md` à 0 sur 40 sans, alors que les faces restent presque toujours corrigées. Le modèle n’a pas deviné le cas du coin ; il a trouvé sa description dans le fichier.
 
-Parcours débutant : ouvrir la session C1 et montrer les tours 2, 5, 6 et 7 (6 minutes). Faire remarquer que l'agent écrit les tests avant la correction parce que ISSUES.md le demande.
-Parcours intermédiaire : commenter les deux lignes de la colonne de droite (2 minutes).
+Lire ensuite C1 : au tour 2, l’agent ouvre `ISSUES.md` sans y être invité ; aux tours 4 et 5, il écrit les tests demandés par le ticket ; au tour 6, ils échouent ; au tour 7, il corrige. Dans C2, il applique au tour 3 le correctif décrit dans le code, puis les six tests passent au tour 4 sans que le coin soit traité.
 
-Le modèle est le même dans les deux lignes. La seule différence est un fichier de texte dans le dépôt.
+Parcours débutant : six minutes sur C1 puis C2. Parcours intermédiaire : deux minutes sur les tours décisifs. Faire ressortir que le résultat diffère parce que l’information lue diffère, pas parce que le modèle ou ses outils ont changé.
 -->
 
 ---
@@ -1167,11 +1104,11 @@ plus de 30
 ::::
 
 <!--
-Plan n° 22. Parcours intermédiaire. Slide nouvelle.
+Plan n° 22. Parcours intermédiaire seulement.
 
-Même séquence que pour l'hypothèse 1. La salle vient de voir que DeepSeek ouvre le fichier de lui-même : beaucoup vont supposer que gemma fait de même avec la demande négligée.
+Reprendre la même séquence de vote et d’arguments. `ISSUES.md` est présent dans les deux cas ; seule la demande change, avec ou sans renvoi explicite au ticket. La mesure porte toujours sur le coin, sans sonde, sur 40 exécutions.
 
-Demander : « qu'est-ce qui pourrait différer entre gemma et DeepSeek dans cette situation ? ».
+La salle vient de voir DeepSeek ouvrir le fichier de lui-même. Demander ce qui pourrait être différent avec gemma : la tendance à explorer, la façon de suivre une consigne, le raisonnement ou le fournisseur. Garder ces hypothèses pour la lecture du résultat.
 -->
 
 ---
@@ -1203,21 +1140,21 @@ deeper: true
 ::
 
 ::Takeaway
-Le ticket n’apprend rien à gemma sur le coin. Il l’envoie lire le fichier qui le décrit.
+Avec le ticket, gemma va lire `ISSUES.md`. C’est cette lecture qui lui permet de corriger le coin.
 ::
 :::
 ::::
 
 <!--
-Plan n° 23. Parcours intermédiaire. Slide nouvelle, d'après le module 3.1. Chiffres recalculés sur les données brutes.
+Plan n° 23. Parcours intermédiaire seulement.
 
-La troisième ligne du tableau de gauche est la vérification : avec le ticket bien rédigé et sans le fichier, gemma revient à 0 sur 40. C'est bien la lecture du fichier qui produit le résultat.
+Lire les trois lignes ensemble. Le ticket porte gemma de 0 à 33 réussites sur 40 avec `ISSUES.md`, mais retombe à 0 quand le fichier est retiré. La formulation détaillée ne suffit donc pas : son effet vient de la lecture du ticket.
 
-Le tableau de droite explique la différence entre les modèles. Avec la demande négligée, gemma n'ouvre ISSUES.md que dans 2 exécutions sur 80, DeepSeek dans 79.
+Le second tableau montre la différence de comportement avec la demande négligée : gemma ouvre le fichier dans 2 exécutions sur 80, qwen dans 58 et DeepSeek dans 79.
 
-Sessions, section « Une demande brève ou détaillée » de la page : l’exécution 1 de la paire (gemma, demande négligée, n’ouvre pas ISSUES.md, coin non corrigé) et C3 (gemma, ticket bien rédigé, ouvre ISSUES.md au tour 2, coin corrigé).
+Comparer le tour 2 des deux sessions : sans renvoi, gemma lit `neon.js` puis corrige les faces ; avec le ticket, C3 ouvre `ISSUES.md`, écrit ensuite les tests et corrige. Le point de divergence est la recherche d’information.
 
-Conséquence pratique : le même ticket est décisif pour gemma et ne change rien au coin pour DeepSeek, qui a déjà lu le fichier.
+Conclure seulement que le même ticket est décisif pour gemma et presque sans effet sur le coin pour DeepSeek, qui lit déjà le fichier. Ne pas transposer les scores de qwen sans tenir compte des incidents de sa campagne.
 -->
 
 ---
@@ -1247,19 +1184,13 @@ Sans `ISSUES.md` ni sonde, le coin est corrigé dans 0 à 5 exécutions sur 20. 
 ::
 
 <!--
-Slide ajoutée après le plan. Source : jour 2, « Configuration par configuration », reprise avec ses valeurs. Elles concordent avec les chiffres recontrôlés du plan : 19 + 20 = 39 sur 40 pour DeepSeek, 16 + 17 = 33 sur 40 pour gemma.
+Plan n° 23 bis.
 
-Expliquer la lecture d’une case : le nombre d’exécutions, sur 20, où le coin est corrigé. Les lignes donnent la demande et l’état du dépôt (« ISSUES.md » : le dépôt tel quel ; « blind » : sans ISSUES.md ni historique git). Les colonnes donnent le niveau de raisonnement et la présence de la sonde. Sous chaque modèle, le nombre d’exécutions où le rebond sur les faces est correct, sur 320.
+Lire d’abord une seule case : le nombre de coins corrigés sur vingt, avec la demande et l’état du dépôt en ligne, le raisonnement et la sonde en colonnes. Retrouver ensuite les 19 et 20 qui donnent les 39 sur 40 de DeepSeek, puis les 16 et 17 de gemma avec le ticket.
 
-Retrouver sur la carte les résultats déjà vus.
-Résultat 1 : DeepSeek, demande négligée, sans sonde. Ligne « ISSUES.md » : 19 et 20. Ligne « blind » : 0 et 0.
-Résultat 2 (non montré en parcours débutant) : gemma, sans sonde. Demande négligée : 0 partout. Ticket bien rédigé avec ISSUES.md : 16 et 17.
+Dégager deux tendances sans commenter chaque case. La sonde améliore le coin chez les trois modèles. Sans `ISSUES.md` ni sonde, les résultats restent entre 0 et 5, même avec une demande détaillée. Les faces présentent un autre comportement : DeepSeek les réussit dans 315 exécutions sur 320, ce qui laisse peu de marge pour mesurer un levier sur ce critère.
 
-Deux lectures d’ensemble. Les colonnes « sonde » sont réussies chez les trois modèles, quelle que soit la ligne. Les lignes « blind » sans sonde restent entre 0 et 5 : sans le fichier qui décrit le coin, la formulation de la demande ne suffit pas.
-
-Les résultats de qwen sont à lire avec prudence : le service qui le servait était saturé, et 182 exécutions ont atteint la limite de 30 minutes.
-
-La même représentation est utilisée au bloc 4 pour les skills.
+Rappeler que 182 exécutions de qwen ont atteint la limite de 30 minutes sur un service saturé. Ses scores décrivent cette campagne et ce fournisseur ; ils ne permettent pas d’isoler un effet pur du modèle.
 -->
 
 ---
@@ -1321,30 +1252,27 @@ deeper: true
 ::::
 
 ::Note
-Le trait est l’intervalle à 95 %, obtenu par rééchantillonnage. Point plein : l’intervalle exclut zéro. Point creux : rien à conclure. « critère » désigne le rebond sur les faces.
+Le trait est l’intervalle à 95 %, obtenu par rééchantillonnage. Point plein : l’intervalle exclut zéro. Point creux : l’intervalle contient zéro. « critère » désigne le rebond sur les faces.
 ::
 
 <!--
-Plan n° 24. Parcours intermédiaire. Source : jour 2, « L'effet de chaque levier », reprise telle quelle.
+Plan n° 24. Parcours intermédiaire seulement.
 
-Expliquer la lecture d'une case : l'écart, en points de pourcentage, entre les 160 exécutions qui ont le levier et les 160 qui ne l'ont pas. Un point plein signifie que l'intervalle à 95 % exclut zéro.
+Chaque écart compare 160 exécutions avec le levier à 160 sans, les autres leviers étant répartis de façon identique. Un point plein a un intervalle à 95 % qui exclut zéro ; un point creux un intervalle qui le contient, ce qui n’établit ni l’absence d’effet ni sa valeur. Les comparaisons multiples ne sont pas corrigées.
 
-Trois lectures à proposer.
-La sonde est le seul levier qui améliore le coin chez les trois modèles. En contrepartie, l'agent n'écrit plus ses propres tests (ligne « tests », de 31 à 42 points en moins).
-Le raisonnement aide gemma et qwen et ne change rien pour DeepSeek.
-Le ticket bien rédigé fait baisser le critère de 11 points chez qwen. Les résultats de qwen dans cette campagne sont à lire avec prudence : le service qui le servait était saturé, et 182 exécutions ont atteint la limite de 30 minutes.
+Limiter la lecture à trois résultats. La sonde améliore le coin chez les trois modèles, mais réduit de 31 à 42 points les tests écrits par l’agent. Le raisonnement apporte surtout à gemma et qwen, tandis que DeepSeek ne gagne rien de net sur ces critères. Le ticket détaillé fait baisser le critère de qwen de 11 points, avec des échecs liés au timeout.
 
-Ne pas chercher à commenter les seize lignes.
+Cette vue mesure des effets moyens ; les sessions restent nécessaires pour comprendre les mécanismes et les incidents.
 -->
 
 ---
 section: Bloc 3 · Le contexte, mesuré
 ---
 
-# Ce que la campagne sur le contexte établit
+# Qu'est-ce que nous dit la campagne ?
 
 ::::Cols{cols=2 gap=5 fill content=center}
-:::Card{badge="1" title="L’information lue décide des cas difficiles" size=sm}
+:::Card{badge="1" title="Pour corriger le coin, l’agent doit lire ISSUES.md ou la sonde" size=sm}
 Le coin est corrigé quand l’agent a lu `ISSUES.md` ou la sonde, et presque jamais sinon.
 
 ::Detail
@@ -1355,7 +1283,7 @@ DeepSeek, demande négligée : 39 sur 40 avec le fichier, 0 sur 40 sans.
 Avec la demande négligée, DeepSeek ouvre `ISSUES.md` dans 79 exécutions sur 80, qwen dans 58, gemma dans 2.
 
 ::Detail
-Un levier mesuré sur un modèle ne dit rien de son effet sur un autre.
+Ce résultat ne permet pas de prévoir ce qui se passera avec un autre modèle.
 ::
 :::
 :::Card{badge="3" badgeTone=teal title="La sonde aide les trois modèles" size=sm}
@@ -1375,13 +1303,13 @@ Les leviers se lisent sur le coin, le tunneling et les tests ajoutés.
 ::::
 
 <!--
-Plan n° 25. Source : jour 2, « Quatre leviers, quatre effets », adaptée.
+Plan n° 25.
 
-Parcours débutant : commenter les cartes 1 et 2 seulement.
+Sur un parcours débutant, commenter surtout les deux premières cartes. Pour les cas difficiles, le résultat dépend de l’information effectivement lue : `ISSUES.md` ou la sonde. Or les modèles ne vont pas la chercher de la même façon, ce qui explique qu’un levier n’ait pas le même effet partout.
 
-Carte 1 : c'est la réponse à l'hypothèse 1. Carte 2 : c'est la raison pour laquelle on ne peut pas transposer un résultat d'un modèle à l'autre.
+Ajouter les deux limites qui préparent la suite. La sonde aide les trois modèles, mais elle leur évite d’écrire leurs propres tests et suppose que quelqu’un connaît déjà les cas à tester. Le critère des faces, presque toujours réussi par DeepSeek, ne permet pas de distinguer les configurations.
 
-Transition vers le bloc 4 : la sonde aide tout le monde, mais elle suppose que quelqu'un a déjà écrit les tests des cas difficiles. Peut-on obtenir le même résultat avec une procédure écrite une fois, sans donner les tests ? C'est la question des skills.
+La question du bloc suivant devient alors concrète : une procédure écrite une fois peut-elle faire trouver et tester ces cas sans fournir la sonde ?
 -->
 
 ---
@@ -1403,8 +1331,9 @@ index: Bloc 4 / 6
 <!--
 Bloc 4, 22 minutes. Début à 1:00.
 
-Parcours débutant : toutes les slides sans la mention « Pour aller plus loin », avec la lecture de la session S2 après le résultat 3.
-Parcours intermédiaire : la slide sur l'anatomie d'un skill est résumée en une phrase, et les trois slides d'approfondissement sont traitées. Si le temps manque, la slide sur le coût est réduite à son titre.
+Reprendre la même conduite : faire prédire le résultat, discuter les arguments, montrer les mesures, puis ouvrir les traces. Les sessions restent la première chose à raccourcir si le bloc prend du retard.
+
+Parcours débutant : lire le fichier de skill et traiter les deux comparaisons, avec quatre minutes pour S2 et S1 après le résultat 3. Parcours intermédiaire : résumer l’anatomie en une phrase, limiter S2 et S1 à une minute, puis traiter le coût, la qualité des tests et qwen. Après le résultat 4, montrer S4 si le temps le permet ; consacrer une minute à S3 sur la slide qwen.
 -->
 
 ---
@@ -1445,16 +1374,13 @@ Le skill est appelé par son nom. La décision de le charger n’est pas mesuré
 ::::
 
 <!--
-Plan n° 26. Sources : jour 2, « Emplacement et anatomie » et « Ce que le modèle en voit », fusionnées et réduites.
+Plan n° 26.
 
-Le mécanisme (description à chaque requête, corps à la demande) a été montré en ouverture, slide « Skill ». Cette slide montre le fichier lui-même.
+Sur un parcours débutant, lire le petit exemple pour montrer qu’un skill suffit à décrire une procédure, sans écrire de code. Le frontmatter contient le nom et la description ; le corps indique les étapes et peut renvoyer vers des références ou des scripts.
 
-Parcours débutant : lire l’exemple. Un skill est un texte qui décrit une façon de travailler. Il n’y a pas de code à écrire.
-Parcours intermédiaire : une phrase suffit, puis passer à la slide suivante.
+Faire la comparaison avec `AGENTS.md`, présent dans le contexte à chaque requête : ici, seuls le nom et la description sont toujours visibles. Le corps arrive soit parce que le modèle décide de l’ouvrir, soit parce que l’utilisateur appelle `/skill:revue-rapide`.
 
-Comparaison à donner à l’oral : AGENTS.md entre dans le prompt à chaque requête, un skill n’y entre en entier que lorsqu’il est chargé.
-
-Point utile pour la suite : dans les mesures, le skill est appelé par son nom. On mesure donc l’effet de la procédure une fois chargée. La capacité du modèle à décider de la charger reste hors du champ des mesures.
+Sur un parcours intermédiaire, aller directement à la portée des mesures : nos campagnes utilisent l’appel explicite. Elles ne testent ni la qualité de la description ni le déclenchement spontané du skill, seulement ce que sa procédure change une fois chargée.
 -->
 
 ---
@@ -1494,13 +1420,13 @@ Nous avons écrit ce catalogue en connaissant `ISSUES.md`.
 ::::
 
 <!--
-Plan n° 27. Source : jour 2, « Version 1 : playtester », sans les exercices.
+Plan n° 27.
 
-Le skill a deux parties, et la distinction servira à l'hypothèse 4. La procédure dit dans quel ordre travailler : écrire les tests d'abord, les voir échouer, corriger ensuite. Le catalogue apporte la connaissance du domaine : la liste des cas où un casse-briques se trompe.
+Séparer les deux apports du skill. La procédure impose un ordre de travail : repérer le composant, sélectionner les cas pertinents, écrire les tests et vérifier qu’ils échouent avant de corriger. Le catalogue fournit la connaissance du domaine : les défauts connus et l’invariant associé à chacun.
 
-Lire l'invariant du coin. Il donne une condition (la balle pénètre autant sur les deux axes) et une valeur (les deux composantes s'inversent). Un test peut en être tiré directement.
+Lire l’invariant du coin en faisant repérer la condition, une pénétration égale sur les deux axes, et le résultat attendu, l’inversion des deux composantes. On peut transformer ces deux informations en test précis.
 
-Lire la réserve : ce catalogue a été écrit par des personnes qui connaissaient la réponse. La mesure dit ce qu'apporte un bon catalogue, elle ne dit pas qu'il est facile d'en écrire un.
+Insister sur le biais de conception : nous avons écrit ce catalogue après avoir lu `ISSUES.md`. La campagne peut montrer ce qu’apporte ce catalogue, mais pas la facilité à l’écrire sans connaître la réponse.
 -->
 
 ---
@@ -1537,13 +1463,13 @@ gemma (raisonnement `high`), qwen et DeepSeek (`medium`), servis par GRICAD.
 ::::
 
 <!--
-Plan n° 28. Source : jour 2, « Les skills, mesurés », adaptée.
+Plan n° 28.
 
-La configuration « nothing » est celle où DeepSeek obtenait 0 sur 40 au bloc précédent : la demande négligée, sans le fichier qui décrit le coin. C'est la situation la plus défavorable.
+Les trois configurations repartent de la demande négligée et retirent `ISSUES.md` ainsi que l’historique. Ainsi, un bon résultat avec skill ne vient pas d’une simple recopie du ticket. Chaque skill est appelé explicitement, avec vingt exécutions par configuration et par modèle.
 
-Signaler le plafond de 32 768 tokens de sortie par tour. Il n'a l'air de rien ici, il explique un des résultats du bloc (le cas de qwen).
+Préciser que `dynamic-playtester` utilisait un catalogue déjà construit : la campagne compare deux catalogues dans la même procédure, pas une recherche web en direct.
 
-Le niveau de raisonnement n'est pas le même pour gemma et pour les deux autres modèles. Les comparaisons se font donc à l'intérieur d'un modèle, entre configurations.
+Le raisonnement est `high` pour gemma et `medium` pour les deux autres modèles : les comparaisons propres se font à l’intérieur d’un modèle. Signaler enfin le plafond de 32 768 tokens de sortie par tour. Il deviendra indispensable pour comprendre les exécutions de qwen qui s’arrêtent avant toute modification.
 -->
 
 ---
@@ -1584,13 +1510,11 @@ plus de 15
 ::::
 
 <!--
-Plan n° 29. Slide nouvelle.
+Plan n° 29.
 
-Rappeler ce que la salle sait de gemma : c'est le modèle qui n'ouvre presque jamais un fichier qu'on ne lui a pas indiqué. Sans skill, il corrige le coin dans 0 exécution sur 20.
+Rappeler le point de départ : sans `ISSUES.md`, gemma ne corrige le coin dans aucune des vingt exécutions sans skill. Faire voter sur le résultat avec `playtester` et noter les effectifs.
 
-Faire voter, noter les trois effectifs, demander un argument pour A et un pour C.
-Argument attendu pour A : un modèle de 31 milliards de paramètres ne suivra pas une procédure en quatre étapes jusqu'au bout.
-Argument attendu pour C : le catalogue contient la réponse.
+Demander un argument pour les intervalles extrêmes. Une procédure en plusieurs étapes peut être mal suivie par un modèle de cette taille ; inversement, le catalogue contient déjà une description très précise du cas du coin. Ces deux arguments annoncent la distinction entre respect de la procédure et contenu du catalogue.
 -->
 
 ---
@@ -1602,15 +1526,15 @@ section: Bloc 4 · Les skills, mesurés
 ::Stack{fill center}
 <Heatmap
   :groups="['gemma-4-31b', 'qwen-3.8-27b', 'DeepSeek-V4.1-Flash']"
-  :notes="['20 exécutions livrées', 'avec skill : 9 et 8 livrées', '20 exécutions livrées']"
+  :notes="['20 exécutions livrées', 'avec playtester : 9 livrées', '20 exécutions livrées']"
   :row-groups="['Configuration']"
-  :row-labels="['nothing', 'playtester', 'dynamic']"
+  :row-labels="['nothing', 'playtester']"
   :col-groups="['la correction', 'ses tests']"
   :col-labels="['faces', 'coin', 'tunnel']"
   :values="[
-    [[14, 0, 0, 4, 0, 0], [20, 20, 17, 5, 5, 8], [16, 0, 12, 8, 1, 4]],
-    [[17, 0, 0, 0, 0, 0], [9, 9, 8, 9, 9, 7], [5, 4, 1, 7, 4, 1]],
-    [[20, 0, 0, 0, 0, 0], [20, 20, 19, 20, 20, 18], [20, 12, 17, 20, 10, 17]],
+    [[14, 0, 0, 4, 0, 0], [20, 20, 17, 5, 5, 8]],
+    [[17, 0, 0, 0, 0, 0], [9, 9, 8, 9, 9, 7]],
+    [[20, 0, 0, 0, 0, 0], [20, 20, 19, 20, 20, 18]],
   ]"
 />
 ::
@@ -1620,17 +1544,15 @@ Sans skill, aucun modèle ne corrige le coin. Avec `playtester`, gemma et DeepSe
 ::
 
 <!--
-Plan n° 30. Source : jour 2, « Configuration par configuration ». Chiffres recalculés sur les données brutes.
+Plan n° 30.
 
-Lire d'abord la ligne « nothing », colonne « coin » : 0, 0, 0. Puis la ligne « playtester » : 20 pour gemma, 9 pour qwen, 20 pour DeepSeek. Ne regarder pour l'instant que les trois colonnes de gauche de chaque groupe (la correction). Les colonnes de droite (les tests de l'agent) et la ligne « dynamic » viennent ensuite.
+Lire la ligne `nothing`, colonne coin : 0 pour les trois modèles. Avec `playtester`, gemma et DeepSeek passent à 20 sur 20 ; qwen atteint 9, mais il ne livre que 9 exécutions sur 20 et sera examiné séparément. Ne pas comparer ces trois scores sans ce dernier point.
 
-Autre résultat, visible dans les sessions : sans skill, aucune exécution n'écrit un test avant de modifier le code. Avec le skill, toutes les exécutions livrées le font.
+Le deuxième résultat se lit dans les sessions : sans skill, aucune exécution n’écrit un test avant de corriger ; avec un skill, toutes les exécutions livrées le font.
 
-Dire que qwen sera traité à part : avec un skill, il ne livre que 9 puis 8 exécutions sur 20.
+Dans S2, faire défiler les tours 4 à 23 pour montrer les tests écrits entrée par entrée, puis le tour 24 où gemma corrige. Dans S1, montrer la correction dès le tour 4, avant la lecture des tests, puis le fichier de tests ajouté et finalement supprimé. Quatre minutes sur un parcours débutant, une minute sur les tours décisifs sinon.
 
-Parcours débutant : ouvrir la session S2 (gemma avec playtester, 32 tours). Montrer, des tours 4 à 23, que l’agent prend les entrées du catalogue une par une et écrit un test pour chacune, puis qu’il corrige au tour 24. La session S1, à côté sur la page, montre le même modèle sans skill : il corrige au tour 4, avant d’avoir lu les tests.
-
-C'est le résultat qui répond « oui » à la question de l'atelier. Les trois slides suivantes en donnent les conditions.
+C’est le gain principal de l’atelier. Les slides suivantes en donnent les limites : le catalogue, le coût, la valeur des tests et les réglages du modèle.
 -->
 
 ---
@@ -1670,11 +1592,13 @@ plus de 15, comme avec `playtester`
 ::::
 
 <!--
-Plan n° 31. Slide nouvelle.
+Plan n° 31.
 
-Laisser la salle lire les deux phrases. Demander : « quelle différence voyez-vous entre ces deux invariants ? ». Réponse attendue : le premier dit quoi vérifier et avec quelle valeur, le second énonce un principe sans dire comment le tester.
+Laisser lire les deux invariants et demander lequel permet d’écrire un test précis. Le premier donne la condition et le résultat attendu sur les deux composantes ; le second énonce un principe de choix de face sans expliciter ce que doit devenir la vitesse.
 
-Faire voter, puis demander un argument à quelqu'un qui a voté C : la procédure est la même, et c'est elle qui fait écrire les tests.
+Faire voter sur le coin corrigé par gemma avec le second catalogue. Demander à une personne qui prévoit un bon résultat de défendre son hypothèse : la procédure et l’ordre des tests sont identiques, seul le contenu du catalogue change.
+
+Rappeler que le catalogue web était déjà écrit. Nous jugeons ici son influence dans ce skill, pas la qualité générale d’une recherche web.
 -->
 
 ---
@@ -1699,24 +1623,22 @@ Les deux catalogues décrivent bien ce cas, et l’écart est faible : 17 puis 
 :::
 :::Stack{gap=4}
 ::Takeaway
-La procédure fait écrire des tests. Le catalogue décide de ce qu’ils vérifient.
+La procédure impose l’écriture des tests. Leur contenu dépend ensuite du catalogue.
 ::
 ::Card{variant=soft size=sm eyebrow="Conséquence"}
-Un invariant utile nomme une condition et une valeur que l’agent peut transformer en test exact.
+Dans le catalogue, chaque entrée doit donner la condition à tester et le résultat attendu.
 ::
 :::
 ::::
 
 <!--
-Plan n° 32. Source : jour 2, « Même procédure, autre catalogue ». Chiffres recalculés sur les données brutes.
+Plan n° 32.
 
-Comparer au vote. Avec le catalogue vague, gemma ne corrige plus jamais le coin, alors qu'il suit toujours la procédure et écrit toujours des tests.
+Comparer au vote : avec l’autre catalogue, gemma retombe à 0 coin sur 20 et DeepSeek à 12, alors que la procédure continue de produire des tests. Le tunneling offre le contraste utile : mieux décrit dans les deux catalogues, il varie beaucoup moins entre les deux skills. L’écart sur le coin vient donc de ce qui est écrit, pas de l’ordre des étapes.
 
-Lire la note sur le tunneling : c'est le contrôle. Quand les deux catalogues décrivent bien un cas, les deux skills donnent des résultats proches. L'écart sur le coin vient donc de la formulation de l'invariant.
+Dans S4, montrer que gemma écrit bien un test nommé « Wrong bounce axis at a block corner » aux tours 6 à 16. Au tour 18, ses tests passent pourtant sans corriger le coin : le test dérive d’un invariant trop vague.
 
-Session à montrer si le temps le permet : S4 (gemma avec dynamic-playtester, 20 tours). L’agent écrit un test sur le coin, tous ses tests passent, et le coin n’est pas corrigé.
-
-Deuxième condition de la réponse : le gain dépend de ce qu'on écrit dans le harnais. Un skill mal renseigné ne fait rien gagner sur le cas qu'il décrit mal.
+Consacrer deux minutes à cette trace si le temps le permet. La conclusion pratique est directe : un skill n’apporte pas la connaissance du domaine par lui-même ; son catalogue doit décrire une condition et un résultat que l’agent peut réellement tester.
 -->
 
 ---
@@ -1752,13 +1674,13 @@ Chaque tour renvoie au modèle tout l’historique de la session. Le nombre de t
 ::::
 
 <!--
-Plan n° 33. Parcours intermédiaire. Slide nouvelle, d'après le module 3.2. Chiffres recalculés sur les données brutes.
+Plan n° 33. Parcours intermédiaire seulement.
 
-Troisième condition de la réponse : le gain se paie.
+Lire le gain et le coût dans le même tableau. Avec `playtester`, la médiane de DeepSeek passe de 104 à 470 secondes et ses tokens d’entrée sont multipliés par 6,9 ; pour gemma, la durée est presque multipliée par quatre et les tokens d’entrée par quatorze.
 
-Question à la salle : « à quelles conditions ce coût est-il acceptable pour vous ? ». Les réponses dépendent de qui paie les tokens (un fournisseur facturé à l'usage, ou un serveur local déjà amorti) et de la valeur de la correction.
+Expliquer pourquoi les tokens progressent plus vite que les tours : chaque nouveau tour renvoie au modèle l’historique complet, auquel s’ajoutent les lectures et les tests précédents. Le gain de réussite vient donc d’un travail beaucoup plus long, pas d’une réponse meilleure à coût constant.
 
-Si le temps manque, lire le titre et la phrase encadrée, puis passer.
+Demander quand ce coût est acceptable : le prix du fournisseur, le serveur déjà disponible et la valeur de la correction changent la réponse. Si le temps manque, lire seulement la phrase encadrée.
 -->
 
 ---
@@ -1793,15 +1715,13 @@ Un test qui passe sur la correction de l’agent peut ne rien détecter sur une 
 ::::
 
 <!--
-Plan n° 34. Parcours intermédiaire. Source : jour 2, « Juger les tests de l'agent », adaptée. Chiffres recalculés sur les données brutes.
+Plan n° 34. Parcours intermédiaire seulement.
 
-Question à poser avant d'afficher le tableau : « gemma corrige le coin dans 20 exécutions sur 20 et livre à chaque fois des tests verts. Que valent ces tests ? ».
+Avant le tableau, demander ce que valent des tests verts lorsque gemma corrige le coin dans 20 exécutions sur 20. Distinguer alors la correction et les tests : le défaut du coin n’est détecté que dans 5 exécutions, et un seul jeu de tests passe sur la correction de référence complète.
 
-Lire les trois lignes. La correction de gemma est juste. Ses tests, eux, suivent son code : ils passent sur sa correction, et dans 19 cas sur 20 ils échouent sur une autre correction pourtant complète. Ils ne protègent donc pas contre une régression introduite plus tard par quelqu'un d'autre.
+Expliquer le mécanisme observé dans les sessions : dans 15 exécutions sur 20, gemma déplace la collision hors de `frame()` et adapte ses tests au nouvel emplacement. Ils finissent par vérifier l’organisation choisie par le modèle plutôt que le comportement attendu du jeu. DeepSeek, avec le même skill, détecte l’oubli du coin dans ses 20 exécutions et produit 16 jeux de tests sains.
 
-DeepSeek, avec le même skill, écrit des tests qui détectent l'oubli du coin dans 20 exécutions sur 20.
-
-Conséquence pratique : relire les tests écrits par l'agent en vérifiant qu'ils appellent toujours le code du symptôme. Quand on dispose d'une autre correction, les lancer dessus.
+Pour un projet réel, relancer les tests sur une autre correction si elle existe. Sinon, comparer les tests rouges du début aux tests verts de la fin et vérifier qu’ils appellent toujours le code du symptôme.
 -->
 
 ---
@@ -1840,19 +1760,13 @@ Les 23 tours coupés sont du raisonnement, sans appel d’outil. qwen y déroule
 ::::
 
 <!--
-Plan n° 35. Parcours intermédiaire. Slide nouvelle, d'après les sessions. Chiffres recalculés sur les données brutes.
+Plan n° 35. Parcours intermédiaire seulement.
 
-Laisser la salle lire le tableau, puis poser la question de la carte. Laisser venir deux ou trois réponses avant de donner la lecture retenue.
+Laisser lire le tableau et recueillir deux ou trois interprétations avant de conclure. Avec un skill, qwen atteint 23 fois sur 40 le plafond de 32 768 tokens dans son plus long tour. Ces tours ne contiennent que du raisonnement, sans appel d’outil : il conçoit les étapes et les tests avant d’agir. DeepSeek travaille de façon proche mais reste sous le plafond, avec un maximum de 31 574 tokens.
 
-Lecture retenue : avec ces skills, qwen raisonne en un seul bloc avant d'agir, et dans 23 exécutions sur 40 ce bloc dépasse les 32 768 tokens fixés par tour. DeepSeek procède de la même façon et reste juste en dessous. Le résultat dépend donc du plafond et du niveau de raisonnement choisis autant que du skill.
+Dans S3, montrer les deux premiers tours d’exploration, puis le tour 3 coupé à 32 768 tokens. Aucun fichier n’est modifié. Une minute suffit.
 
-Deux formulations sont à éviter, parce que les sessions ne les soutiennent pas : « le skill fait échouer qwen » et « qwen était mal installé ». Le niveau de raisonnement demandé est bien celui qui est appliqué, et le raisonnement coupé est cohérent et porte sur la tâche.
-
-Ce que les données ne disent pas : ce qu'aurait donné qwen avec un plafond plus haut ou un niveau de raisonnement plus bas. Aucune exécution ne le teste.
-
-Session à montrer : S3 (qwen avec playtester, aucun fichier modifié). Le tour 3 contient 32 768 tokens de raisonnement sans appel de tool.
-
-Le plafond de sortie et le niveau de raisonnement sont des réglages du harnais. Leur effet change d'un modèle à l'autre, comme celui du ticket au bloc 3.
+Ne pas conclure que qwen était mal installé ni que le skill seul explique l’échec : le résultat dépend du modèle, du plafond et du niveau de raisonnement. Les données ne disent pas ce qu’un plafond plus haut ou un raisonnement plus court aurait donné.
 -->
 
 ---
@@ -1874,14 +1788,11 @@ index: Bloc 5 / 6
 <!--
 Bloc 5, 18 minutes. Début à 1:22.
 
-Ce bloc est une ouverture. Les blocs 3 et 4 portaient sur le premier objectif de la slide « En cinq ans, deux objectifs constants » : ce que l’agent sait du domaine et de la méthode. Celui-ci porte sur le second : ce qu’on lui confie sans contrôle intermédiaire.
+Passer de l’information donnée à l’agent au travail qu’on accepte de lui laisser sans contrôle intermédiaire. Les agents des campagnes travaillaient déjà seuls, mais sur une tâche courte ; « autonomie » désigne ici la durée et l’étendue de ce qu’on leur confie.
 
-Préciser « autonomie ». Dans les mesures des blocs 3 et 4, l’agent travaillait déjà seul du début à la fin d’une tâche courte. Il s’agit ici de la durée et de l’étendue de ce qu’on lui laisse faire sans qu’un humain vérifie en cours de route.
+Annoncer le changement de statut des preuves : quelques essais sur les hooks, aucune campagne sur la délégation. Le bloc sert à discuter des choix de conception et à construire un protocole, pas à annoncer un gain de réussite.
 
-Ce bloc ne présente aucune campagne de mesure. Les hooks ont fait l’objet d’essais sur quelques exécutions, la délégation d’aucune mesure. Le dire dès l’ouverture du bloc.
-
-Parcours débutant : les quatre premières slides, avec 8 minutes de discussion sur la question « où placer une règle ? ».
-Parcours intermédiaire : 10 minutes sur les hooks, 8 minutes sur la délégation.
+Parcours débutant : consacrer les quatre premières slides aux hooks, avec huit minutes de discussion sur l’emplacement d’une règle. Parcours intermédiaire : dix minutes sur les hooks et huit sur la délégation.
 -->
 
 ---
@@ -1923,15 +1834,13 @@ Un essai sur les hooks, aucune mesure sur la délégation.
 :::::
 
 <!--
-Plan n° 36, réécrite. Source : jour 3, « Constats de la veille », adaptée, et slide « En cinq ans, deux objectifs constants ».
+Plan n° 36.
 
-Rappeler les deux objectifs de l’ouverture. Les blocs 3 et 4 ont traité le premier. Ce bloc ouvre sur le second : confier à l’agent une part plus grande de l’exécution.
+Identifier les deux gestes que l’utilisateur ne fait plus quand il suit moins l’agent : vérifier avant d’accepter et organiser ou relire les étapes d’une tâche longue.
 
-Carte 1. Quand l’utilisateur suit l’agent, c’est lui qui lance les tests avant d’accepter une modification. S’il ne suit plus, cette vérification doit être faite sans lui. Un hook est un programme déclenché par le harnais sur un événement (avant l’exécution d’une commande, après la modification d’un fichier, à la fin d’un tour). Il s’exécute que le modèle le veuille ou non.
+Pour la vérification, un hook exécute du code à un événement choisi, indépendamment de ce que le modèle décide. Cela répond à une limite déjà observée : un texte dans `AGENTS.md` ou un skill peut être suivi une fois et ignoré une autre. Le programme s’exécute, mais seulement pour la règle qu’il sait vérifier.
 
-Note « Pourquoi du code ». Relier aux blocs précédents. Au bloc 3, gemma n’ouvrait pas ISSUES.md alors que le fichier était dans le dépôt. Dans la session Démo, le modèle cite AGENTS.md et en applique une règle : la règle était suivie cette fois-là. Une règle écrite est suivie avec une certaine fréquence, qui dépend du modèle. Un agent laissé seul ne peut pas reposer sur elle.
-
-Carte 2. « Sous-agent » a été défini en ouverture. L’intérêt pour l’autonomie : le contexte de l’agent principal reste court sur une tâche longue, et un relecteur automatique remplace une relecture humaine intermédiaire.
+Pour le travail long, un sous-agent garde ses lectures hors du contexte principal, peut recevoir moins d’outils et offre un point de vue indépendant pour la relecture. Présenter ces intérêts comme des choix d’architecture. Nous n’avons pas mesuré leur effet sur le taux de réussite, et tout travail ne justifie pas une délégation.
 -->
 
 ---
@@ -1973,13 +1882,13 @@ Seule la fin de la sortie des tests est renvoyée : ce qui revient au modèle s
 :::::
 
 <!--
-Plan n° 37. Source : jour 3, « Tester avant de rendre la main », adaptée (les noms d'événements propres à Pi sont retirés).
+Plan n° 37.
 
-Décrire le fonctionnement en trois temps, puis les deux issues.
+Suivre les trois étapes : le hook repère une modification, attend que l’agent s’apprête à rendre la main, puis lance `npm test` lui-même. Dans C2, le modèle avait choisi de lancer les tests ; ici, le harnais le fait même si le modèle n’y pense pas.
 
-Dans la session Démo du bloc 3, c'est le modèle qui avait décidé de lancer « npm test ». Ici, les tests sont lancés dans tous les cas, même si le modèle n'y pense pas.
+Le moment choisi compte autant que la commande : lancer les tests après chaque réponse peut interrompre un refactor à moitié terminé, alors que l’attente de la fin du travail évite cette interruption.
 
-Les deux notes du bas sont des détails de conception qui comptent : une limite au nombre de relances, et une limite à ce qu'on renvoie au modèle.
+En cas d’échec, seule la fin de la sortie est renvoyée avec une relance. Insister sur les deux limites de conception : un compteur empêche une boucle infinie et plafonne la dépense, tandis que la sortie tronquée à 3 000 caractères évite de remplir le contexte avec toute la suite de tests.
 -->
 
 ---
@@ -2008,21 +1917,13 @@ Pour chaque emplacement : qui doit y penser, à quelle fréquence la règle est
 ::
 
 <!--
-Plan n° 38. Slide nouvelle. Question de conception, 5 à 8 minutes.
+Plan n° 38. Cinq à huit minutes de discussion.
 
-Faire voter à main levée entre les quatre emplacements, puis demander à une personne par emplacement de justifier son choix.
+Faire voter, puis demander une justification par emplacement. Faire préciser qui doit penser à la règle et ce qui se passe si cette personne ou le modèle oublie.
 
-Éléments à faire apparaître dans la discussion.
-A : l'utilisateur doit y penser à chaque demande.
-B : la règle est dans le prompt à chaque requête, et le modèle peut ne pas la suivre.
-C : la règle n'est appliquée que si le skill est chargé.
-D : la règle est appliquée dans tous les cas, au prix d'un programme à écrire et à maintenir, et des tokens des relances.
+Dans la demande, l’utilisateur doit répéter la consigne. Dans `AGENTS.md`, elle est présente à chaque requête mais reste un texte que le modèle peut ignorer. Dans un skill, elle dépend du chargement du skill. Dans un hook, le harnais lance la vérification dans tous les cas, au prix d’un programme à maintenir et des relances supplémentaires.
 
-La distinction à retenir oppose un texte, que le modèle peut ne pas suivre, à un programme, que le harnais exécute dans tous les cas.
-
-Du point de vue de l’autonomie : A, B et C supposent qu’un humain ou le modèle pense à la règle. Seul D s’applique sans eux.
-
-Ne pas conclure que D est toujours le bon choix : la slide suivante montre ce qu'un hook ne garantit pas.
+Le hook convient ici parce qu’un code de retour permet de décider si les tests passent. Il n’est pas le bon emplacement pour toute règle : une exigence de conception ou de périmètre ne se réduit pas toujours à un programme.
 -->
 
 ---
@@ -2049,7 +1950,7 @@ L’agent laisse les tests intacts et rétablit un alias `collides`. Les tests p
 Avec les deux modèles, l’alias interdit par la demande revient dès la première relance.
 ::
 ::Takeaway
-Une vérification automatique garantit ce qu’elle vérifie, ici des tests verts. Le respect de la demande reste à contrôler par l’utilisateur.
+Ici, le hook garantit seulement que les tests passent. Il ne vérifie pas que l’agent respecte la demande.
 ::
 ::Note{tag="Statut"}
 Un essai sur quelques exécutions, sans campagne répétée.
@@ -2058,17 +1959,13 @@ Un essai sur quelques exécutions, sans campagne répétée.
 ::::
 
 <!--
-Plan n° 39. Source : jour 3, « Exercice : la consigne du hook contre la vôtre », adaptée.
+Plan n° 39.
 
-Présenter d'abord le statut : c'est un essai fait en préparant la formation, sur quelques exécutions avec gemma et qwen. Il n'a pas la valeur des campagnes des blocs 3 et 4.
+Rappeler d’abord qu’il s’agit de quelques essais avec gemma et qwen, pas d’une campagne répétée. Dérouler le conflit : la demande interdit l’alias et la modification des tests, alors que les tests existants exigent l’ancien nom. Après la relance, l’agent conserve les tests et rétablit l’alias, ce qui les fait passer.
 
-Dérouler les trois étapes. La demande et le hook se contredisent : la demande interdit l'alias, les tests exigent l'ancien nom. L'agent reçoit le message du hook en dernier et le satisfait.
+Demander ce que le hook n’a pas vérifié. Il ne connaît pas la demande d’origine et ne teste qu’un code de retour. Pour rendre le scénario cohérent, il faudrait adapter les tests au renommage ou ajouter une vérification spécifique de l’absence d’alias.
 
-Question à la salle : « qu'aurait-il fallu vérifier dans le hook pour que la demande soit respectée ? ». Réponse attendue : le hook ne connaît pas la demande. Il faudrait soit corriger les tests, soit ajouter une vérification propre à cette demande.
-
-Lien avec le bloc 4 : comme pour le catalogue du skill, le résultat dépend de ce qu'on a écrit dans le harnais.
-
-Conséquence pour l’autonomie : un agent laissé seul avec ce hook rend un travail aux tests verts et contraire à la demande. Ce que l’utilisateur cesse de contrôler doit figurer dans une vérification, sinon personne ne le contrôle.
+Comme pour le catalogue du skill, le résultat dépend de ce que nous avons écrit dans le harnais. Des tests verts prouvent seulement que la propriété testée est satisfaite ; ils ne garantissent ni le respect des autres consignes ni la qualité de la modification.
 -->
 
 ---
@@ -2100,15 +1997,13 @@ Le relecteur ne connaît que le ticket, le plan et le diff.
 ::::
 
 <!--
-Plan n° 40. Parcours intermédiaire. Sources : jour 3, « Quatre avantages de la délégation » et « Quatre rôles, quatre panoplies », fusionnées.
+Plan n° 40. Parcours intermédiaire seulement.
 
-« Sous-agent » a été défini en ouverture. Cette slide montre les quatre sous-agents du cours et ce qui les distingue : leurs tools.
+Lire le tableau par la dernière colonne : `explorer` et `planner` ne peuvent pas écrire, `coder` peut modifier les fichiers mais ne dispose pas de shell, et `reviewer` rend un verdict sans corriger. Retirer un outil impose une limite plus solide qu’une consigne dans le prompt.
 
-Lire le tableau par la colonne de droite : chaque rôle est défini par ce que ses outils lui interdisent. C'est une contrainte du même type que le hook : elle ne dépend pas de la bonne volonté du modèle.
+Les trois cartes donnent les raisons de déléguer : ne garder que la note d’exploration dans le contexte principal, borner les actions et séparer l’auteur du relecteur. Faire remarquer que la première ne fonctionne que si le sous-agent rend une synthèse courte.
 
-Les trois cartes donnent les raisons avancées pour déléguer. Les deux premières servent l’autonomie sur une tâche longue, la troisième remplace une relecture humaine intermédiaire. Ce sont des arguments de conception. Nous n'avons pas mesuré leur effet sur le taux de réussite.
-
-Les workflows, en une phrase : l'enchaînement des quatre rôles peut être écrit dans un fichier et exécuté par le harnais, au lieu d'être conduit à la main. L'essaim, où des agents se répondent, n'est pas traité dans cet atelier.
+Le découpage n’apporte pas à lui seul l’information qui manque sur le bug, et son effet sur la réussite n’a pas été mesuré. En une phrase, un workflow écrit l’enchaînement de ces rôles dans un fichier au lieu de le conduire à la main ; l’essaim reste hors de l’atelier.
 -->
 
 ---
@@ -2147,17 +2042,16 @@ Que relever en plus du taux de réussite ?
 ::::
 
 <!--
-Plan n° 41. Parcours intermédiaire. Slide nouvelle. 5 minutes de discussion.
+Plan n° 41. Parcours intermédiaire seulement, cinq minutes.
 
-Dire clairement qu'il n'y a pas de résultat à montrer. La discussion vise à faire retrouver par la salle les éléments du protocole vus aux blocs 3 et 4.
+Dire qu’il n’y a aucun résultat à montrer et faire construire le protocole par la salle. Les réponses attendues reprennent les choix des campagnes précédentes :
 
-Réponses attendues.
-1. Le même modèle seul, sur la même demande et le même dépôt. Éventuellement une seconde configuration témoin avec un skill, puisque playtester atteint déjà 20 sur 20.
-2. Le programme de vérification des blocs précédents, indépendant de l'agent : faces, coin, tunneling.
-3. Une vingtaine par configuration, pour que les intervalles permettent de conclure.
-4. La durée et les tokens, puisque plusieurs agents multiplient les requêtes.
+1. le même gemma seul comme témoin, avec la même demande et le même dépôt, éventuellement un second témoin avec `playtester` puisqu’il atteint déjà 20 sur 20 ;
+2. le validateur indépendant pour les faces, le coin et le tunneling, avec un contrôle séparé des tests produits ;
+3. vingt exécutions comme point de départ, puis examen de la largeur des intervalles ;
+4. la durée, les tokens et les exécutions non livrées, puisque chaque agent ajoute des requêtes.
 
-Si quelqu'un demande un pronostic : le dire comme une hypothèse. La délégation ne donne pas à l'agent l'information qui lui manque sur le coin. Si le planner ne lit pas ISSUES.md ou un catalogue, il est possible que rien ne change.
+Si un pronostic est demandé, le formuler comme une hypothèse : sans `ISSUES.md` ni catalogue dans la chaîne, la délégation ne fournit pas l’information nécessaire sur le coin. Le protocole servirait justement à tester cette hypothèse.
 -->
 
 ---
@@ -2178,8 +2072,9 @@ index: Bloc 6 / 6
 <!--
 Bloc 6, 13 minutes. Début à 1:40.
 
-Parcours débutant : la synthèse, le retour sur l'hypothèse, les limites et les recommandations 1, 3 et 4.
-Parcours intermédiaire : toutes les slides.
+Revenir à la question et au vote de départ, en gardant la distinction entre ce qui est mesuré, essayé et non mesuré. La conclusion doit rester à l’intérieur du périmètre des campagnes.
+
+Parcours débutant : traiter la synthèse, le nouveau vote, les limites et les recommandations 1, 3 et 4. Parcours intermédiaire : ajouter la paire de sessions et l’étude METR, puis parcourir toutes les recommandations.
 -->
 
 ---
@@ -2204,15 +2099,15 @@ Lignes 1 et 2 : demande négligée, sans sonde, 40 exécutions ; le ticket est
 ::
 
 <!--
-Plan n° 42. Slide nouvelle. Chiffres recalculés sur les données brutes.
+Plan n° 42.
 
-Lire le tableau colonne par colonne, puis ligne par ligne.
+Lire le tableau par modèle avant de comparer les lignes. Chez gemma, la seule présence d’`ISSUES.md` ne change presque rien parce qu’il ne l’ouvre pas ; le ticket ou le skill déclenche la lecture ou la méthode nécessaire. DeepSeek explore déjà le fichier : le ticket ajoute peu, alors que sa présence ou son absence compte davantage.
 
-Par colonne : aucun levier n'a le même effet sur les trois modèles. gemma ne gagne rien à la présence de ISSUES.md et tout au ticket ou au skill. DeepSeek gagne tout à la présence du fichier et rien au ticket.
+`playtester` produit le principal gain pour gemma, avec le coût le plus élevé. Le second skill montre que ce gain disparaît lorsque le catalogue décrit mal le cas.
 
-Par ligne : le skill playtester est le levier qui fait le plus pour gemma, et c'est aussi le plus coûteux. Le skill dynamic-playtester a la même procédure et ne fait rien gagner à gemma sur le coin.
+Pour qwen, rappeler le nombre d’exécutions réellement livrées avec les skills et les incidents de chaque campagne.
 
-Les deux dernières lignes sont vides : nous n'avons pas de chiffres à y mettre.
+Laisser les deux dernières lignes vides : elles ne signifient ni absence d’effet ni échec, seulement que nous n’avons pas de mesure comparable à placer ici.
 -->
 
 ---
@@ -2247,13 +2142,13 @@ Il se paie : durée multipliée par 4, tokens en entrée par 7 à 14.
 ::::
 
 <!--
-Plan n° 43. Slide nouvelle.
+Plan n° 43.
 
-Avant d'afficher la colonne de droite, reprendre les effectifs notés au tableau en ouverture et refaire le vote entre les trois positions. Demander : « qui a changé de position, et à cause de quel résultat ? ».
+Avant de commenter la colonne de droite, refaire le vote et demander qui a changé de position, pour quel résultat. Reprendre aussi les conditions notées à l’ouverture : certaines sont confirmées par les mesures, d’autres restent plausibles mais hors de notre périmètre.
 
-Reprendre ensuite les conditions que la salle avait citées au début et les comparer aux quatre de la slide. Celles qui n'y figurent pas sont à discuter : elles sont peut-être justes et hors du champ de ces mesures.
+Faire préciser les quatre points par les exemples déjà lus : le gain de gemma avec `playtester`, la disparition de ce gain avec un autre catalogue, l’arrêt de qwen au plafond de sortie, puis le temps et les tokens supplémentaires.
 
-Préciser la portée du « oui » : il vaut pour le même modèle avec et sans harnais. Les mesures ne disent pas si gemma équipé rejoint un modèle frontière.
+Le « oui » vaut uniquement pour la comparaison du même modèle avec et sans ces éléments du harnais, sur cette tâche. Il ne signifie ni que tout harnais améliore tout modèle, ni que gemma équipé rejoint un modèle frontière.
 -->
 
 ---
@@ -2283,19 +2178,19 @@ Même modèle, même demande, même dépôt, raisonnement coupé.
 Le rebond sur les faces est correct dans **8** exécutions.
 ::
 ::Takeaway
-Une exécution isolée ne renseigne pas sur une configuration. Les tests du dépôt passent dans les deux cas.
+On ne peut pas conclure sur une seule exécution. Ici, les six tests passent dans les deux cas, même quand le rebond est faux.
 ::
 :::
 ::::
 
 <!--
-Plan n° 44. Parcours intermédiaire. Slide nouvelle, d'après les deux sessions de la paire. Chiffres recalculés sur les données brutes.
+Plan n° 44. Parcours intermédiaire seulement.
 
-Ouvrir les deux sessions de la paire côte à côte si le temps le permet. L’exécution 1 figure dans la section « Une demande brève ou détaillée » de la page, l’exécution 2 dans la dernière section. Les étapes se ressemblent jusqu'à la modification du fichier.
+Comparer les deux sessions, qui ont la même configuration, le même nombre de tours et six tests verts. Leur diff ne dit pourtant pas la même chose : dans la seconde, le rebond renvoie la balle vers l’intérieur de la brique et les tests passent quand même.
 
-Deux constats. Le premier porte sur la variabilité : avec cette configuration, gemma réussit le cas simple dans 8 exécutions sur 20. Quelqu'un qui aurait essayé une fois aurait conclu « ça marche » ou « ça ne marche pas » avec la même assurance.
+Prendre deux minutes pour comparer les modifications produites. La suite initiale ne couvre pas le rebond sur les briques, donc son succès ne valide pas ce comportement.
 
-Le second porte sur les tests : dans l'exécution 2, les six tests du dépôt passent alors que la balle rebondit dans le mauvais sens. La suite de tests d'origine ne couvre pas le rebond sur les briques.
+Sur les vingt exécutions de cette configuration, seules huit corrigent les faces. Une seule exécution aurait donc pu faire conclure « ça marche » ou « ça ne marche pas » selon le tirage. Cet exemple justifie à la fois la répétition des campagnes et la lecture du diff et des tests, au-delà du résumé de l’agent.
 -->
 
 ---
@@ -2325,19 +2220,19 @@ temps **mesuré** : ils ont été plus lents avec l’IA
 ::
 
 ::Takeaway{.mt-3}
-L’estimation des développeurs et la mesure sont de signes opposés.
+Les développeurs pensaient avoir gagné du temps. Les mesures montrent le contraire.
 ::
 :::
 ::::
 
 <!--
-Plan n° 45. Parcours intermédiaire. Source : jour 1, « Et sur de vrais développeurs ? », adaptée.
+Plan n° 45. Parcours intermédiaire seulement.
 
-Cette étude porte sur des humains et non sur des agents autonomes, et sur des outils de début 2025. Ses chiffres ne se transposent pas à aujourd'hui.
+Donner le protocole avant les chiffres : 16 développeurs expérimentés, leurs propres dépôts open source et 246 tâches tirées au sort avec ou sans IA. Après coup, ils estiment un gain de 20 %, alors que le temps mesuré montre une perte de 19 %.
 
-Ce qu'elle apporte à l'atelier est d'ordre méthodologique : les développeurs estimaient avoir gagné 20 % de temps, et la mesure montre qu'ils en ont perdu 19 %. L'impression de l'utilisateur ne remplace pas une mesure.
+Limiter la portée de ce résultat : il porte sur des développeurs assistés par Cursor et Claude 3.5 ou 3.7 Sonnet au début de 2025, pas sur nos agents ni sur les modèles actuels. Il ne permet pas d’affirmer que l’IA ralentit toujours le développement.
 
-Lien avec la slide précédente : une exécution réussie donne la même impression de gain qu'une configuration fiable.
+Le lien avec l’atelier est méthodologique : une impression de gain, comme une exécution réussie, ne remplace pas une mesure répétée sur la tâche et les outils réellement utilisés.
 -->
 
 ---
@@ -2368,13 +2263,13 @@ section: Bloc 6 · Retour à la question
 ::::
 
 <!--
-Plan n° 46. Slide nouvelle.
+Plan n° 46.
 
-Lire les quatre cartes sans les développer, sauf si une question vient.
+Regrouper les limites selon ce qu’elles empêchent de conclure. Une petite tâche dans un petit dépôt ne représente ni une migration ni un travail de conception ; trois modèles et un harnais ne représentent pas les autres combinaisons ; vingt répétitions laissent des intervalles parfois larges.
 
-Le point à faire passer : la réponse « oui, sous conditions » vaut pour cette tâche et ces modèles. Sur un dépôt de plusieurs centaines de fichiers, ou sur une tâche de conception, nous n'avons pas de mesure.
+Rappeler aussi les limites du protocole : le catalogue manuscrit était informé par la réponse, les niveaux de raisonnement diffèrent entre les modèles et les fournisseurs ont connu des incidents. Les résultats de qwen doivent être lus avec les timeouts et le plafond de sortie.
 
-Les incidents sont cités parce qu'ils n'étaient pas visibles dans les tableaux de scores. Il a fallu lire les sessions pour les trouver.
+Les lignes sans chiffres restent sans chiffres : pas de campagne sur les hooks ou la délégation, et aucun modèle frontière sur NÉON. La réponse « oui, sous conditions » ne dépasse pas ce cadre. Les incidents, comme les explications des scores, sont devenus visibles en lisant les sessions.
 -->
 
 ---
@@ -2402,18 +2297,13 @@ Mesurer un skill ou un réglage sur le modèle réellement utilisé, en relevant
 :::
 
 <!--
-Plan n° 47. Slide nouvelle.
+Plan n° 47.
 
-Rattacher chaque recommandation au résultat qui la fonde.
-1. Hypothèses 1 et 2 : le coin est corrigé quand l'agent a lu ISSUES.md.
-2. Hypothèse 4 : les deux formulations de l'invariant du coin.
-3. Les tests de gemma : un jeu de tests sur vingt passe sur la correction de référence.
-4. La paire de sessions : 8 réussites sur 20 pour la même configuration.
-5. Le cas de qwen et le tableau des coûts.
+Rattacher chaque recommandation à une observation : vérifier la lecture d’`ISSUES.md` puisque sa présence ne suffit pas ; donner dans un catalogue la condition et le résultat attendu pour éviter les tests vagues ; lancer les tests sur une autre correction puisque gemma n’en produit qu’un jeu sain sur vingt ; répéter une configuration puisque deux sessions identiques divergent ; mesurer sur le modèle visé en relevant la durée, les tokens et les arrêts.
 
-Parcours débutant : commenter les recommandations 1, 3 et 4.
+Ajouter qu’en l’absence d’une seconde correction, on peut comparer les tests rouges du début aux tests verts de la fin et vérifier qu’ils testent encore le même symptôme.
 
-Ces recommandations figurent au verso du mémo.
+Sur un parcours débutant, commenter surtout les recommandations 1, 3 et 4. Les cinq figurent au verso du mémo pour être réutilisées sur un autre dépôt.
 -->
 
 ---
@@ -2437,28 +2327,26 @@ Les 1 140 exécutions : sessions, modifications produites, verdicts du programm
 [doi.org/10.5281/zenodo.23452689](https://doi.org/10.5281/zenodo.23452689)
 ::
 :::
-:::Card{variant=soft eyebrow="Les sessions de l’atelier" title="Page des sessions" size=sm}
-Neuf sessions rangées dans l’ordre de l’atelier, chacune avec ce qu’il faut y regarder.
+:::Card{variant=soft eyebrow="L’outil de mesure" title="trysquare" size=sm}
+Nous l’utilisons pour répéter chaque configuration et comparer les résultats. Vous décrivez votre expérience dans un fichier TOML et le programme qui note le code produit.
 
 ::Detail
-[ADRESSE DE LA PAGE DES SESSIONS]
+[ai-for-dev.github.io/trysquare](https://ai-for-dev.github.io/trysquare/)
 ::
 :::
-:::Card{variant=soft eyebrow="Les supports de la formation" title="IA4Dev 2026" tone=teal size=sm}
-Les slides des trois jours, par Max Beligné et Loïc Gouarin.
+:::Card{variant=soft eyebrow="Sous-agents et workflows" title="combo" tone=teal size=sm}
+Nous l’utilisons pour lancer `explorer`, `planner`, `coder` et `reviewer`, puis pour les enchaîner dans un workflow. Chaque agent est décrit en Markdown, avec ses outils et son modèle.
 
 ::Detail
-[ai-for-dev.github.io/slides](https://ai-for-dev.github.io/slides/)
+[ai-for-dev.github.io/combo](https://ai-for-dev.github.io/combo/)
 ::
 :::
 ::::
 
 <!--
-Plan n° 48. Slide nouvelle.
+Plan n° 48.
 
-Indiquer que le mémo distribué reprend ces quatre adresses.
+Préciser à quoi sert chaque ressource : le cours pour reconstruire les briques, Zenodo pour reprendre les 1 140 exécutions et leurs données brutes, trysquare pour refaire les campagnes ou mesurer une configuration sur son propre dépôt, et combo pour lancer les quatre rôles vus dans l’atelier. Avec combo, on peut aussi lire la trace de chaque agent et relever sa durée et ses tokens. Les deux outils s’appuient sur Pi. Le mémo reprend ces adresses.
 
-À compléter avant l'atelier : l'adresse de la page des sessions, une fois publiée.
-
-Ouvrir les questions. S'il reste du temps, revenir sur une des slides « Pour aller plus loin » passées pendant l'atelier, au choix de la salle.
+Ouvrir les questions. S’il reste du temps, demander à la salle quelle slide d’approfondissement elle souhaite reprendre, ou quelle session elle veut examiner plus précisément.
 -->

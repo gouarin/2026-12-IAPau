@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Catalogue du skill playtester · S2</title><style>
+:root{--bg:#f7f7f4;--fg:#1c2430;--muted:#5b6573;--card:#fff;--line:#dfe2e6;--accent:#1f5a8a;--accent2:#c8692a;--ok:#2e7d4f;--ko:#b3361f}
+@media (prefers-color-scheme:dark){:root{--bg:#14181d;--fg:#e8eaed;--muted:#9aa4b1;--card:#1d232a;--line:#2e3640;--accent:#7fb3e0;--accent2:#e59a5f;--ok:#6cc08f;--ko:#ec8a74}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1100px;margin:0 auto;padding:24px 16px 64px}h1{font-size:1.9rem;margin:.2em 0}h2{margin-top:2.2em;border-bottom:2px solid var(--accent);padding-bottom:.2em}
+.lead{color:var(--muted);max-width:70ch}a{color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.card header{display:flex;justify-content:space-between;align-items:center}.card h3{margin:.4em 0 .5em;font-size:1.05rem}
+.tag{font-weight:700;color:var(--accent)}.camp{font-size:.8rem;padding:2px 8px;border-radius:99px;border:1px solid}
+.camp.context{color:var(--accent);border-color:var(--accent)}.camp.skill{color:var(--accent2);border-color:var(--accent2)}
+dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:.9rem;margin:0}dt{color:var(--muted)}dd{margin:0}
+.links{display:flex;gap:14px;align-items:center;margin:.8em 0 .4em}.btn{background:var(--accent);color:var(--card);padding:5px 12px;border-radius:6px;text-decoration:none;font-weight:600}
+details{font-size:.9rem;margin-top:.4em}summary{cursor:pointer;color:var(--muted)}table{border-collapse:collapse;width:100%;margin-top:.4em}td{border-top:1px solid var(--line);padding:3px 4px}
+.b{font-weight:700}.b.ok{color:var(--ok)}.b.ko{color:var(--ko)}.b.na{color:var(--muted)}.usage{color:var(--muted)}
+.howto{background:var(--card);border-left:4px solid var(--accent);padding:10px 16px;border-radius:6px}
+.look{margin:.2em 0 .8em;font-size:.95rem}.section{color:var(--muted);max-width:75ch;margin:.4em 0 1em}
+.grid{grid-template-columns:repeat(auto-fill,minmax(380px,1fr))}
+code{background:rgba(127,127,127,.15);padding:1px 4px;border-radius:4px}
+@media print{.noprint{display:none}body{background:#fff;color:#000}}
+
+h2{font-size:1.3rem}h2::first-letter,h3::first-letter{text-transform:uppercase}
+h3{font-size:1.1rem;margin:1.6em 0 .5em;color:var(--accent)}h4{margin:0 0 .3em;font-size:1rem}
+table.cat{font-size:.88rem;margin:.6em 0 1.2em;background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+table.cat th{text-align:left;padding:6px 8px;border-bottom:2px solid var(--line);color:var(--muted);font-weight:600}
+table.cat td{vertical-align:top;padding:6px 8px;border-top:1px solid var(--line)}
+table.cat td:first-child{font-weight:600;min-width:11em}table.cat td:last-child{font-size:.78rem;word-break:break-word;max-width:18em}
+.entry{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:.6em 0}
+.entry ul{margin:0;padding-left:1.1em;font-size:.92rem}.entry li{margin:.15em 0;word-break:break-word}
+.hi,tr.hi td{background:color-mix(in srgb,var(--accent2) 14%,var(--card))}.entry.hi{border-color:var(--accent2);border-width:2px}
+</style></head>
+<body><main>
+<p class="noprint"><a href="../../index.html#s2">← Retour aux sessions</a></p>
+<h1 lang="fr">Catalogue du skill playtester</h1>
+<p class="lead" lang="fr">Session S2. Écrit à la main, dans le <code>SKILL.md</code> du skill. pi colle le fichier entier dans le premier message de la session : l'agent l'a sous les yeux dès le départ. 23 entrées. L'entrée sur le coin est surlignée.
+Texte d'origine, en anglais.</p>
+<h2>Catalogue of known bugs</h2>
+<p>Each row is a cause found in developer discussions. The invariant is the property a correct brick breaker always respects: it is what the test checks.</p>
+<h3>Ball-brick collision</h3>
+<table class='cat'><thead><tr><th>Bug</th><th>Cause</th><th>Invariant</th><th>Source</th></tr></thead><tbody>
+<tr><td>Bounce on the wrong axis</td><td>a single response for every face (<code>vy = -vy</code>), or axis deduced from the position of the ball's centre</td><td>a side face flips <code>vx</code>, a top or bottom face flips <code>vy</code>, the other component does not change</td><td><a href="https://stackoverflow.com/questions/1561538" target="_blank">https://stackoverflow.com/questions/1561538</a> ; <a href="https://stackoverflow.com/questions/62994269" target="_blank">https://stackoverflow.com/questions/62994269</a></td></tr>
+<tr class='hi'><td>Corner resolved wrongly</td><td>edge tests in <code>else if</code>: only one face is kept at the corner</td><td>when the ball penetrates as much on both axes, both components flip</td><td><a href="https://gamedev.stackexchange.com/questions/70887" target="_blank">https://gamedev.stackexchange.com/questions/70887</a></td></tr>
+<tr><td>Ball stuck in the brick</td><td>the speed is flipped without taking the ball out; the collision is detected again on the next step and the speed flipped back</td><td>after resolution, the ball is outside the brick, in contact with the face it hit</td><td><a href="https://learnopengl.com/In-Practice/2D-Game/Collisions/Collision-resolution" target="_blank">https://learnopengl.com/In-Practice/2D-Game/Collisions/Collision-resolution</a> ; <a href="https://gamedev.stackexchange.com/questions/95817" target="_blank">https://gamedev.stackexchange.com/questions/95817</a></td></tr>
+<tr><td>Double bounce at the seam of two bricks</td><td>each brick answers alone: two bricks hit in the same step flip the same component twice</td><td>two adjoining bricks form a continuous surface: a single bounce per axis and per step</td><td><a href="https://stackoverflow.com/questions/38967446" target="_blank">https://stackoverflow.com/questions/38967446</a> ; <a href="https://github.com/bevyengine/bevy/pull/685" target="_blank">https://github.com/bevyengine/bevy/pull/685</a></td></tr>
+<tr><td>Crossing at high speed (tunneling)</td><td>discrete test after the move: in one step, the ball travels more than the thickness of the brick plus its diameter</td><td>no brick is crossed without being hit, at any reachable speed and at the maximum <code>dt</code></td><td><a href="https://github.com/bevyengine/bevy/issues/1240" target="_blank">https://github.com/bevyengine/bevy/issues/1240</a> ; <a href="https://stackoverflow.com/questions/61804245" target="_blank">https://stackoverflow.com/questions/61804245</a></td></tr>
+<tr><td>Destroyed brick that stays active</td><td>the brick is not removed or its state is not tested</td><td>a destroyed brick no longer makes the ball bounce and no longer scores points</td><td><a href="https://developer.mozilla.org/en-US/docs/Games/Tutorials/2D_breakout_game_pure_JavaScript/Collision_detection" target="_blank">https://developer.mozilla.org/en-US/docs/Games/Tutorials/2D_breakout_game_pure_JavaScript/Collision_detection</a></td></tr>
+<tr><td>Bounce and destruction handled apart</td><td>the bounce moves the ball away before the destruction tests the contact</td><td>a contact produces the bounce and the destruction in the same pass</td><td><a href="https://forum.gdevelop.io/t/brick-breaker-breakout-collision-problem/32533" target="_blank">https://forum.gdevelop.io/t/brick-breaker-breakout-collision-problem/32533</a></td></tr>
+</tbody></table>
+<h3>Ball-paddle collision</h3>
+<table class='cat'><thead><tr><th>Bug</th><th>Cause</th><th>Invariant</th><th>Source</th></tr></thead><tbody>
+<tr><td>Ball that goes through the paddle or sticks to its edge</td><td>contact detected without repositioning the ball</td><td>after contact, the ball is above the paddle and leaves upwards</td><td><a href="https://stackoverflow.com/questions/77262029" target="_blank">https://stackoverflow.com/questions/77262029</a> ; <a href="https://stackoverflow.com/questions/63037446" target="_blank">https://stackoverflow.com/questions/63037446</a></td></tr>
+<tr><td>Ball stuck horizontal</td><td><code>vy</code> is not flipped back, or the exit angle can become flat</td><td>after a bounce on the paddle, <code>vy</code> points upwards and is not zero</td><td><a href="https://stackoverflow.com/questions/61485421" target="_blank">https://stackoverflow.com/questions/61485421</a></td></tr>
+<tr><td>Exit angle reversed</td><td>angle formula written with the wrong sign</td><td>hit left of the centre, the ball leaves towards the left, and the other way round</td><td><a href="https://gamedev.stackexchange.com/questions/35134" target="_blank">https://gamedev.stackexchange.com/questions/35134</a></td></tr>
+<tr><td>Paddle tested too late</td><td>the ball-paddle test is nested inside the "the ball reached the bottom" test</td><td>contact with the paddle is tested at every step</td><td><a href="https://stackoverflow.com/questions/41962633" target="_blank">https://stackoverflow.com/questions/41962633</a></td></tr>
+</tbody></table>
+<h3>Walls</h3>
+<table class='cat'><thead><tr><th>Bug</th><th>Cause</th><th>Invariant</th><th>Source</th></tr></thead><tbody>
+<tr><td>Ball that vibrates against a wall</td><td>bounce triggered without testing the direction of the speed</td><td>the bounce only happens if the ball is moving towards the wall; afterwards the component points inwards</td><td><a href="https://developer.mozilla.org/en-US/docs/Games/Tutorials/2D_breakout_game_pure_JavaScript/Bounce_off_the_walls" target="_blank">https://developer.mozilla.org/en-US/docs/Games/Tutorials/2D_breakout_game_pure_JavaScript/Bounce_off_the_walls</a> ; <a href="https://stackoverflow.com/questions/42209048" target="_blank">https://stackoverflow.com/questions/42209048</a></td></tr>
+<tr><td>Missing bounce on one side</td><td>asymmetric comparison, radius forgotten on one side</td><td>the walls are tested against the edge of the ball (<code>x - r</code>, <code>x + r</code>, <code>y - r</code>)</td><td><a href="https://stackoverflow.com/questions/29588091" target="_blank">https://stackoverflow.com/questions/29588091</a></td></tr>
+<tr><td>Exit through a wall on a double contact</td><td>the loop stops at the first collision of the step</td><td>every collision of a step is resolved</td><td><a href="https://github.com/bevyengine/bevy/pull/685" target="_blank">https://github.com/bevyengine/bevy/pull/685</a></td></tr>
+<tr><td>Lost ball not detected</td><td>bottom test missing, or faulty restart</td><td>below the bottom edge, a life is lost and the ball restarts from its initial position</td><td><a href="https://stackoverflow.com/questions/44355463" target="_blank">https://stackoverflow.com/questions/44355463</a></td></tr>
+</tbody></table>
+<h3>Time step</h3>
+<table class='cat'><thead><tr><th>Bug</th><th>Cause</th><th>Invariant</th><th>Source</th></tr></thead><tbody>
+<tr><td>Framerate-dependent speed</td><td>movement in pixels per frame</td><td>the movement is speed × <code>dt</code></td><td><a href="https://stackoverflow.com/questions/16554296" target="_blank">https://stackoverflow.com/questions/16554296</a></td></tr>
+<tr><td>Speed magnitude that changes</td><td>speed changed component by component, or a force added</td><td>a bounce changes the direction, not the magnitude of the speed</td><td><a href="https://stackoverflow.com/questions/49639346" target="_blank">https://stackoverflow.com/questions/49639346</a></td></tr>
+</tbody></table>
+<h3>Paddle and input</h3>
+<table class='cat'><thead><tr><th>Bug</th><th>Cause</th><th>Invariant</th><th>Source</th></tr></thead><tbody>
+<tr><td>Paddle that leaves the screen</td><td>bound computed with the height, or on the centre</td><td>the position of the paddle stays within <code>[0, width - paddle width]</code></td><td><a href="https://stackoverflow.com/questions/72641246" target="_blank">https://stackoverflow.com/questions/72641246</a> ; <a href="https://stackoverflow.com/questions/22902640" target="_blank">https://stackoverflow.com/questions/22902640</a></td></tr>
+<tr><td>Paddle that drifts on its own</td><td>no dead zone on the analogue axis</td><td>without input, the paddle does not move</td><td><a href="https://stackoverflow.com/questions/75048963" target="_blank">https://stackoverflow.com/questions/75048963</a></td></tr>
+<tr><td>Jerky paddle on the keyboard</td><td>movement applied in the event handler, subject to key repeat</td><td>the state of the keys is read at every step of the loop</td><td><a href="https://stackoverflow.com/questions/64692791" target="_blank">https://stackoverflow.com/questions/64692791</a></td></tr>
+</tbody></table>
+<h3>Score and state</h3>
+<table class='cat'><thead><tr><th>Bug</th><th>Cause</th><th>Invariant</th><th>Source</th></tr></thead><tbody>
+<tr><td>Brick counted twice</td><td>the collision is reported twice for the same brick</td><td>a brick scores its points and decrements the counter only once</td><td><a href="https://discussions.unity.com/t/is-it-possible-for-oncollisionenter-to-be-called-twice-for-the-same-collision/639691" target="_blank">https://discussions.unity.com/t/is-it-possible-for-oncollisionenter-to-be-called-twice-for-the-same-collision/639691</a></td></tr>
+<tr><td>Score or lives reset at the next level</td><td>the level change resets the whole state</td><td>score and lives survive the level change, only the bricks and the combo start over</td><td><a href="https://agonzalezla.itch.io/brickburst/devlog/720248/v-0115-fix-player-scoring-errors" target="_blank">https://agonzalezla.itch.io/brickburst/devlog/720248/v-0115-fix-player-scoring-errors</a></td></tr>
+<tr><td>Combo never reset</td><td>reset forgotten on transitions</td><td>the combo starts again from zero when the ball is lost and at each new level</td><td><a href="https://sbox.game/facepunch/breakout/source?file=Game%2FBreakoutGame.cs" target="_blank">https://sbox.game/facepunch/breakout/source?file=Game%2FBreakoutGame.cs</a></td></tr>
+</tbody></table>
+<p>If the symptom matches no section, say so and describe the missing entry (bug, cause, invariant), without attributing a source to it.</p>
+</main></body></html>
