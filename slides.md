@@ -10,7 +10,7 @@ colorSchema: auto
 favicon: /favicon.svg
 themeConfig:
   footer: Le harnais peut-il compenser le modèle ?
-  authors: Loïc Gouarin · d’après IA4Dev 2026
+  authors: Loïc Gouarin · Festival IA Pau 2026
   license: CC BY-SA 4.0
   licenseUrl: https://creativecommons.org/licenses/by-sa/4.0/deed.fr
 routerMode: hash
@@ -30,8 +30,8 @@ layout: cover
 Festival IA Pau 8 · Université de Pau et des Pays de l’Adour
 ::
 
-::CoverTitle{sub="Agents de code et modèles ouverts : ce que disent les mesures" style="transform: translateY(-2rem)"}
-# Le harnais peut-il<br />compenser le modèle ?
+::CoverTitle{sub="ce que disent les mesures"}
+# Un harnais peut-il améliorer les résultats d’un modèle ?
 ::
 
 :::Cols{cols="1fr auto" align=end}

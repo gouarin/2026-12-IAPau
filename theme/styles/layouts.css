@@ -134,21 +134,6 @@
   margin-bottom: 1rem;
 }
 
-/* ── Le motif de bascule, commun aux slides d'ouverture ────────────────── */
-
-.bascule {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  overflow: visible;
-}
-.bascule .b-ruled { stroke: var(--ink); stroke-width: 1; }
-.bascule .b-dot   { stroke: var(--graphite); }
-.bascule .b-try   { stroke: var(--graphite); }
-.bascule .b-main  { stroke: var(--accent); }
-
 /* ── cover ─────────────────────────────────────────────────────────────── */
 
 .slidev-layout.cvr { padding: 0; }
@@ -179,7 +164,13 @@
   letter-spacing: -0.005em;
 }
 
-.slidev-layout.cvr .rule-line { visibility: hidden; }
+/* Le filet au crayon pose la signature, seul trait de la couverture :
+   la sanguine du trait de pied de page, sans transparence. */
+.slidev-layout.cvr .rule-line {
+  margin: 0 0 0.2rem;
+  background: var(--accent);
+  opacity: 1;
+}
 
 .cover-meta {
   display: flex;
@@ -250,7 +241,7 @@
   gap: 2.2rem;
   margin-top: 1rem;
 }
-/* Les trois decks, alignés sur les tiers du diagramme. */
+/* Les trois decks, en tiers égaux. */
 .home-decks {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -271,7 +262,8 @@
 .sect-numeral {
   position: absolute;
   right: 2.2rem;
-  top: 2.4rem;
+  top: 50%;
+  transform: translateY(-50%);
   width: 27rem;
   height: auto;
   pointer-events: none;
@@ -290,7 +282,8 @@
 .sect-inner {
   position: relative;
   height: 100%;
-  padding: 3.3rem 3.4rem 7rem;
+  /* Marges égales : le texte et le numéro partagent l'axe horizontal du milieu. */
+  padding: 3.9rem 3.4rem;
   width: 55%;
   display: flex;
   flex-direction: column;
@@ -395,7 +388,7 @@
   text-align: center;
   background: var(--surface);
 }
-.slidev-layout.stmt > :not(.bascule) { position: relative; }
+.slidev-layout.stmt > * { position: relative; }
 .slidev-layout.stmt h1 {
   font-size: var(--fs-section);
   font-weight: 720;
