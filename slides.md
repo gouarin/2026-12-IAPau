@@ -47,6 +47,8 @@ Festival IA Pau 8 · Université de Pau et des Pays de l’Adour
 :::
 
 <!--
+Temps écoulé : 0:00 → 0:01.
+
 Plan n° 1. Présentation et cadre, 2 min avec la slide suivante.
 
 Annoncer deux heures sans pause, sans installation ni compte à créer. Toutes les sessions sont projetées ; la page des traces reste disponible pour celles et ceux qui veulent les lire sur leur machine. Prévenir que la salle sera régulièrement invitée à voter et à justifier ses réponses.
@@ -82,6 +84,8 @@ Auteur du cours Hands-on Harness, dont viennent les mesures présentées ici.
 ::::
 
 <!--
+Temps écoulé : 0:01 → 0:02.
+
 Plan n° 1 bis. Moins d’une minute.
 
 Donner le métier et le lien avec le calcul scientifique et les logiciels libres, puis passer à l’origine du travail : la formation IA4Dev préparée avec Max Beligné et le cours Hands-on Harness. Les campagnes et les sessions présentées ont été produites pour ce cours ; elles ne sont pas un échantillon de ce qui se passe sur tous les dépôts.
@@ -106,6 +110,8 @@ Qui a déjà écrit un `AGENTS.md`, un **skill** ou un **hook** ?
 :::
 
 <!--
+Temps écoulé : 0:02 → 0:04.
+
 Plan n° 3. Deux minutes.
 
 Noter les trois effectifs. Si plus de la moitié de la salle a déjà laissé un agent modifier un dépôt, prendre le parcours intermédiaire et traiter les slides « Pour aller plus loin ». Sinon, privilégier les explications et la lecture des sessions.
@@ -146,6 +152,8 @@ Trois modèles ouverts : Gemma 4 31B, Qwen3.8 27B, DeepSeek V4.1 Flash.
 ::::
 
 <!--
+Temps écoulé : 0:04 → 0:05.
+
 Plan n° 2. Une minute.
 
 Lire la question puis préciser immédiatement ce que nous comparons : le même modèle, dans un harnais minimal ou enrichi. « Seul » ne veut donc pas dire sans boucle ni outils, qui sont indispensables pour modifier un dépôt. Les skills, hooks et sous-agents seront définis juste après le vote ; pour l’instant, dire seulement qu’ils ajoutent des procédures, des vérifications et des sessions de travail autour du modèle.
@@ -189,6 +197,8 @@ Les effectifs sont notés au tableau et repris à la fin de l’atelier.
 :::::
 
 <!--
+Temps écoulé : 0:05 → 0:08.
+
 Plan n° 4. Trois minutes.
 
 Faire voter et noter les trois effectifs, sans encore commenter. Rappeler que le harnais minimal comprend Pi et ses quatre outils, mais aucun skill, hook ou sous-agent ; la demande est sa seule information de départ.
@@ -225,6 +235,8 @@ Le coût du calcul, à chaque token.
 ::::
 
 <!--
+Temps écoulé : 0:08 → 0:09.
+
 Plan V1.
 
 Partir du mécanisme : le modèle produit un token à partir des précédents, sans mémoire propre entre deux requêtes. Ce qu’il sait de la tâche vient donc de ses poids et du contexte reçu. C’est ce deuxième point qui sera mesuré dans l’atelier.
@@ -261,6 +273,8 @@ Le programme autour du modèle. Il exécute l’appel.
 ::::
 
 <!--
+Temps écoulé : 0:09 → 0:11.
+
 Plan V2.
 
 Lire la boucle en nommant l’acteur à chaque étape. Le modèle écrit une demande structurée ; le harnais reconnaît cet appel, demande éventuellement une permission, exécute l’outil et renvoie le résultat au modèle. Le modèle ne lit donc pas lui-même un fichier et ne lance pas lui-même une commande.
@@ -295,6 +309,8 @@ Aucun RAG : l’agent lit le dépôt.
 ::::
 
 <!--
+Temps écoulé : 0:11 → 0:12.
+
 Plan V3.
 
 Présenter le RAG à partir du manque : le modèle ne connaît pas les documents internes tant qu’ils ne figurent pas dans son contexte. Un programme de recherche sélectionne d’abord les extraits utiles, puis le harnais les ajoute à la demande avant la génération. Le modèle ne fait pas la recherche dans l’index ; il reçoit son résultat.
@@ -329,6 +345,8 @@ Chaque serveur occupe du contexte.
 ::::
 
 <!--
+Temps écoulé : 0:12 → 0:13.
+
 Plan V4.
 
 MCP normalise la connexion entre un harnais et des outils externes. Pour le modèle, un outil fourni par un serveur MCP s’utilise comme un outil du harnais : il reçoit une description et produit un appel structuré.
@@ -363,6 +381,8 @@ Commun à plusieurs harnais.
 ::::
 
 <!--
+Temps écoulé : 0:13 → 0:15.
+
 Plan V5.
 
 Un skill est une procédure en texte, pas un programme que le harnais exécuterait. Son nom et sa description sont présents à chaque requête ; son corps est chargé ensuite, lorsque le modèle décide de l’ouvrir ou lorsque l’utilisateur l’appelle explicitement.
@@ -397,6 +417,8 @@ Aucune mesure : question ouverte.
 ::::
 
 <!--
+Temps écoulé : 0:15 → 0:17.
+
 Plan V6.
 
 Un sous-agent part avec une fenêtre vide, une tâche, ses outils et son modèle. Ses lectures et ses essais restent dans sa session ; seule sa conclusion revient dans le contexte principal. Cela évite d’y conserver tous les fichiers explorés et permet aussi de limiter ses outils ou de faire relire le code par un contexte indépendant.
@@ -421,6 +443,8 @@ section: Historique
 ::
 
 <!--
+Temps écoulé : 0:17 → 0:21.
+
 Plan n° 5.
 
 Décrire chaque étape par le geste de l’utilisateur : il accepte une complétion, copie une réponse du chat, puis confie à un agent la lecture, la modification et l’exécution des tests. Les techniques s’ajoutent les unes aux autres plutôt qu’elles ne se remplacent : un harnais a toujours besoin d’une demande et d’un contexte bien construits.
@@ -464,6 +488,8 @@ Quand on laisse l’agent travailler seul plus longtemps, il faut placer dans so
 :::::
 
 <!--
+Temps écoulé : 0:21 → 0:23.
+
 Plan n° 5 bis.
 
 Relier le vocabulaire à deux besoins. D’abord, donner au modèle ce qu’il ne connaît pas : le dépôt, les règles du projet et la méthode de travail. Ensuite, lui laisser une part plus grande de l’exécution, avec des outils, des sous-agents et des vérifications automatiques.
@@ -507,6 +533,8 @@ deeper: true
 ::
 
 <!--
+Temps écoulé (intermédiaire) : 0:23 → 0:26. Slide non présentée en parcours débutant.
+
 Plan n° 7. Parcours intermédiaire seulement.
 
 L’échelle de Shapiro classe les usages selon ce que l’humain relit encore : chaque ligne, chaque modification, puis seulement le résultat. Elle ne mesure pas l’intelligence du modèle ; elle décrit le partage du travail et du contrôle.
@@ -550,6 +578,8 @@ Par rapport à « agent = LLM + mémoire + outils + planification », le harna
 ::::
 
 <!--
+Temps écoulé : 0:23 → 0:26 en parcours débutant, 0:26 → 0:28 en parcours intermédiaire.
+
 Plan n° 11.
 
 Définir l’agent comme le modèle et le harnais qui fait tourner la boucle vue précédemment. Le harnais ne se réduit pas à un prompt système : il comprend aussi les outils, les permissions, l’état, les règles du projet et les vérifications.
@@ -570,6 +600,8 @@ section: Bloc 1 · Le harnais
 ::
 
 <!--
+Temps écoulé : 0:26 → 0:30 en parcours débutant, 0:28 → 0:31 en parcours intermédiaire.
+
 Plan n° 12.
 
 Ne pas réciter les sept briques : montrer à quel manque chacune répond. Les outils permettent d’agir, la gestion du contexte choisit ce que le modèle voit, la délégation isole une sous-tâche, la mémoire conserve des décisions, la sûreté borne les actions et la vérification contrôle le résultat ; l’orchestration organise le tout.
@@ -629,6 +661,8 @@ Une boucle et quatre tools : `read`, `bash`, `edit`, `write`. Le reste (skills,
 :::::
 
 <!--
+Temps écoulé : 0:30 → 0:33 en parcours débutant, 0:31 → 0:33 en parcours intermédiaire.
+
 Plan n° 12 bis.
 
 Comparer les trois familles plutôt que les produits un par un : harnais liés à un fournisseur, plateformes multi-modèles sous abonnement et outils libres qui laissent choisir le modèle. Tous exécutent une boucle d’outils ; les différences portent sur les briques vues précédemment. La liste et les licences sont datées, et DeepSeek Harness est encore en préversion.
@@ -680,6 +714,8 @@ Aucun modèle frontière n’a été évalué sur la tâche de l’atelier. Les 
 ::::
 
 <!--
+Temps écoulé : 0:33 → 0:35.
+
 Plan n° 15.
 
 Lire l’écart de 18 points comme celui d’un indice agrégé sur neuf évaluations (version 5, relevée le 2 décembre 2026). Il situe les meilleurs modèles propriétaires et ouverts sur cet ensemble d’épreuves, dont les épreuves d’agents représentent 55 % du poids, mais il ne donne pas un écart de réussite sur une correction de bug particulière. La version 5 a creusé l’écart : il était de 3 points avec la version 4.3. Kimi K3.1 Pro, premier modèle ouvert, a une licence qui restreint l’usage commercial.
@@ -735,6 +771,8 @@ Les trois modèles sont appelés gemma, qwen et DeepSeek.
 :::::
 
 <!--
+Temps écoulé : 0:35 → 0:36.
+
 Plan n° 16.
 
 Présenter ces trois modèles comme des choix accessibles à une petite équipe sans fournisseur propriétaire. Gemma et Qwen sont denses et peuvent tenir sur un GPU après quantification ; DeepSeek est beaucoup plus gros et passe par un centre de calcul. Rappeler seulement que `552B A16B` signifie 552 milliards de paramètres totaux et 16 milliards actifs par token.
@@ -769,6 +807,8 @@ Cinq modèles, dont **Kimi K3** et **DeepSeek V4.1 Flash**
 ::::
 
 <!--
+Temps écoulé : 0:36 → 0:38.
+
 Plan n° 17.
 
 Faire lire les deux axes : à modèles fixés, le taux de réussite varie de 50,6 % à 61,9 % selon le harnais, et le coût par tâche réussie ne suit pas nécessairement le même classement. Le harnais a donc un effet mesurable sur cet ensemble de tâches, y compris à modèle identique.
@@ -829,6 +869,8 @@ Le jeu avant correction, après une seconde : cinq briques détruites, aucun re
 ::::
 
 <!--
+Temps écoulé : 0:38 → 0:40 en parcours débutant, 0:38 → 0:39 en parcours intermédiaire.
+
 Plan n° 18, première partie.
 
 Présenter NÉON comme un dépôt existant à maintenir, avec un vrai historique, des tests incomplets et un backlog. Montrer sur la capture que la balle est entrée dans le mur et a détruit plusieurs briques sans changer de direction : elle aurait dû rebondir sur la première.
@@ -887,6 +929,8 @@ En gris, la balle arrive. En rouge, ce que la correction doit produire. L’atel
 :::::
 
 <!--
+Temps écoulé : 0:40 → 0:42 en parcours débutant, 0:39 → 0:41 en parcours intermédiaire.
+
 Plan n° 18 bis.
 
 Au départ, `frame()` détruit la brique sans modifier la vitesse de la balle. Faire comprendre les cinq comportements attendus à partir des schémas :
@@ -934,6 +978,8 @@ Ce programme est indépendant de l’agent. Il lance ses propres tests sur le co
 ::::
 
 <!--
+Temps écoulé : 0:42 → 0:44 en parcours débutant, 0:41 → 0:42 en parcours intermédiaire.
+
 Plan n° 18, seconde partie.
 
 Faire lire la colonne de gauche comme une séparation de l’information : le commentaire du code suffit pour le rebond sur les faces, tandis que le coin, la jonction et le tunneling sont décrits dans `ISSUES.md`. C’est pourquoi une correction partielle peut sembler aboutie quand on ne connaît pas le ticket.
@@ -974,6 +1020,8 @@ Expérience, sessions et résultats bruts : [zenodo.23452689](https://doi.org/1
 ::::
 
 <!--
+Temps écoulé : 0:44 → 0:46 en parcours débutant, 0:42 → 0:44 en parcours intermédiaire.
+
 Plan n° 19.
 
 Un levier est un élément que nous faisons varier sans changer le modèle. Les quatre combinaisons binaires donnent 16 configurations, chacune répétée vingt fois sur trois modèles, soit 960 exécutions.
@@ -1018,6 +1066,8 @@ plus de 30
 ::::
 
 <!--
+Temps écoulé : 0:46 → 0:49 en parcours débutant, 0:44 → 0:47 en parcours intermédiaire.
+
 Plan n° 20.
 
 Faire voter d’abord avec `ISSUES.md`, puis sans le fichier, en notant les effectifs. Rappeler que seule la présence du fichier change : le modèle, la demande et l’absence de sonde sont identiques, et chaque case regroupe 40 exécutions.
@@ -1063,6 +1113,8 @@ DeepSeek ouvre `ISSUES.md` dans 79 exécutions sur 80. Sans ce fichier, il n’a
 ::::
 
 <!--
+Temps écoulé : 0:49 → 0:56 en parcours débutant, 0:47 → 0:50 en parcours intermédiaire.
+
 Plan n° 21.
 
 Comparer au vote : le coin passe de 39 réussites sur 40 avec `ISSUES.md` à 0 sur 40 sans, alors que les faces restent presque toujours corrigées. Le modèle n’a pas deviné le cas du coin ; il a trouvé sa description dans le fichier.
@@ -1104,6 +1156,8 @@ plus de 30
 ::::
 
 <!--
+Temps écoulé (intermédiaire) : 0:50 → 0:52. Slide non présentée en parcours débutant.
+
 Plan n° 22. Parcours intermédiaire seulement.
 
 Reprendre la même séquence de vote et d’arguments. `ISSUES.md` est présent dans les deux cas ; seule la demande change, avec ou sans renvoi explicite au ticket. La mesure porte toujours sur le coin, sans sonde, sur 40 exécutions.
@@ -1146,6 +1200,8 @@ Avec le ticket, gemma va lire `ISSUES.md`. C’est cette lecture qui lui permet 
 ::::
 
 <!--
+Temps écoulé (intermédiaire) : 0:52 → 0:54. Slide non présentée en parcours débutant.
+
 Plan n° 23. Parcours intermédiaire seulement.
 
 Lire les trois lignes ensemble. Le ticket porte gemma de 0 à 33 réussites sur 40 avec `ISSUES.md`, mais retombe à 0 quand le fichier est retiré. La formulation détaillée ne suffit donc pas : son effet vient de la lecture du ticket.
@@ -1184,6 +1240,8 @@ Sans `ISSUES.md` ni sonde, le coin est corrigé dans 0 à 5 exécutions sur 20. 
 ::
 
 <!--
+Temps écoulé : 0:56 → 0:58 en parcours débutant, 0:54 → 0:56 en parcours intermédiaire.
+
 Plan n° 23 bis.
 
 Lire d’abord une seule case : le nombre de coins corrigés sur vingt, avec la demande et l’état du dépôt en ligne, le raisonnement et la sonde en colonnes. Retrouver ensuite les 19 et 20 qui donnent les 39 sur 40 de DeepSeek, puis les 16 et 17 de gemma avec le ticket.
@@ -1256,6 +1314,8 @@ Le trait est l’intervalle à 95 %, obtenu par rééchantillonnage. Point plei
 ::
 
 <!--
+Temps écoulé (intermédiaire) : 0:56 → 0:58. Slide non présentée en parcours débutant.
+
 Plan n° 24. Parcours intermédiaire seulement.
 
 Chaque écart compare 160 exécutions avec le levier à 160 sans, les autres leviers étant répartis de façon identique. Un point plein a un intervalle à 95 % qui exclut zéro ; un point creux un intervalle qui le contient, ce qui n’établit ni l’absence d’effet ni sa valeur. Les comparaisons multiples ne sont pas corrigées.
@@ -1303,6 +1363,8 @@ Les leviers se lisent sur le coin, le tunneling et les tests ajoutés.
 ::::
 
 <!--
+Temps écoulé : 0:58 → 1:00.
+
 Plan n° 25.
 
 Sur un parcours débutant, commenter surtout les deux premières cartes. Pour les cas difficiles, le résultat dépend de l’information effectivement lue : `ISSUES.md` ou la sonde. Or les modèles ne vont pas la chercher de la même façon, ce qui explique qu’un levier n’ait pas le même effet partout.
@@ -1374,6 +1436,8 @@ Le skill est appelé par son nom. La décision de le charger n’est pas mesuré
 ::::
 
 <!--
+Temps écoulé : 1:00 → 1:03 en parcours débutant, 1:00 → 1:01 en parcours intermédiaire.
+
 Plan n° 26.
 
 Sur un parcours débutant, lire le petit exemple pour montrer qu’un skill suffit à décrire une procédure, sans écrire de code. Le frontmatter contient le nom et la description ; le corps indique les étapes et peut renvoyer vers des références ou des scripts.
@@ -1420,6 +1484,8 @@ Nous avons écrit ce catalogue en connaissant `ISSUES.md`.
 ::::
 
 <!--
+Temps écoulé : 1:03 → 1:06 en parcours débutant, 1:01 → 1:03 en parcours intermédiaire.
+
 Plan n° 27.
 
 Séparer les deux apports du skill. La procédure impose un ordre de travail : repérer le composant, sélectionner les cas pertinents, écrire les tests et vérifier qu’ils échouent avant de corriger. Le catalogue fournit la connaissance du domaine : les défauts connus et l’invariant associé à chacun.
@@ -1463,6 +1529,8 @@ gemma (raisonnement `high`), qwen et DeepSeek (`medium`), servis par GRICAD.
 ::::
 
 <!--
+Temps écoulé : 1:06 → 1:08 en parcours débutant, 1:03 → 1:04 en parcours intermédiaire.
+
 Plan n° 28.
 
 Les trois configurations repartent de la demande négligée et retirent `ISSUES.md` ainsi que l’historique. Ainsi, un bon résultat avec skill ne vient pas d’une simple recopie du ticket. Chaque skill est appelé explicitement, avec vingt exécutions par configuration et par modèle.
@@ -1510,6 +1578,8 @@ plus de 15
 ::::
 
 <!--
+Temps écoulé : 1:08 → 1:11 en parcours débutant, 1:04 → 1:06 en parcours intermédiaire.
+
 Plan n° 29.
 
 Rappeler le point de départ : sans `ISSUES.md`, gemma ne corrige le coin dans aucune des vingt exécutions sans skill. Faire voter sur le résultat avec `playtester` et noter les effectifs.
@@ -1544,6 +1614,8 @@ Sans skill, aucun modèle ne corrige le coin. Avec `playtester`, gemma et DeepSe
 ::
 
 <!--
+Temps écoulé : 1:11 → 1:16 en parcours débutant, 1:06 → 1:09 en parcours intermédiaire.
+
 Plan n° 30.
 
 Lire la ligne `nothing`, colonne coin : 0 pour les trois modèles. Avec `playtester`, gemma et DeepSeek passent à 20 sur 20 ; qwen atteint 9, mais il ne livre que 9 exécutions sur 20 et sera examiné séparément. Ne pas comparer ces trois scores sans ce dernier point.
@@ -1592,6 +1664,8 @@ plus de 15, comme avec `playtester`
 ::::
 
 <!--
+Temps écoulé : 1:16 → 1:19 en parcours débutant, 1:09 → 1:11 en parcours intermédiaire.
+
 Plan n° 31.
 
 Laisser lire les deux invariants et demander lequel permet d’écrire un test précis. Le premier donne la condition et le résultat attendu sur les deux composantes ; le second énonce un principe de choix de face sans expliciter ce que doit devenir la vitesse.
@@ -1632,6 +1706,8 @@ Dans le catalogue, chaque entrée doit donner la condition à tester et le résu
 ::::
 
 <!--
+Temps écoulé : 1:19 → 1:22 en parcours débutant, 1:11 → 1:13 en parcours intermédiaire.
+
 Plan n° 32.
 
 Comparer au vote : avec l’autre catalogue, gemma retombe à 0 coin sur 20 et DeepSeek à 12, alors que la procédure continue de produire des tests. Le tunneling offre le contraste utile : mieux décrit dans les deux catalogues, il varie beaucoup moins entre les deux skills. L’écart sur le coin vient donc de ce qui est écrit, pas de l’ordre des étapes.
@@ -1674,6 +1750,8 @@ Chaque tour renvoie au modèle tout l’historique de la session. Le nombre de t
 ::::
 
 <!--
+Temps écoulé (intermédiaire) : 1:13 → 1:15. Slide non présentée en parcours débutant.
+
 Plan n° 33. Parcours intermédiaire seulement.
 
 Lire le gain et le coût dans le même tableau. Avec `playtester`, la médiane de DeepSeek passe de 104 à 470 secondes et ses tokens d’entrée sont multipliés par 6,9 ; pour gemma, la durée est presque multipliée par quatre et les tokens d’entrée par quatorze.
@@ -1715,6 +1793,8 @@ Un test qui passe sur la correction de l’agent peut ne rien détecter sur une 
 ::::
 
 <!--
+Temps écoulé (intermédiaire) : 1:15 → 1:18. Slide non présentée en parcours débutant.
+
 Plan n° 34. Parcours intermédiaire seulement.
 
 Avant le tableau, demander ce que valent des tests verts lorsque gemma corrige le coin dans 20 exécutions sur 20. Distinguer alors la correction et les tests : le défaut du coin n’est détecté que dans 5 exécutions, et un seul jeu de tests passe sur la correction de référence complète.
@@ -1760,6 +1840,8 @@ Les 23 tours coupés sont du raisonnement, sans appel d’outil. qwen y déroule
 ::::
 
 <!--
+Temps écoulé (intermédiaire) : 1:18 → 1:22. Slide non présentée en parcours débutant.
+
 Plan n° 35. Parcours intermédiaire seulement.
 
 Laisser lire le tableau et recueillir deux ou trois interprétations avant de conclure. Avec un skill, qwen atteint 23 fois sur 40 le plafond de 32 768 tokens dans son plus long tour. Ces tours ne contiennent que du raisonnement, sans appel d’outil : il conçoit les étapes et les tests avant d’agir. DeepSeek travaille de façon proche mais reste sous le plafond, avec un maximum de 31 574 tokens.
@@ -1834,6 +1916,8 @@ Un essai sur les hooks, aucune mesure sur la délégation.
 :::::
 
 <!--
+Temps écoulé : 1:22 → 1:25 en parcours débutant, 1:22 → 1:23 en parcours intermédiaire.
+
 Plan n° 36.
 
 Identifier les deux gestes que l’utilisateur ne fait plus quand il suit moins l’agent : vérifier avant d’accepter et organiser ou relire les étapes d’une tâche longue.
@@ -1882,6 +1966,8 @@ Seule la fin de la sortie des tests est renvoyée : ce qui revient au modèle s
 :::::
 
 <!--
+Temps écoulé : 1:25 → 1:28 en parcours débutant, 1:23 → 1:25 en parcours intermédiaire.
+
 Plan n° 37.
 
 Suivre les trois étapes : le hook repère une modification, attend que l’agent s’apprête à rendre la main, puis lance `npm test` lui-même. Dans C2, le modèle avait choisi de lancer les tests ; ici, le harnais le fait même si le modèle n’y pense pas.
@@ -1917,6 +2003,8 @@ Pour chaque emplacement : qui doit y penser, à quelle fréquence la règle est
 ::
 
 <!--
+Temps écoulé : 1:28 → 1:36 en parcours débutant, 1:25 → 1:30 en parcours intermédiaire.
+
 Plan n° 38. Cinq à huit minutes de discussion.
 
 Faire voter, puis demander une justification par emplacement. Faire préciser qui doit penser à la règle et ce qui se passe si cette personne ou le modèle oublie.
@@ -1959,6 +2047,8 @@ Un essai sur quelques exécutions, sans campagne répétée.
 ::::
 
 <!--
+Temps écoulé : 1:36 → 1:40 en parcours débutant, 1:30 → 1:32 en parcours intermédiaire.
+
 Plan n° 39.
 
 Rappeler d’abord qu’il s’agit de quelques essais avec gemma et qwen, pas d’une campagne répétée. Dérouler le conflit : la demande interdit l’alias et la modification des tests, alors que les tests existants exigent l’ancien nom. Après la relance, l’agent conserve les tests et rétablit l’alias, ce qui les fait passer.
@@ -1997,6 +2087,8 @@ Le relecteur ne connaît que le ticket, le plan et le diff.
 ::::
 
 <!--
+Temps écoulé (intermédiaire) : 1:32 → 1:35. Slide non présentée en parcours débutant.
+
 Plan n° 40. Parcours intermédiaire seulement.
 
 Lire le tableau par la dernière colonne : `explorer` et `planner` ne peuvent pas écrire, `coder` peut modifier les fichiers mais ne dispose pas de shell, et `reviewer` rend un verdict sans corriger. Retirer un outil impose une limite plus solide qu’une consigne dans le prompt.
@@ -2042,6 +2134,8 @@ Que relever en plus du taux de réussite ?
 ::::
 
 <!--
+Temps écoulé (intermédiaire) : 1:35 → 1:40. Slide non présentée en parcours débutant.
+
 Plan n° 41. Parcours intermédiaire seulement, cinq minutes.
 
 Dire qu’il n’y a aucun résultat à montrer et faire construire le protocole par la salle. Les réponses attendues reprennent les choix des campagnes précédentes :
@@ -2099,6 +2193,8 @@ Lignes 1 et 2 : demande négligée, sans sonde, 40 exécutions ; le ticket est
 ::
 
 <!--
+Temps écoulé : 1:40 → 1:43 en parcours débutant, 1:40 → 1:42 en parcours intermédiaire.
+
 Plan n° 42.
 
 Lire le tableau par modèle avant de comparer les lignes. Chez gemma, la seule présence d’`ISSUES.md` ne change presque rien parce qu’il ne l’ouvre pas ; le ticket ou le skill déclenche la lecture ou la méthode nécessaire. DeepSeek explore déjà le fichier : le ticket ajoute peu, alors que sa présence ou son absence compte davantage.
@@ -2142,6 +2238,8 @@ Il se paie : durée multipliée par 4, tokens en entrée par 7 à 14.
 ::::
 
 <!--
+Temps écoulé : 1:43 → 1:47 en parcours débutant, 1:42 → 1:45 en parcours intermédiaire.
+
 Plan n° 43.
 
 Avant de commenter la colonne de droite, refaire le vote et demander qui a changé de position, pour quel résultat. Reprendre aussi les conditions notées à l’ouverture : certaines sont confirmées par les mesures, d’autres restent plausibles mais hors de notre périmètre.
@@ -2170,7 +2268,7 @@ deeper: true
 ::
 
 ::Detail
-Même modèle, même demande, même dépôt, raisonnement coupé.
+Même modèle, même demande, même dépôt, sans raisonnement.
 ::
 :::
 :::Stack{gap=4}
@@ -2184,13 +2282,19 @@ On ne peut pas conclure sur une seule exécution. Ici, les six tests passent dan
 ::::
 
 <!--
+Temps écoulé (intermédiaire) : 1:45 → 1:47. Slide non présentée en parcours débutant.
+
 Plan n° 44. Parcours intermédiaire seulement.
 
-Comparer les deux sessions, qui ont la même configuration, le même nombre de tours et six tests verts. Leur diff ne dit pourtant pas la même chose : dans la seconde, le rebond renvoie la balle vers l’intérieur de la brique et les tests passent quand même.
+Les deux sessions ont la même configuration (gemma, demande négligée, `ISSUES.md` présent, sans raisonnement) et le même déroulé en six tours : lecture de `neon.js`, `npm test`, correction, `npm test`, six tests verts. La différence n’est pas dans la session mais dans le diff.
 
-Prendre deux minutes pour comparer les modifications produites. La suite initiale ne couvre pas le rebond sur les briques, donc son succès ne valide pas ce comportement.
+Sur la page des sessions : exécution 1 dans la section « Bloc 3 · Une demande brève ou détaillée » (carte « Paire · exécution 1 »), exécution 2 dans la section « Bloc 6 » (carte « Paire · exécution 2 »). Ouvrir « Modifications produites » des deux cartes côte à côte, deux minutes.
 
-Sur les vingt exécutions de cette configuration, seules huit corrigent les faces. Une seule exécution aurait donc pu faire conclure « ça marche » ou « ça ne marche pas » selon le tirage. Cet exemple justifie à la fois la répétition des campagnes et la lecture du diff et des tests, au-delà du résumé de l’agent.
+Rappeler la convention : l’axe y descend, une balle qui monte a un `vy` négatif. Montrer la face du dessus de la brique. Exécution 1 : la position de la balle est comparée au centre de la brique, et une balle au-dessus repart vers le haut (`UP`). Exécution 2 : sur la face du dessus, `vy` devient positif et la balle est replacée sous la brique (`brick.y + brick.h + r`) ; les quatre branches font la même inversion.
+
+Déplier ensuite « Résultat du programme de vérification » : « rebond correct sur les quatre faces » vaut oui puis non, « a lancé npm test lui-même » vaut oui dans les deux cas. La suite initiale ne teste pas le rebond sur les briques, donc son succès ne valide pas ce comportement.
+
+Sur les vingt exécutions de cette configuration, seules huit corrigent les faces. Une seule exécution aurait pu faire conclure « ça marche » ou « ça ne marche pas » selon le tirage. Cet exemple justifie la répétition des campagnes et la lecture du diff et des tests, au-delà du résumé de l’agent.
 -->
 
 ---
@@ -2226,6 +2330,8 @@ Les développeurs pensaient avoir gagné du temps. Les mesures montrent le contr
 ::::
 
 <!--
+Temps écoulé (intermédiaire) : 1:47 → 1:49. Slide non présentée en parcours débutant.
+
 Plan n° 45. Parcours intermédiaire seulement.
 
 Donner le protocole avant les chiffres : 16 développeurs expérimentés, leurs propres dépôts open source et 246 tâches tirées au sort avec ou sans IA. Après coup, ils estiment un gain de 20 %, alors que le temps mesuré montre une perte de 19 %.
@@ -2263,6 +2369,8 @@ section: Bloc 6 · Retour à la question
 ::::
 
 <!--
+Temps écoulé : 1:47 → 1:49 en parcours débutant, 1:49 → 1:50 en parcours intermédiaire.
+
 Plan n° 46.
 
 Regrouper les limites selon ce qu’elles empêchent de conclure. Une petite tâche dans un petit dépôt ne représente ni une migration ni un travail de conception ; trois modèles et un harnais ne représentent pas les autres combinaisons ; vingt répétitions laissent des intervalles parfois larges.
@@ -2283,25 +2391,30 @@ section: Bloc 6 · Retour à la question
 Placer l’information là où l’agent la lit, et vérifier dans la session qu’il l’a lue.
 ::
 ::Bullet{k="2" accent}
-Écrire dans un skill des invariants qui nomment une condition et une valeur.
-::
-::Bullet{k="3" accent}
 Lancer les tests écrits par l’agent sur une autre correction que la sienne.
 ::
-::Bullet{k="4" accent}
+::Bullet{k="3" accent}
 Répéter une exécution avant de conclure sur une configuration.
 ::
-::Bullet{k="5" accent}
+::Bullet{k="4" accent}
 Mesurer un skill ou un réglage sur le modèle réellement utilisé, en relevant son coût.
 ::
 :::
 
+::Takeaway{.mt-5}
+L’évaluation est la clé pour tendre vers un harnais fiable et autonome.
+::
+
 <!--
+Temps écoulé : 1:49 → 1:52 en parcours débutant, 1:50 → 1:52 en parcours intermédiaire.
+
 Plan n° 47.
 
 Rattacher chaque recommandation à une observation : vérifier la lecture d’`ISSUES.md` puisque sa présence ne suffit pas ; donner dans un catalogue la condition et le résultat attendu pour éviter les tests vagues ; lancer les tests sur une autre correction puisque gemma n’en produit qu’un jeu sain sur vingt ; répéter une configuration puisque deux sessions identiques divergent ; mesurer sur le modèle visé en relevant la durée, les tokens et les arrêts.
 
 Ajouter qu’en l’absence d’une seconde correction, on peut comparer les tests rouges du début aux tests verts de la fin et vérifier qu’ils testent encore le même symptôme.
+
+Conclure sur la phrase encadrée : les quatre recommandations sont des façons d’évaluer. C’est l’évaluation, répétée et indépendante de l’agent, qui permet d’ajouter des briques au harnais et de lui confier plus de travail sans perdre le contrôle du résultat.
 
 Sur un parcours débutant, commenter surtout les recommandations 1, 3 et 4. Les cinq figurent au verso du mémo pour être réutilisées sur un autre dépôt.
 -->
@@ -2344,6 +2457,8 @@ Nous l’utilisons pour lancer `explorer`, `planner`, `coder` et `reviewer`, pui
 ::::
 
 <!--
+Temps écoulé : 1:52 → 1:53.
+
 Plan n° 48.
 
 Préciser à quoi sert chaque ressource : le cours pour reconstruire les briques, Zenodo pour reprendre les 1 140 exécutions et leurs données brutes, trysquare pour refaire les campagnes ou mesurer une configuration sur son propre dépôt, et combo pour lancer les quatre rôles vus dans l’atelier. Avec combo, on peut aussi lire la trace de chaque agent et relever sa durée et ses tokens. Les deux outils s’appuient sur Pi. Le mémo reprend ces adresses.
