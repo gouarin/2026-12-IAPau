@@ -2401,10 +2401,6 @@ Mesurer un skill ou un réglage sur le modèle réellement utilisé, en relevant
 ::
 :::
 
-::Takeaway{.mt-5}
-L’évaluation est la clé pour tendre vers un harnais fiable et autonome.
-::
-
 <!--
 Temps écoulé : 1:49 → 1:52 en parcours débutant, 1:50 → 1:52 en parcours intermédiaire.
 
@@ -2413,8 +2409,6 @@ Plan n° 47.
 Rattacher chaque recommandation à une observation : vérifier la lecture d’`ISSUES.md` puisque sa présence ne suffit pas ; donner dans un catalogue la condition et le résultat attendu pour éviter les tests vagues ; lancer les tests sur une autre correction puisque gemma n’en produit qu’un jeu sain sur vingt ; répéter une configuration puisque deux sessions identiques divergent ; mesurer sur le modèle visé en relevant la durée, les tokens et les arrêts.
 
 Ajouter qu’en l’absence d’une seconde correction, on peut comparer les tests rouges du début aux tests verts de la fin et vérifier qu’ils testent encore le même symptôme.
-
-Conclure sur la phrase encadrée : les quatre recommandations sont des façons d’évaluer. C’est l’évaluation, répétée et indépendante de l’agent, qui permet d’ajouter des briques au harnais et de lui confier plus de travail sans perdre le contrôle du résultat.
 
 Sur un parcours débutant, commenter surtout les recommandations 1, 3 et 4. Les cinq figurent au verso du mémo pour être réutilisées sur un autre dépôt.
 -->

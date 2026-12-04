@@ -189,3 +189,18 @@ html.dark { color-scheme: dark; }
    apparaît d'un coup, sans le fondu que Slidev pose par défaut. */
 .slidev-vclick-target { transition: none !important; }
 .slidev-vclick-hidden { opacity: 0 !important; }
+
+/* Mode présentateur : notes lisibles à distance de l'écran. Slidev pose sur
+   les notes une taille en em (le zoom des boutons loupe) : elle multiplie
+   celle du panneau, fixée ici. */
+.grid-section.note {
+  font-size: 1.35rem;
+}
+.grid-section.note .slidev-note {
+  line-height: 1.55;
+}
+/* La typographie « prose » encadre le code en ligne d'accents graves visibles. */
+.slidev-note code::before,
+.slidev-note code::after {
+  content: none;
+}
